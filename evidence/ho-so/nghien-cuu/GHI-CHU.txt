@@ -1,0 +1,3 @@
+Hồ sơ — Nghiên cứu và công bố. Gợi ý: trang bìa / trang đầu từng bài (2 bài tạp chí, 2 kỷ yếu, bài tổng quan), khoá luận.
+
+Bỏ ảnh (.jpg/.png) vào thư mục này. Đặt tên theo thứ tự muốn hiện: 1.jpg, 2.jpg…

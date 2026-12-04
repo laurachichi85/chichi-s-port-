@@ -1,0 +1,1152 @@
+{
+  "hero": {
+    "script": "Kim Chi",
+    "name": {
+      "vi": "Nguyễn Kim Chi · 阮金芝",
+      "zh": "阮金芝 · Nguyễn Kim Chi"
+    },
+    "tagline": {
+      "vi": "Tôi từng bị ngôn từ làm tổn thương, và cũng chính thứ ngôn ngữ kỳ diệu ấy đã chữa lành cho tôi. Từ đó, trong tôi luôn đau đáu một câu hỏi: giữa bao lời nói ngoài kia, ta có biết mình đang nghe điều gì, và điều ấy có thật sự đúng đắn?",
+      "zh": "我曾被言语所伤，却也被语言这份奇妙的力量治愈。从那以后，一个问题始终萦绕在我心头：在纷繁的话语之中，我们知道自己听到的是什么吗？它又是否真的正确？"
+    },
+    "scroll": "walk with me"
+  },
+  "overview": {
+    "script": "at a glance",
+    "intro": {
+      "vi": "Sinh năm 2004 ở Nam Định. Cử nhân Ngôn ngữ Trung Quốc (Biên - Phiên dịch), Đại học Hà Nội, khoá 2026. Phiên dịch viên, giáo viên tiếng Trung, người làm nội dung về văn hoá Trung Hoa, người nghiên cứu truyền thông. Tôi theo đuổi hai hướng: truyền thông văn hoá và giáo dục tiếng Trung.",
+      "zh": "2004年生于越南南定。河内大学汉语言专业（笔译与口译方向）2026届本科毕业生。口译员、汉语教师、中华文化内容创作者、传播学研究者。我关注两个方向：文化传播与国际中文教育。"
+    },
+    "thread": {
+      "vi": "Hướng đi của tôi đã đổi ba lần, từ chuyên Anh sang tiếng Trung rồi sang truyền thông, nhưng câu hỏi thì vẫn vậy: lời nói có sức nặng, nên người nói phải trung thực, và người nghe xứng đáng được biết mình đang nghe gì.",
+      "zh": "我的方向变过三次：从英语，到汉语，再到传播。但我的问题始终没变：语言是有分量的，所以说话的人应当诚实，听话的人也有权知道自己听到的是什么。"
+    },
+    "traitsTitle": {
+      "vi": "Bốn nét tính cách",
+      "zh": "四个性格特质"
+    },
+    "traits": [
+      {
+        "id": "t1",
+        "mark": "敏",
+        "name": {
+          "vi": "Nhạy với ngôn từ",
+          "zh": "对语言敏感"
+        },
+        "desc": {
+          "vi": "Tôi nghe được những vết xước nhỏ trong lời nói: một sắc thái lệch, một chữ đọc sai, một câu nói vô tình làm người khác đau.",
+          "zh": "我能听见语言里细小的划痕：一处偏差的语气、一个读错的字、一句无心却伤人的话。"
+        }
+      },
+      {
+        "id": "t2",
+        "mark": "真",
+        "name": {
+          "vi": "Không tin vội, tự kiểm chứng",
+          "zh": "不轻信，求实证"
+        },
+        "desc": {
+          "vi": "Tôi không đón nhận thông tin một cách thụ động. Tôi quan sát, đặt câu hỏi và lần đến tận gốc.",
+          "zh": "我从不被动地接受信息，而是观察、提问，追根溯源。"
+        }
+      },
+      {
+        "id": "t3",
+        "mark": "心",
+        "name": {
+          "vi": "Trái tim ấm, cái đầu tỉnh",
+          "zh": "内心炽热，头脑冷静"
+        },
+        "desc": {
+          "vi": "Tôi đồng cảm sâu với con người, nhưng học cách để dữ liệu dẫn đường cho kết luận.",
+          "zh": "我对人怀有深切的共情，也学会了让数据来引导结论。"
+        }
+      },
+      {
+        "id": "t4",
+        "mark": "恒",
+        "name": {
+          "vi": "Bền bỉ và kỷ luật",
+          "zh": "自律而坚持"
+        },
+        "desc": {
+          "vi": "Tôi học 4–6 tiếng mỗi ngày khi ôn thi; khi trượt, tôi làm lại tốt hơn.",
+          "zh": "备考时我每天学习四到六个小时；失败了，就做得更好再来一次。"
+        }
+      }
+    ],
+    "valuesTitle": {
+      "vi": "Bốn giá trị tôi theo đuổi",
+      "zh": "我追求的四种价值"
+    },
+    "values": [
+      {
+        "id": "v1",
+        "mark": "真",
+        "name": {
+          "vi": "Sự thật",
+          "zh": "真实"
+        },
+        "desc": {
+          "vi": "Lời nói phải trung thực, và nguồn gốc phải minh bạch.",
+          "zh": "话语应当真实，来源应当透明。"
+        }
+      },
+      {
+        "id": "v2",
+        "mark": "人",
+        "name": {
+          "vi": "Con người",
+          "zh": "以人为本"
+        },
+        "desc": {
+          "vi": "Mọi câu hỏi về truyền thông, cuối cùng đều là câu hỏi về con người.",
+          "zh": "一切传播问题的终极指向，都是人。"
+        }
+      },
+      {
+        "id": "v3",
+        "mark": "文",
+        "name": {
+          "vi": "Văn hoá",
+          "zh": "文化"
+        },
+        "desc": {
+          "vi": "Mỗi lời nói mang theo một nền văn hoá. Muốn hiểu đúng lời người khác, phải hiểu văn hoá phía sau nó, từ một chữ Hán Việt đến một phong tục tặng quà.",
+          "zh": "每一句话都承载着一种文化。要真正听懂别人的话，就要读懂它背后的文化，小到一个汉越词，大到一种送礼的习俗。"
+        }
+      },
+      {
+        "id": "v4",
+        "mark": "桥",
+        "name": {
+          "vi": "Nhịp cầu",
+          "zh": "桥梁"
+        },
+        "desc": {
+          "vi": "Sự thấu hiểu giữa người Việt và người Trung bắt đầu từ chính những thông tin, những bài học họ tiếp nhận mỗi ngày.",
+          "zh": "越中两国人民的相互理解，始于他们每天接收的信息和学到的知识。"
+        }
+      }
+    ],
+    "numbers": [
+      {
+        "n": "~6",
+        "label": {
+          "vi": "năm học tiếng Trung, từ hè 2021 · HSK6 251",
+          "zh": "年汉语学习（自2021年夏）· HSK6 251分"
+        }
+      },
+      {
+        "n": "7.0",
+        "label": {
+          "vi": "IELTS, năm 2021",
+          "zh": "雅思（2021年）"
+        }
+      },
+      {
+        "n": "5",
+        "label": {
+          "vi": "công trình nghiên cứu, 2 bài tạp chí",
+          "zh": "项研究成果，含两篇期刊论文"
+        }
+      },
+      {
+        "n": "10.000",
+        "label": {
+          "vi": "thành viên cộng đồng Trạm Hán ngữ",
+          "zh": "名“Trạm Hán ngữ”社群成员"
+        }
+      },
+      {
+        "n": "5.000+",
+        "label": {
+          "vi": "người theo dõi TikTok sau chưa đầy 7 tháng",
+          "zh": "名TikTok粉丝，用时不到七个月"
+        }
+      },
+      {
+        "n": "80",
+        "label": {
+          "vi": "triệu đồng gây quỹ xây trường vùng cao",
+          "zh": "百万越南盾，为山区儿童筹建学校"
+        }
+      }
+    ],
+    "mapTitle": {
+      "vi": "Trong portfolio này",
+      "zh": "这份作品集里有什么"
+    },
+    "records": {
+      "vi": "Hồ sơ: nghiên cứu, giải thưởng, công việc, dự án",
+      "zh": "履历：研究、奖项、工作、项目"
+    },
+    "readTime": {
+      "vi": "Khoảng 8 phút đọc",
+      "zh": "阅读约需8分钟"
+    }
+  },
+  "rail": {
+    "milestone": {
+      "vi": "Mốc",
+      "zh": "节点"
+    },
+    "intro": {
+      "vi": "Mở đầu",
+      "zh": "序章"
+    },
+    "records": {
+      "vi": "Hồ sơ",
+      "zh": "履历"
+    },
+    "closing": {
+      "vi": "Lời kết",
+      "zh": "结语"
+    }
+  },
+  "chapters": [
+    {
+      "mark": "起",
+      "script": "the beginning",
+      "title": {
+        "vi": "Gốc rễ",
+        "zh": "根"
+      },
+      "lede": {
+        "vi": "Nơi tôi lớn lên, lần đầu lời nói làm tôi đau, và cách tôi đứng dậy.",
+        "zh": "我长大的地方，第一次被语言所伤，以及我如何重新站起来。"
+      },
+      "steps": [
+        {
+          "flower": "rosebud",
+          "when": {
+            "vi": "Nam Định · 2004 – 2019",
+            "zh": "南定 · 2004 – 2019"
+          },
+          "title": {
+            "vi": "Nơi tôi lớn lên",
+            "zh": "我长大的地方"
+          },
+          "body": {
+            "vi": "Tôi lớn lên ở Nam Định (nay thuộc Ninh Bình), vùng đất của di sản nhà Trần, tín ngưỡng thờ Mẫu và truyền thống Hán học. Nhà tôi dạy ba điều: tử tế, biết ơn, chăm chỉ. Hàng xóm sống với nhau thật thà, gần gũi. Từ lớp 6, tôi vào lớp chuyên Anh. Tiếng Anh là cánh cửa đầu tiên mở ra thế giới, và là lần đầu tôi tin mình giỏi một điều gì đó.",
+            "zh": "我在越南南定（现属宁平省）长大，那是一片与陈朝遗产、母道信仰和汉学传统紧密相连的土地。家里教给我三件事：善良、感恩、勤勉。邻里之间质朴而亲近。从六年级起，我进入英语专业班。英语是我打开世界的第一扇门，也让我第一次相信自己擅长某件事。"
+          },
+          "growth": {
+            "vi": "Từ nhỏ, tôi đã quen để ý đến cảm xúc của người khác.",
+            "zh": "从小，我就习惯留意别人的感受。"
+          },
+          "links": [
+            "t3",
+            "v2"
+          ],
+          "evidence": "01-nam-dinh"
+        },
+        {
+          "flower": "bud",
+          "when": {
+            "vi": "Lớp 7 – lớp 11 · 2017 – 2021",
+            "zh": "初一至高二 · 2017 – 2021"
+          },
+          "title": {
+            "vi": "Học cách đứng dậy",
+            "zh": "学会站起来"
+          },
+          "body": {
+            "vi": "Từ cuối lớp 7 đến hết lớp 11, tôi phải đi qua những năm bị bạo lực ngôn từ ở trường. Lúc đầu, tôi thu mình và nghi ngờ chính mình. Rồi tôi bắt đầu quan sát: một lời nói lan đi thế nào, vì sao người ta tin nó. Cuối cùng, tôi muốn dùng lời nói theo hướng ngược lại. Năm 2019, tôi lên Hà Nội học cấp 3 và tìm đến các dự án thiện nguyện của học sinh.",
+            "zh": "从初一下学期到高二结束，我在学校经历了好几年的语言暴力。起初，我变得退缩，怀疑自己。后来，我开始观察：一句话是怎样传开的，人们为什么会相信它。最后，我想反过来使用语言。2019年，我到河内读高中，并加入了学生公益项目。"
+          },
+          "list": [
+            {
+              "vi": "Firest (10/2019 – 10/2020): tôi viết nội dung, góp phần đưa trang của dự án lên 20.000 người theo dõi, và quảng bá những buổi bán hàng gây quỹ trên phố đi bộ Hà Nội cho trẻ em khó khăn.",
+              "zh": "Firest（2019.10 – 2020.10）：负责内容创作，帮助项目主页增长到两万粉丝，并宣传在河内步行街举办的义卖活动，为困难儿童筹款。"
+            },
+            {
+              "vi": "Libra (4 – 9/2021): tôi làm nội dung và PR cho chiến dịch bán đồ ăn gây quỹ, quyên được khoảng 80 triệu đồng để xây trường cho trẻ em vùng cao.",
+              "zh": "Libra（2021.4 – 2021.9）：负责内容与公关，为美食义卖活动筹得约八千万越南盾，用于为偏远山区的孩子建学校。"
+            }
+          ],
+          "growth": {
+            "vi": "Tôi không để những lời ấy định nghĩa mình. Sự nhạy cảm từng khiến tôi đau trở thành khả năng quan sát, và lần đầu tiên, tôi dùng chính con chữ để làm một điều tốt.",
+            "zh": "我没有让那些话定义我。曾经让我受伤的敏感，变成了观察的能力；我也第一次用文字去做一件好事。"
+          },
+          "links": [
+            "t1",
+            "t3",
+            "v2"
+          ],
+          "evidence": "02-ha-noi"
+        }
+      ]
+    },
+    {
+      "mark": "承",
+      "script": "the growing",
+      "title": {
+        "vi": "Lớn lên",
+        "zh": "成长"
+      },
+      "lede": {
+        "vi": "Ngôn ngữ chữa lành cho tôi, và tôi học cách trao lại.",
+        "zh": "语言治愈了我，我也学着把它传递下去。"
+      },
+      "steps": [
+        {
+          "flower": "lily",
+          "when": {
+            "vi": "2021",
+            "zh": "2021"
+          },
+          "title": {
+            "vi": "Cây hợp hoan",
+            "zh": "合欢树"
+          },
+          "body": {
+            "vi": "Tôi đến với tiếng Trung qua phim ảnh và âm nhạc, nhưng thứ giữ tôi ở lại là 《我与地坛》 của 史铁生. Một người ngồi xe lăn, giữa những ngày tưởng không sống tiếp được, đã chọn lặng lẽ quan sát cuộc đời thay vì gục ngã. Đọc ông trong những ngày tối nhất, tôi hiểu: học hỏi là được sinh ra lần nữa. Năm 2021, tôi đạt IELTS 7.0, khép lại sáu năm chuyên Anh, rồi quyết định rẽ sang hướng khác. Mùa hè trước khi lên lớp 12, tôi bắt đầu học tiếng Trung, mỗi ngày 4–6 tiếng. Tháng 11 năm ấy, tôi bắt đầu đi gia sư và nhận dịch Anh – Việt.",
+            "zh": "我因影视和音乐接触汉语，真正让我留下来的，却是史铁生的《我与地坛》。一个坐在轮椅上的人，在以为活不下去的日子里，选择了安静地观察生活，而不是向命运低头。在最黑暗的那段日子里读他，我明白了：求知即是新生。2021年，我取得雅思7.0，为六年的英语专业学习画上句号，然后决定转向。升高三前的那个暑假，我开始学汉语，每天四到六个小时。同年11月，我开始做家教，并承接英越翻译。"
+          },
+          "growth": {
+            "vi": "Ngôn từ từng làm tôi đau, giờ kéo tôi trở lại. Và lần này, tôi tự chọn thứ ngôn ngữ mình muốn học.",
+            "zh": "曾经伤害我的语言，如今把我拉了回来。而这一次，是我自己选择了要学的语言。"
+          },
+          "links": [
+            "t4",
+            "t1"
+          ],
+          "evidence": "03-cay-hop-hoan"
+        },
+        {
+          "flower": "poppies",
+          "when": {
+            "vi": "Đại học Hà Nội · 2022 – 2026",
+            "zh": "河内大学 · 2022 – 2026"
+          },
+          "title": {
+            "vi": "“很有意思”",
+            "zh": "“很有意思”"
+          },
+          "body": {
+            "vi": "Mới học tiếng Trung, tôi khen một người bạn “很有意思”, ý muốn nói bạn ấy “ý tứ”, chu đáo, theo nghĩa Hán Việt. Sau này tôi mới biết câu ấy nghĩa là “thú vị”; thêm “对你” thì thành “có cảm tình với bạn”, còn “意思意思” lại là chuyện quà cáp. Bốn năm học Biên - Phiên dịch bắt đầu từ bài học ấy. Năm 2023, tôi làm trưởng nhóm đề tài đầu tiên, dùng các từ chứa chữ 水 để giải mã giá trị văn hoá Trung Hoa. Tôi giành học bổng một học kỳ học trực tuyến chương trình HSK6 của Đại học Giao thông Tây An, đạt HSK6 năm 2025, hoàn thành chương trình tiếng Pháp B1 ở trường, và dịch 《我与地坛》, chính cuốn sách từng kéo tôi dậy, để dự Cuộc thi Dịch văn học Trung – Việt lần thứ nhất.",
+            "zh": "刚学汉语时，我夸一位朋友“很有意思”，本想按汉越词的意思夸对方周到、体贴。后来才知道这句话是“有趣”；加上“对你”，就成了“对你有好感”；而“意思意思”又是送礼文化里的另一层含义。四年的笔译与口译学习，就从这一课开始。2023年，我第一次担任课题组长，从含“水”字的词语出发，解读中华文化的价值观。我获得西安交通大学一学期线上HSK6课程奖学金，2025年通过HSK六级，在校完成法语B1课程，并翻译了曾经把我拉出低谷的《我与地坛》，参加首届中越、越中文学翻译大赛。"
+          },
+          "growth": {
+            "vi": "Nghĩa của một lời nói nằm ở ngữ cảnh và văn hoá. Người Việt học tiếng Trung đặc biệt dễ tự tin nhầm, vì tưởng vốn Hán Việt đã đủ để hiểu.",
+            "zh": "一句话的意思藏在语境和文化里。越南人学汉语尤其容易“自信地误解”，因为汉越词让我们以为自己已经懂了。"
+          },
+          "links": [
+            "t1",
+            "v3",
+            "v4"
+          ],
+          "evidence": "04-hanu"
+        },
+        {
+          "flower": "rose",
+          "when": {
+            "vi": "2021 – nay",
+            "zh": "2021年至今"
+          },
+          "title": {
+            "vi": "Đứng lớp và đứng trên sân khấu",
+            "zh": "站上讲台，也站上舞台"
+          },
+          "body": {
+            "vi": "Người từng thu mình giờ đứng lớp mỗi tuần.",
+            "zh": "曾经退缩的我，如今每周都站上讲台。"
+          },
+          "list": [
+            {
+              "vi": "Từ 11/2021: gia sư luyện thi HSK 1–5, tiếng Anh thi chuyên và thi đại học, dạy tiếng Việt cho người nước ngoài, cả trực tiếp lẫn online.",
+              "zh": "2021年11月起：辅导HSK1–5级备考、英语专业班和高考英语，并教外国人越南语，线上线下皆有。"
+            },
+            {
+              "vi": "6 – 10/2022: ngay sau khi tốt nghiệp cấp 3, làm giáo viên và trợ giảng ở Oxbridge Education, dạy ngữ pháp ở các trường cấp 2 tại Hà Nội.",
+              "zh": "2022年6月至10月：高中刚毕业，便在Oxbridge Education担任教师和助教，在河内多所初中教授语法。"
+            },
+            {
+              "vi": "2025: giảng dạy HSK 1–3 ở Trung tâm tiếng Trung Gia Minh và tự xây giáo trình cho lớp.",
+              "zh": "2025年：在嘉明汉语中心教授HSK1–3级课程，并自行制定教学大纲。"
+            },
+            {
+              "vi": "1 – 5/2024: diễn vở Cinderella bằng tiếng Trung, đoạt giải Khuyến khích Cuộc thi Kịch nói tiếng Trung mùa 2.",
+              "zh": "2024年1月至5月：用中文演出话剧《灰姑娘》，获第二届汉语话剧比赛鼓励奖。"
+            }
+          ],
+          "growth": {
+            "vi": "Người từng thu mình giờ dám đứng trước đám đông, cả trên bục giảng lẫn trên sân khấu. Đứng lớp cũng cho tôi thấy học viên Việt Nam hay sai ở đâu, và họ học từ những nguồn nào.",
+            "zh": "曾经退缩的我，如今敢站在众人面前，无论是讲台还是舞台。教学也让我看清越南学习者常在哪里出错，又是从哪些渠道学习的。"
+          },
+          "links": [
+            "t4",
+            "v2"
+          ],
+          "evidence": "05-dung-lop"
+        },
+        {
+          "flower": "roses",
+          "when": {
+            "vi": "2024 – nay",
+            "zh": "2024年至今"
+          },
+          "title": {
+            "vi": "Xây nơi mà tôi từng cần",
+            "zh": "建一个我曾经需要的地方"
+          },
+          "body": {
+            "vi": "Tôi từng thiếu một nơi an toàn để lên tiếng. Giờ tôi xây những nơi như thế cho người khác.",
+            "zh": "我曾经缺少一个可以放心发声的地方。如今，我为别人建造这样的地方。"
+          },
+          "list": [
+            {
+              "vi": "Trạm Hán ngữ (12/2024 – 6/2025, thực tập truyền thông ở LIFE THH): xây cộng đồng văn hoá và học tiếng Trung từ con số 0 lên gần 10.000 thành viên, nơi người học có thể hỏi mà không sợ bị cười.",
+              "zh": "Trạm Hán ngữ（2024.12 – 2025.6，LIFE THH企业传播实习）：从零开始建立中文学习与中华文化社群，发展到近一万名成员，让学习者可以放心提问，不怕被嘲笑。"
+            },
+            {
+              "vi": "TikTok (5/2026 – nay): hơn 5.000 người theo dõi sau chưa đầy 7 tháng, chia sẻ động lực học, mẹo ôn thi, video Trung Quốc được dịch và cả hành trình săn học bổng.",
+              "zh": "TikTok（2026.5至今）：不到七个月吸引五千多名粉丝，分享学习动力、备考技巧、翻译的中文短视频，以及申请奖学金的真实经历。"
+            },
+            {
+              "vi": "Mộng Trung Hoa (中国梦, 7/2026 – nay): dịch và biên tập nội dung về văn hoá Trung Hoa và du học Trung Quốc cho người Việt.",
+              "zh": "中国梦 - Giấc mộng Trung Hoa（2026.7至今）：为越南读者翻译、编写中华文化与留学中国的内容。"
+            },
+            {
+              "vi": "Gloweb (10/2026 – nay): phụ trách chiến lược nội dung cho startup làm website cưới và sự kiện, kể những chuyện tình xuyên văn hoá.",
+              "zh": "Gloweb（2026.10至今）：负责一家婚礼与活动网站初创公司的内容策略，讲述跨文化的爱情故事。"
+            },
+            {
+              "vi": "Và trước đó: CLB Bóng đá ĐH Hà Nội (2024), Tinh Linh (2026), làm nội dung và PR.",
+              "zh": "此外：河内大学足球俱乐部（2024）、TINH LINH（2026），负责内容与公关。"
+            }
+          ],
+          "growth": {
+            "vi": "Đó là cách tôi trả ơn những điều đã nâng tôi dậy.",
+            "zh": "这是我回馈那些曾经托起我的人和事的方式。"
+          },
+          "links": [
+            "t3",
+            "v2",
+            "v3"
+          ],
+          "evidence": "06-cong-dong"
+        }
+      ]
+    },
+    {
+      "mark": "轉",
+      "script": "the turning",
+      "title": {
+        "vi": "Bước ngoặt",
+        "zh": "转折"
+      },
+      "lede": {
+        "vi": "Từ người chuyển ngữ, tôi trở thành người đặt câu hỏi. Và một lần trượt.",
+        "zh": "从语言的转述者，到提出问题的人。还有一次失败。"
+      },
+      "steps": [
+        {
+          "flower": "rosebud|flip",
+          "when": {
+            "vi": "2021 – 2026",
+            "zh": "2021 – 2026"
+          },
+          "title": {
+            "vi": "Không chỉ là người chuyển ngữ",
+            "zh": "不只做语言的搬运工"
+          },
+          "body": {
+            "vi": "Tôi dịch Anh – Việt từ năm 2021, từ báo cáo y tế đến truyện tranh và phụ đề phim. Từ cuối năm 2024, tôi phiên dịch Trung – Anh – Việt ở triển lãm, hội nghị và các buổi gặp đối tác, dịch hợp đồng và báo giá trong nhiều ngành, từ kính, xây dựng, mỹ phẩm, nông sản đến phim ngắn AI. Đầu năm 2026, tôi làm phiên dịch toàn thời gian cho một công ty đối tác Trung Quốc. Khi làm khoá luận về thuật ngữ logistics trên báo Trung – Việt, tôi nhận ra ngôn ngữ không chỉ chở thông tin mà còn kiến tạo ý nghĩa. Tôi học môn Biên dịch chuyên đề Báo chí, lấy chứng chỉ Nghiệp vụ Báo chí, và làm đồng tác giả đề tài về cách mạng xã hội định hình hình ảnh 旗袍 và áo dài.",
+            "zh": "2021年起，我从事英越翻译，从医疗报告到漫画和影视字幕。2024年底起，我在展会、会议和商务洽谈中担任中英越口译，并翻译合同与报价单，涉及玻璃、建筑、化妆品、农产品乃至AI短剧等行业。2026年初，我在一家中国合作企业担任全职翻译。撰写关于中越新闻中物流术语的毕业论文时，我发现语言不只是运载信息，更在建构意义。我修读新闻专题翻译课，取得新闻业务证书，并作为合作者完成了社交媒体如何塑造旗袍与奥黛形象的课题。"
+          },
+          "growth": {
+            "vi": "Đứng giữa hai bên bàn đàm phán, tôi thấy một câu dịch lệch có thể đổi cả một thương vụ. Tôi không muốn chỉ làm người khuân vác ngôn ngữ, mà muốn hiểu thông tin được chọn lọc, chuyển dịch và mã hoá lại ra sao khi đi qua biên giới.",
+            "zh": "站在谈判桌两方之间，我看到一句译偏的话可能改变一桩生意。我不想只做语言的搬运工，而想弄清楚：信息在跨越国界时，是如何被筛选、转换和重新编码的。"
+          },
+          "links": [
+            "t2",
+            "t3",
+            "v3",
+            "v4"
+          ],
+          "evidence": "07-nghien-cuu"
+        },
+        {
+          "flower": "bud|flip",
+          "when": {
+            "vi": "2026",
+            "zh": "2026"
+          },
+          "title": {
+            "vi": "Một lá thư không đỗ",
+            "zh": "一封未录取的通知"
+          },
+          "body": {
+            "vi": "Lần đầu, tôi nộp hồ sơ ngành Truyền thông quốc tế tại Đại học Nhân dân Trung Quốc, và không đỗ. Tôi buồn, nhưng không dừng lại. Tôi đọc lại bản kế hoạch của chính mình như cách tôi rà soát một nguồn tin, và thấy nó nói rất nhiều về con người tôi muốn trở thành, nhưng chưa trả lời được những câu hỏi thật sự quan trọng.",
+            "zh": "第一次申请时，我报考了中国人民大学国际传播专业，没有被录取。我很难过，但没有停下来。我像核查一个信息源那样重读自己的学习计划，发现它谈了很多我想成为什么样的人，却没有回答真正重要的问题。"
+          },
+          "compare": {
+            "head": {
+              "vi": [
+                "Câu hỏi",
+                "Năm ngoái",
+                "Năm nay"
+              ],
+              "zh": [
+                "问题",
+                "去年",
+                "今年"
+              ]
+            },
+            "rows": [
+              {
+                "q": {
+                  "vi": "Tôi học để làm gì?",
+                  "zh": "我为什么而学？"
+                },
+                "a": {
+                  "vi": "Để làm “cầu nối văn hoá”",
+                  "zh": "做“文化桥梁”"
+                },
+                "b": {
+                  "vi": "Để trả lời một câu hỏi cụ thể: khi không rõ ai đang nói, người đọc và người học đặt niềm tin thế nào?",
+                  "zh": "回答一个具体的问题：当我们不确定是谁在说话时，读者和学习者如何决定相信什么？"
+                }
+              },
+              {
+                "q": {
+                  "vi": "Tôi tạo ra giá trị gì?",
+                  "zh": "我能创造什么价值？"
+                },
+                "a": {
+                  "vi": "Thúc đẩy hiểu biết giữa hai nước",
+                  "zh": "促进两国相互理解"
+                },
+                "b": {
+                  "vi": "Một bộ hướng dẫn gắn nhãn và ghi nguồn, dùng được ngay",
+                  "zh": "一套可以直接使用的标识与来源标注指南"
+                }
+              },
+              {
+                "q": {
+                  "vi": "Cho ai?",
+                  "zh": "为谁？"
+                },
+                "a": {
+                  "vi": "“Nhân dân hai nước”",
+                  "zh": "“两国人民”"
+                },
+                "b": {
+                  "vi": "Biên tập viên, giáo viên tiếng Trung, người làm nội dung, và người học Việt Nam như học viên của chính tôi",
+                  "zh": "编辑、汉语教师、内容创作者，以及像我的学生一样的越南学习者"
+                }
+              },
+              {
+                "q": {
+                  "vi": "Vì sao lại là tôi?",
+                  "zh": "为什么是我？"
+                },
+                "a": {
+                  "vi": "Vì tôi yêu văn hoá hai nước",
+                  "zh": "因为我热爱两国文化"
+                },
+                "b": {
+                  "vi": "Vì tôi đứng ở đúng chỗ vấn đề xảy ra: rà podcast, làm nội dung, đứng lớp, phiên dịch cho ngành phim ngắn AI",
+                  "zh": "因为我就站在问题发生的地方：核查播客、做内容、教书、为AI短剧行业做口译"
+                }
+              }
+            ]
+          },
+          "list": [
+            {
+              "vi": "Những tháng sau đó, tôi vừa đi làm toàn thời gian vừa đăng 2 bài trên Tạp chí Kinh tế - Tài chính (Bộ Tài chính), một bài là tác giả chính, và viết xong một bài tổng quan về nội dung do AI tạo ra và niềm tin người tiêu dùng.",
+              "zh": "此后几个月，我一边全职工作，一边在越南财政部主管的《经济与财政》杂志发表两篇论文（其中一篇为第一作者），并完成了一篇关于AI生成内容与消费者信任的综述。"
+            },
+            {
+              "vi": "HSK6 từ 236 lên 251. Tôi mở kênh TikTok, chia sẻ công khai cả hành trình săn học bổng.",
+              "zh": "HSK6从236分提高到251分。我开设了TikTok频道，公开分享申请奖学金的全过程。"
+            },
+            {
+              "vi": "Tôi đổi trường, đổi ngành, đổi định hướng, nhưng vẫn giữ nguyên câu hỏi cũ.",
+              "zh": "我换了学校、换了专业、换了方向，但始终保留着那个问题。"
+            }
+          ],
+          "growth": {
+            "vi": "Lý tưởng thì vẫn vậy; điều tôi đổi là cách làm.",
+            "zh": "理想没有变，变的是做法。"
+          },
+          "links": [
+            "t4",
+            "t2"
+          ],
+          "evidence": "08-la-thu"
+        },
+        {
+          "flower": "rose|flip",
+          "when": {
+            "vi": "2025 – 2026",
+            "zh": "2025 – 2026"
+          },
+          "title": {
+            "vi": "Khi không rõ ai đang nói",
+            "zh": "当我们不确定是谁在说话"
+          },
+          "body": {
+            "vi": "Ba phát hiện đến gần như cùng lúc.",
+            "zh": "三个发现几乎同时到来。"
+          },
+          "list": [
+            {
+              "vi": "Trong lớp học: tôi rà gần 100 tập của hai kênh podcast luyện nghe tiếng Trung và thấy hơn 60 tập sai pinyin ở chữ đa âm, “的确” bị ghi “de”, “认真地” bị ghi “dì”. Đó đúng là những lỗi học viên của tôi sẽ nhại lại khi shadowing.",
+              "zh": "在课堂上：我检查了两个汉语听力播客频道近100期节目，发现60多期在多音字上标错了拼音，“的确”标成“de”，“认真地”标成“dì”，恰恰是我的学生跟读时会原样模仿的错误。"
+            },
+            {
+              "vi": "Trên báo: khi xử lý hàng trăm bài báo Trung – Việt cho khoá luận, tôi gặp không ít bài PR được trình bày như tin tức, và mỗi nước “ngụy trang” một kiểu.",
+              "zh": "在新闻里：为毕业论文处理数百篇中越新闻时，我发现不少软文被包装成新闻，而两国的“伪装”方式各不相同。"
+            },
+            {
+              "vi": "Trong ngành AI: phiên dịch cho một công ty phim ngắn AI ở Hàng Châu, tôi thấy AI tạo kịch bản, hình ảnh và giọng nói gần như thật. Rồi nhân vật AI 方桃子 quảng cáo kính áp tròng và bị gỡ, vì khán giả phản đối rằng nhân vật AI không thể có trải nghiệm thật.",
+              "zh": "在AI行业：为杭州一家AI短剧公司做口译时，我看到AI如何生成剧本、画面和几可乱真的声音。后来，AI角色“方桃子”出现在一则美瞳广告中，因观众质疑AI角色不可能有真实的使用体验而被撤下。"
+            },
+            {
+              "vi": "Khi viết bài tổng quan về nội dung AI và niềm tin, tôi thấy nghiên cứu về nhãn AI mới làm nhiều với tin tức và thương mại điện tử, còn rất ít với người học ngoại ngữ, nhất là ở Đông Nam Á.",
+              "zh": "撰写AI内容与信任的综述时，我发现关于AI标识的研究多集中在新闻和电商领域，针对外语学习者的研究很少，东南亚学习者更是几乎空白。"
+            }
+          ],
+          "growth": {
+            "vi": "Tôi từng bị tổn thương bởi những lời sai mà người nghe vẫn tin. Giờ tôi thấy câu chuyện ấy lặp lại ở quy mô lớn hơn, và tôi đã có công cụ để nghiên cứu nó.",
+            "zh": "我曾被别人相信的错话伤害过。如今我看到同样的事在更大的范围里重演，而我已经有了研究它的工具。"
+          },
+          "links": [
+            "t2",
+            "v1",
+            "v2"
+          ],
+          "evidence": "09-phat-hien"
+        }
+      ]
+    },
+    {
+      "mark": "結",
+      "script": "the becoming",
+      "title": {
+        "vi": "Trở thành",
+        "zh": "成为"
+      },
+      "lede": {
+        "vi": "Câu hỏi từ những năm đi học giờ đã thành một câu hỏi nghiên cứu.",
+        "zh": "少年时的那个问题，如今成了一个研究问题。"
+      },
+      "steps": [
+        {
+          "flower": "poppies|flip",
+          "when": {
+            "vi": "Hướng nghiên cứu",
+            "zh": "研究方向"
+          },
+          "title": {
+            "vi": "Hai hướng đi, một câu hỏi",
+            "zh": "两个方向，一个问题"
+          },
+          "body": {
+            "vi": "Nghề báo dạy tôi rằng ghi rõ nguồn là cách để người đọc tự điều chỉnh mức độ tin tưởng. Tôi muốn kiểm chứng điều đó trong thời đại AI, ở hai nơi tôi hiểu rõ nhất: toà soạn và lớp học.",
+            "zh": "新闻业务训练告诉我：标明来源，是让读者自己校准信任的方式。我希望在人工智能时代检验这一点，研究落在我最熟悉的两个场景：编辑部和课堂。"
+          },
+          "paths": [
+            {
+              "script": "communication",
+              "label": {
+                "vi": "Truyền thông văn hoá",
+                "zh": "文化传播方向"
+              },
+              "topic": "智能传播背景下中越网络新闻原生广告的跨文化对比研究",
+              "question": {
+                "vi": "Quảng cáo tự nhiên trên báo mạng Trung – Việt dùng cách kể chuyện và giá trị văn hoá nào để trông giống tin tức? Cách kể chuyện và nhãn AI ảnh hưởng ra sao đến việc độc giả Việt Nam nhận ra quảng cáo và tin tưởng nó? Sản phẩm: bộ hướng dẫn cho toà soạn.",
+                "zh": "中越网络新闻中的原生广告运用哪些叙事策略和文化价值，使自己看起来像新闻？叙事方式与AI标识如何影响越南读者识别广告的能力和信任程度？成果：一套编辑部操作指南。"
+              }
+            },
+            {
+              "script": "education",
+              "label": {
+                "vi": "Giáo dục tiếng Trung",
+                "zh": "国际中文教育方向"
+              },
+              "topic": "AI生成中文教学视听内容的来源标注对越南汉语学习者信任、纠错与学习效果的影响研究",
+              "question": {
+                "vi": "Khi nội dung dạy tiếng Trung có lỗi, nhãn AI giúp người học tin đúng phần đúng và bắt được phần sai, hay chỉ khiến họ nghi ngờ mọi thứ? Sản phẩm: bộ hướng dẫn cho người dạy và người làm nội dung.",
+                "zh": "当中文教学内容含有错误时，AI标识是帮助学习者相信正确的部分、发现错误的部分，还是只让他们笼统地怀疑一切？成果：一套面向教师和内容创作者的指南。"
+              }
+            }
+          ],
+          "growth": {
+            "vi": "Câu hỏi từ những năm đi học giờ đã thành một câu hỏi nghiên cứu.",
+            "zh": "少年时的那个问题，如今成了一个研究问题。"
+          },
+          "links": [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "v1",
+            "v2",
+            "v3",
+            "v4"
+          ],
+          "evidence": "10-huong-nghien-cuu"
+        },
+        {
+          "flower": "butterflower",
+          "when": {
+            "vi": "Phía trước",
+            "zh": "前方"
+          },
+          "title": {
+            "vi": "Làm cho lời nói đáng tin hơn",
+            "zh": "让话语更值得信任"
+          },
+          "body": {
+            "vi": "Học thạc sĩ ở Trung Quốc. Sau đó làm việc 1–2 năm trong ngành truyền thông số hoặc nội dung giáo dục tại Trung Quốc, để hiểu ngành từ bên trong. Rồi trở về Việt Nam, đưa bộ hướng dẫn vào toà soạn, trung tâm và cộng đồng học tiếng Trung, và tiếp tục dạy học. Khi đã đủ trải nghiệm, tôi sẽ học lên tiến sĩ.",
+            "zh": "在中国攻读硕士。毕业后，先在中国的数字传播或教育内容行业工作一到两年，从内部了解这个行业。然后回到越南，把指南带进编辑部、语言中心和汉语学习社群，继续教书。积累足够的实践经验后，继续攻读博士。"
+          },
+          "growth": {
+            "vi": "Tôi tin sự thấu hiểu giữa người dân hai nước bắt đầu từ chính những lời họ nghe mỗi ngày, và tôi muốn những lời ấy đáng tin hơn.",
+            "zh": "我相信，两国人民之间的理解，始于他们每天听到的话语；而我希望，这些话语更值得信任。"
+          },
+          "links": [
+            "v4",
+            "v2"
+          ]
+        }
+      ]
+    }
+  ],
+  "records": {
+    "script": "the records",
+    "title": {
+      "vi": "Hồ sơ",
+      "zh": "履历"
+    },
+    "groups": [
+      {
+        "title": {
+          "vi": "Nghiên cứu và công bố",
+          "zh": "研究与发表"
+        },
+        "items": [
+          {
+            "when": "2026.09 – 12",
+            "step": 9,
+            "title": {
+              "vi": "How does AI-generated content shape consumer trust? An integrative review of e-commerce and livestream commerce",
+              "zh": "How does AI-generated content shape consumer trust? An integrative review of e-commerce and livestream commerce"
+            },
+            "note": {
+              "vi": "Tác giả thứ hai · đã xong, chờ đăng",
+              "zh": "第二作者 · 已完成，待发表"
+            }
+          },
+          {
+            "when": "2026.08 – 11",
+            "step": 8,
+            "title": {
+              "vi": "Tác động của truyền thông số tới xuất khẩu hàng hoá văn hoá và sáng tạo tại các quốc gia ASEAN+3",
+              "zh": "数字传播对东盟+3国家文化创意产品出口的影响"
+            },
+            "note": {
+              "vi": "Tác giả chính · Tạp chí Kinh tế - Tài chính (Bộ Tài chính, e-ISSN 3093-3498), số in 11/2026",
+              "zh": "第一作者 · 越南财政部《经济与财政》杂志（e-ISSN 3093-3498），2026年11月刊"
+            }
+          },
+          {
+            "when": "2026.07 – 10",
+            "step": 8,
+            "title": {
+              "vi": "Tác động của bảo vệ quyền sở hữu trí tuệ và truyền thông số đến tăng trưởng kinh tế tại các quốc gia ASEAN+3, 2014 – 2024",
+              "zh": "知识产权保护与数字传播对东盟+3国家经济增长的影响（2014 – 2024）"
+            },
+            "note": {
+              "vi": "Tác giả thứ hai · Tạp chí Kinh tế - Tài chính",
+              "zh": "第二作者 · 《经济与财政》杂志"
+            }
+          },
+          {
+            "when": "2026",
+            "step": 7,
+            "title": {
+              "vi": "Khoá luận: 2015年以来中越新闻文本中物流领域专业术语翻译的对比研究",
+              "zh": "毕业论文：《2015年以来中越新闻文本中物流领域专业术语翻译的对比研究》"
+            },
+            "note": {
+              "vi": "Kho ngữ liệu Trung – Việt, phân tích đối chiếu",
+              "zh": "中越语料库，对比分析"
+            }
+          },
+          {
+            "when": "2025.09 – 2026.01",
+            "step": 7,
+            "title": {
+              "vi": "社交媒体中中国旗袍与越南奥黛文化传播及认知研究 — 以河内大学中文系学生为例",
+              "zh": "《社交媒体中中国旗袍与越南奥黛文化传播及认知研究——以河内大学中文系学生为例》"
+            },
+            "note": {
+              "vi": "Đồng tác giả · khảo sát, SPSS · kỷ yếu khoa",
+              "zh": "合作者 · 问卷调查，SPSS · 系级论文集"
+            }
+          },
+          {
+            "when": "2023.09 – 2024.02",
+            "step": 4,
+            "title": {
+              "vi": "Tính nước trong văn hoá Trung Hoa và các từ ngữ chứa thành tố “水” (có liên hệ với Việt Nam)",
+              "zh": "《中国文化中的“水”性及含“水”字根的词语（兼与越南对比）》"
+            },
+            "note": {
+              "vi": "Trưởng nhóm 3 người · kỷ yếu khoa",
+              "zh": "三人课题组组长 · 系级论文集"
+            }
+          }
+        ]
+      },
+      {
+        "title": {
+          "vi": "Giải thưởng, học bổng, chứng chỉ",
+          "zh": "奖项、奖学金与证书"
+        },
+        "items": [
+          {
+            "when": "2026",
+            "step": 4,
+            "title": {
+              "vi": "Cử nhân Ngôn ngữ Trung Quốc (Biên - Phiên dịch), ĐH Hà Nội",
+              "zh": "河内大学汉语言专业（笔译与口译方向）学士"
+            },
+            "note": {
+              "vi": "GPA 3.38/4.0 · hoàn thành chương trình tiếng Pháp B1",
+              "zh": "GPA 3.38/4.0 · 完成法语B1课程"
+            }
+          },
+          {
+            "when": "2025.08 – 12",
+            "step": 4,
+            "title": {
+              "vi": "Cuộc thi Dịch văn học Trung – Việt, Việt – Trung lần thứ I",
+              "zh": "首届中越、越中文学翻译大赛"
+            },
+            "note": {
+              "vi": "Giấy chứng nhận · dịch 《我与地坛》 · hơn 2.000 thí sinh · Tổng Lãnh sự quán Trung Quốc tại TP.HCM và Chibooks đồng tổ chức",
+              "zh": "参赛证书 · 翻译《我与地坛》 · 两千余人参赛 · 中国驻胡志明市总领事馆与Chibooks联合主办"
+            }
+          },
+          {
+            "when": "2025 – 2026",
+            "step": 8,
+            "title": {
+              "vi": "HSK6 236 → 251 · HSKK cao cấp 72",
+              "zh": "HSK六级 236 → 251分 · HSKK高级72分"
+            },
+            "note": {
+              "vi": "",
+              "zh": ""
+            }
+          },
+          {
+            "when": "ĐH",
+            "step": 4,
+            "title": {
+              "vi": "Học bổng một học kỳ học trực tuyến chương trình HSK6, ĐH Giao thông Tây An",
+              "zh": "西安交通大学一学期线上HSK6课程奖学金"
+            },
+            "note": {
+              "vi": "",
+              "zh": ""
+            }
+          },
+          {
+            "when": "ĐH",
+            "step": 7,
+            "title": {
+              "vi": "Chứng chỉ Nghiệp vụ Báo chí",
+              "zh": "新闻业务证书"
+            },
+            "note": {
+              "vi": "Học viện Báo chí và Tuyên truyền",
+              "zh": "越南新闻与宣传学院"
+            }
+          },
+          {
+            "when": "2024.01 – 05",
+            "step": 5,
+            "title": {
+              "vi": "Giải Khuyến khích, Cuộc thi Kịch nói tiếng Trung mùa 2",
+              "zh": "第二届汉语话剧比赛鼓励奖"
+            },
+            "note": {
+              "vi": "Vở Cinderella",
+              "zh": "《灰姑娘》"
+            }
+          },
+          {
+            "when": "2021",
+            "step": 3,
+            "title": {
+              "vi": "IELTS 7.0 · Chứng chỉ tin học MOS",
+              "zh": "雅思7.0 · MOS办公软件证书"
+            },
+            "note": {
+              "vi": "",
+              "zh": ""
+            }
+          }
+        ]
+      },
+      {
+        "title": {
+          "vi": "Công việc và thực tập",
+          "zh": "工作与实习"
+        },
+        "items": [
+          {
+            "when": "2026.10 –",
+            "step": 6,
+            "title": {
+              "vi": "Gloweb · Phụ trách nội dung",
+              "zh": "Gloweb · 内容负责人"
+            },
+            "note": {
+              "vi": "Chiến lược nội dung cho startup website cưới và sự kiện; kể chuyện tình xuyên văn hoá (Will & Tina, Quốc Tít…)",
+              "zh": "为婚礼与活动网站初创公司制定内容策略，讲述跨文化爱情故事（Will & Tina、Quốc Tít等）"
+            }
+          },
+          {
+            "when": "2026.05 – 10",
+            "step": 8,
+            "title": {
+              "vi": "RR Donnelley · Account Executive – CSR",
+              "zh": "RR Donnelley · 客户主管（CSR）"
+            },
+            "note": {
+              "vi": "Quản lý trọn chu trình đơn hàng: nhà cung cấp, chứng từ, thông quan, giao hàng, tồn kho; đầu mối với khách hàng lớn (GTK, GCPC, CWT)",
+              "zh": "负责订单全流程：供应商下单、单证、清关、交付计划、库存；对接GTK、GCPC、CWT等重点客户"
+            }
+          },
+          {
+            "when": "2025.12 – 2026.04",
+            "step": 7,
+            "title": {
+              "vi": "Hưng Thịnh Phát (đối tác Shenzhen Chasing Technology) · Phiên dịch kiêm hành chính",
+              "zh": "Hưng Thịnh Phát（深圳市驰心科技合作方）· 翻译兼行政"
+            },
+            "note": {
+              "vi": "Phiên dịch Trung – Việt, tìm khách hàng, soạn báo giá và hợp đồng, nghiệm thu tại nhà máy",
+              "zh": "中越口译，开发客户，起草报价与合同，随管理层赴客户工厂验收"
+            }
+          },
+          {
+            "when": "2025",
+            "step": 5,
+            "title": {
+              "vi": "Trung tâm tiếng Trung Gia Minh · Giáo viên",
+              "zh": "嘉明汉语中心 · 汉语教师"
+            },
+            "note": {
+              "vi": "Dạy HSK 1–3, xây giáo trình",
+              "zh": "教授HSK1–3级，制定教学大纲"
+            }
+          },
+          {
+            "when": "2024.12 –",
+            "step": 7,
+            "title": {
+              "vi": "Phiên dịch Trung – Anh – Việt",
+              "zh": "中英越口笔译"
+            },
+            "note": {
+              "vi": "Triển lãm, hội nghị, gặp đối tác; hợp đồng, báo giá; kính, xây dựng, in ấn, y tế, mỹ phẩm, nông sản, điện tử, phim ngắn AI",
+              "zh": "展会、会议、商务洽谈；合同与报价；玻璃、建筑、印刷、医疗、化妆品、农产品、电子、AI短剧"
+            }
+          },
+          {
+            "when": "2024.12 –",
+            "step": 0,
+            "title": {
+              "vi": "Giám thị thi quốc tế",
+              "zh": "国际考试监考"
+            },
+            "note": {
+              "vi": "TOPIK, SAT, TOEIC, TOEFL",
+              "zh": "TOPIK、SAT、TOEIC、TOEFL"
+            }
+          },
+          {
+            "when": "2024.12 – 2025.06",
+            "step": 6,
+            "title": {
+              "vi": "LIFE THH · Thực tập sinh Truyền thông doanh nghiệp",
+              "zh": "LIFE THH · 企业传播部实习生"
+            },
+            "note": {
+              "vi": "Xây cộng đồng Trạm Hán ngữ lên gần 10.000 thành viên",
+              "zh": "建立“Trạm Hán ngữ”社群，发展到近一万名成员"
+            }
+          },
+          {
+            "when": "2022.06 – 11",
+            "step": 7,
+            "title": {
+              "vi": "pTranslate · Cộng tác viên nội dung",
+              "zh": "pTranslate · 内容合作者"
+            },
+            "note": {
+              "vi": "Biên tập, dịch nội dung, tra cứu bối cảnh",
+              "zh": "编辑、翻译内容，查证背景"
+            }
+          },
+          {
+            "when": "2022.06 – 10",
+            "step": 5,
+            "title": {
+              "vi": "Oxbridge Education · Giáo viên, trợ giảng",
+              "zh": "Oxbridge Education · 教师、助教"
+            },
+            "note": {
+              "vi": "Dạy ngữ pháp tiếng Anh ở các trường cấp 2 Hà Nội",
+              "zh": "在河内多所初中教授英语语法"
+            }
+          },
+          {
+            "when": "2021.11 –",
+            "step": 5,
+            "title": {
+              "vi": "Gia sư",
+              "zh": "家教"
+            },
+            "note": {
+              "vi": "HSK 1–5; tiếng Anh thi chuyên, thi đại học; tiếng Việt cho người nước ngoài",
+              "zh": "HSK1–5级；英语专业班与高考英语；对外越南语"
+            }
+          },
+          {
+            "when": "2021.11 –",
+            "step": 7,
+            "title": {
+              "vi": "Biên dịch Anh – Việt tự do",
+              "zh": "英越自由译者"
+            },
+            "note": {
+              "vi": "Báo cáo y tế, thông số kỹ thuật, truyện tranh, phụ đề phim",
+              "zh": "医疗报告、技术参数、漫画、影视字幕"
+            }
+          }
+        ]
+      },
+      {
+        "title": {
+          "vi": "Dự án và hoạt động",
+          "zh": "项目与活动"
+        },
+        "items": [
+          {
+            "when": "2026.07 –",
+            "step": 6,
+            "title": {
+              "vi": "中国梦 - Giấc mộng Trung Hoa · Dịch, biên tập",
+              "zh": "中国梦 - Giấc mộng Trung Hoa · 翻译、编辑"
+            },
+            "note": {
+              "vi": "Văn hoá Trung Hoa, hướng dẫn du học",
+              "zh": "中华文化、留学指南"
+            }
+          },
+          {
+            "when": "2026.05 –",
+            "step": 6,
+            "title": {
+              "vi": "Kênh TikTok cá nhân",
+              "zh": "个人TikTok频道"
+            },
+            "note": {
+              "vi": "5.000+ người theo dõi trong chưa đầy 7 tháng",
+              "zh": "不到七个月，五千多名粉丝"
+            }
+          },
+          {
+            "when": "2026.05 – 09",
+            "step": 6,
+            "title": {
+              "vi": "TINH LINH · Cộng tác viên truyền thông",
+              "zh": "TINH LINH · 媒体合作者"
+            },
+            "note": {
+              "vi": "Viết bài, PR đặt bài",
+              "zh": "撰稿、媒体投放"
+            }
+          },
+          {
+            "when": "2025.01 – 06",
+            "step": 6,
+            "title": {
+              "vi": "Trạm Hán ngữ · Admin",
+              "zh": "Trạm Hán ngữ · 管理员"
+            },
+            "note": {
+              "vi": "0 → gần 10.000 thành viên",
+              "zh": "从零到近一万名成员"
+            }
+          },
+          {
+            "when": "2024.01 – 06",
+            "step": 6,
+            "title": {
+              "vi": "CLB Bóng đá ĐH Hà Nội · Nội dung – PR",
+              "zh": "河内大学足球俱乐部 · 内容与公关"
+            },
+            "note": {
+              "vi": "Trang 20.000 người theo dõi",
+              "zh": "主页两万粉丝"
+            }
+          },
+          {
+            "when": "2021.04 – 09",
+            "step": 2,
+            "title": {
+              "vi": "Libra Project · Nội dung – PR",
+              "zh": "Libra Project · 内容与公关"
+            },
+            "note": {
+              "vi": "Gây quỹ khoảng 80 triệu đồng xây trường vùng cao",
+              "zh": "筹款约八千万越南盾，为山区建校"
+            }
+          },
+          {
+            "when": "2019.10 – 2020.10",
+            "step": 2,
+            "title": {
+              "vi": "Firest Project · Sáng tạo nội dung",
+              "zh": "Firest Project · 内容创作"
+            },
+            "note": {
+              "vi": "Trang 20.000 người theo dõi; bán hàng gây quỹ trên phố đi bộ",
+              "zh": "主页两万粉丝；步行街义卖"
+            }
+          },
+          {
+            "when": "—",
+            "step": 9,
+            "title": {
+              "vi": "Rà soát podcast luyện nghe tiếng Trung",
+              "zh": "汉语听力播客核查"
+            },
+            "note": {
+              "vi": "~100 tập, hơn 60 tập có lỗi pinyin",
+              "zh": "近百期，六十余期拼音有误"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "closing": {
+    "quote": {
+      "vi": "Ngôn từ từng làm tôi đau, rồi chữa lành cho tôi. Giờ tôi mong mỗi người đọc, người học đều biết mình đang nghe điều gì, và điều ấy có thật sự đúng đắn.",
+      "zh": "语言曾经伤害过我，也治愈了我。如今，我希望每一位读者和学习者，都能知道自己听到的是什么，以及它是否真的正确。"
+    },
+    "script": "with love, Kim Chi"
+  }
+}

@@ -1,0 +1,4 @@
+Mốc 9 — Khi không rõ ai đang nói. Gợi ý: bảng rà soát podcast, ảnh chụp lỗi pinyin, ảnh buổi phiên dịch triển lãm, ảnh nhãn AI生成.
+
+Bỏ ảnh (.jpg/.png) vào thư mục này. Đặt tên theo thứ tự muốn hiện: 1.jpg, 2.jpg…
+Muốn có chú thích dưới ảnh: đặt tên ảnh như  1-lop-chuyen-anh.jpg  hoặc nhắn tôi.

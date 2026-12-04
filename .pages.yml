@@ -1,0 +1,210 @@
+# Cấu hình Pages CMS (https://app.pagescms.org) — form để sửa content.json mà không cần đụng vào code.
+# Mỗi mục chữ có hai ô: Tiếng Việt và 中文. Bỏ trống 中文 thì trang sẽ hiện bản tiếng Việt.
+
+settings:
+  content:
+    merge: true          # giữ nguyên những gì trong content.json mà form này không khai báo
+
+media:
+  - name: evidence
+    label: Ảnh minh chứng
+    input: evidence
+    output: evidence
+    categories: [image, document]
+    rename: safe
+
+components:
+  line:                  # một dòng ngắn, hai thứ tiếng
+    type: object
+    fields:
+      - { name: vi, label: Tiếng Việt, type: string }
+      - { name: zh, label: 中文, type: string }
+  para:                  # một đoạn văn, hai thứ tiếng
+    type: object
+    fields:
+      - { name: vi, label: Tiếng Việt, type: text }
+      - { name: zh, label: 中文, type: text }
+  mark:                  # nét tính cách / giá trị
+    type: object
+    list:
+      collapsible: { collapsed: true, summary: "{mark} · {name.vi}" }
+    fields:
+      - { name: id, label: Mã, type: string, readonly: true, description: "Mã dùng để nối với các mốc (t1–t4, v1–v4). Không sửa." }
+      - { name: mark, label: Chữ Hán, type: string }
+      - { name: name, label: Tên, component: line }
+      - { name: desc, label: Mô tả, component: para }
+
+content:
+  - name: story
+    label: Nội dung trang
+    icon: BookOpen01
+    type: file
+    path: content.json
+    fields:
+
+      # ───────── Mở đầu ─────────
+      - name: hero
+        label: Mở đầu (hero)
+        type: object
+        fields:
+          - { name: script, label: Chữ ký lớn, type: string }
+          - { name: name, label: Họ tên, component: line }
+          - { name: tagline, label: Câu mở đầu, component: para }
+          - { name: scroll, label: Dòng mời cuộn xuống, type: string }
+
+      # ───────── Tổng quan ─────────
+      - name: overview
+        label: Tổng quan (at a glance)
+        type: object
+        fields:
+          - { name: script, label: Chữ viết tay, type: string }
+          - { name: intro, label: Giới thiệu, component: para }
+          - { name: thread, label: Sợi chỉ xuyên suốt, component: para }
+          - { name: traitsTitle, label: Tiêu đề phần tính cách, component: line }
+          - { name: traits, label: Bốn nét tính cách, component: mark }
+          - { name: valuesTitle, label: Tiêu đề phần giá trị, component: line }
+          - { name: values, label: Bốn giá trị, component: mark }
+          - name: numbers
+            label: Con số nổi bật
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{n} · {label.vi}" }
+            fields:
+              - { name: n, label: Con số, type: string }
+              - { name: label, label: Chú thích, component: line }
+          - { name: mapTitle, label: Tiêu đề mục lục, component: line }
+          - { name: records, label: Dòng giới thiệu phần Hồ sơ, component: line }
+          - { name: readTime, label: Thời gian đọc, component: line }
+
+      # ───────── Thanh bên trái ─────────
+      - name: rail
+        label: Thanh bên trái
+        type: object
+        fields:
+          - { name: milestone, label: Chữ “Mốc”, component: line }
+          - { name: intro, label: Tên phần mở đầu, component: line }
+          - { name: records, label: Tên phần hồ sơ, component: line }
+          - { name: closing, label: Tên phần lời kết, component: line }
+
+      # ───────── Bốn chương và các mốc ─────────
+      - name: chapters
+        label: Các chương
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{mark} · {title.vi}" }
+        fields:
+          - { name: mark, label: Chữ Hán của chương, type: string }
+          - { name: script, label: Chữ viết tay, type: string }
+          - { name: title, label: Tên chương, component: line }
+          - { name: lede, label: Câu dẫn, component: para }
+          - name: steps
+            label: Các mốc
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{title.vi}" }
+            fields:
+              - name: flower
+                label: Bông hoa
+                type: select
+                description: Bông hoa vẽ cạnh mốc này. “lật” = quay ngược sang bên kia. Mốc cuối nên giữ hoa có bướm.
+                options:
+                  values:
+                    - { value: rosebud, label: Nụ hồng }
+                    - { value: rosebud|flip, label: Nụ hồng (lật) }
+                    - { value: bud, label: Nụ hoa }
+                    - { value: bud|flip, label: Nụ hoa (lật) }
+                    - { value: lily, label: Hoa ly }
+                    - { value: lily|flip, label: Hoa ly (lật) }
+                    - { value: poppies, label: Anh túc }
+                    - { value: poppies|flip, label: Anh túc (lật) }
+                    - { value: rose, label: Hoa hồng }
+                    - { value: rose|flip, label: Hoa hồng (lật) }
+                    - { value: roses, label: Chùm hồng }
+                    - { value: roses|flip, label: Chùm hồng (lật) }
+                    - { value: butterflower, label: Hoa có bướm (mốc cuối) }
+              - { name: when, label: Thời gian / nơi chốn, component: line }
+              - { name: title, label: Tiêu đề, component: line }
+              - { name: body, label: Nội dung, component: para }
+              - name: list
+                label: Gạch đầu dòng (không bắt buộc)
+                component: para
+                list:
+                  collapsible: { collapsed: true, summary: "{index}. {vi}" }
+              - name: compare
+                label: Bảng so sánh (không bắt buộc)
+                type: object
+                fields:
+                  - name: head
+                    label: Tiêu đề cột
+                    type: object
+                    fields:
+                      - { name: vi, label: Tiếng Việt, type: string, list: true }
+                      - { name: zh, label: 中文, type: string, list: true }
+                  - name: rows
+                    label: Các hàng
+                    type: object
+                    list:
+                      collapsible: { collapsed: true, summary: "{q.vi}" }
+                    fields:
+                      - { name: q, label: Câu hỏi, component: line }
+                      - { name: a, label: Cột 2, component: line }
+                      - { name: b, label: Cột 3, component: line }
+              - name: paths
+                label: Hướng nghiên cứu (không bắt buộc)
+                type: object
+                list:
+                  collapsible: { collapsed: true, summary: "{label.vi}" }
+                fields:
+                  - { name: script, label: Chữ viết tay, type: string }
+                  - { name: label, label: Tên hướng, component: line }
+                  - { name: topic, label: Đề tài (中文), type: text }
+                  - { name: question, label: Câu hỏi nghiên cứu, component: para }
+              - { name: growth, label: Điều tôi lớn lên, component: para }
+              - name: links
+                label: Nối với tính cách / giá trị
+                type: select
+                options:
+                  multiple: true
+                  values:
+                    - { value: t1, label: "t1 · 敏 Nhạy với ngôn từ" }
+                    - { value: t2, label: "t2 · 真 Không tin vội" }
+                    - { value: t3, label: "t3 · 心 Trái tim ấm, cái đầu tỉnh" }
+                    - { value: t4, label: "t4 · 恒 Bền bỉ và kỷ luật" }
+                    - { value: v1, label: "v1 · 真 Sự thật" }
+                    - { value: v2, label: "v2 · 人 Con người" }
+                    - { value: v3, label: "v3 · 文 Văn hoá" }
+                    - { value: v4, label: "v4 · 桥 Nhịp cầu" }
+              - { name: evidence, label: Thư mục ảnh minh chứng, type: string, description: "Tên thư mục trong evidence/, ví dụ 01-nam-dinh." }
+
+      # ───────── Hồ sơ ─────────
+      - name: records
+        label: Hồ sơ
+        type: object
+        fields:
+          - { name: script, label: Chữ viết tay, type: string }
+          - { name: title, label: Tiêu đề, component: line }
+          - name: groups
+            label: Các nhóm
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{title.vi}" }
+            fields:
+              - { name: title, label: Tên nhóm, component: line }
+              - name: items
+                label: Các mục (mới nhất ở trên)
+                type: object
+                list:
+                  collapsible: { collapsed: true, summary: "{when} · {title.vi}" }
+                fields:
+                  - { name: when, label: Thời gian, type: string }
+                  - { name: step, label: Nối tới mốc số, type: number, description: "Số thứ tự mốc (1–11). Để 0 nếu không nối." }
+                  - { name: title, label: Tên, component: line }
+                  - { name: note, label: Ghi chú, component: line }
+
+      # ───────── Lời kết ─────────
+      - name: closing
+        label: Lời kết
+        type: object
+        fields:
+          - { name: quote, label: Lời kết, component: para }
+          - { name: script, label: Chữ ký, type: string }

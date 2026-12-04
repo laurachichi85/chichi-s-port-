@@ -1,0 +1,4 @@
+Hồ sơ — Dự án lớn (mỗi dự án 1 ảnh đại diện).
+
+Bỏ ảnh (.jpg/.png) vào thư mục này. Đặt tên theo thứ tự muốn hiện: 1.jpg, 2.jpg…
+Muốn có chú thích dưới ảnh: đặt tên ảnh như  1-lop-chuyen-anh.jpg  hoặc nhắn tôi.

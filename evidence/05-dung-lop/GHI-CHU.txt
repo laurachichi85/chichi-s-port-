@@ -1,0 +1,4 @@
+Mốc 5 — Đứng lớp và sân khấu. Gợi ý: ảnh lớp Oxbridge, ảnh lớp Gia Minh, lớp kèm HSK (che mặt học viên nếu cần), feedback học viên, ảnh vở kịch Cinderella, giấy chứng nhận giải.
+
+Bỏ ảnh (.jpg/.png) vào thư mục này. Đặt tên theo thứ tự muốn hiện: 1.jpg, 2.jpg…
+Muốn có chú thích dưới ảnh: đặt tên ảnh như  1-lop-chuyen-anh.jpg  hoặc nhắn tôi.

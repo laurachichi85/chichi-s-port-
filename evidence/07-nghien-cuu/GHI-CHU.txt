@@ -1,0 +1,4 @@
+Mốc 7 — Không chỉ là người chuyển ngữ. Gợi ý: trang bìa 2 bài tạp chí, kỷ yếu, trang đầu khoá luận, chứng chỉ Nghiệp vụ Báo chí.
+
+Bỏ ảnh (.jpg/.png) vào thư mục này. Đặt tên theo thứ tự muốn hiện: 1.jpg, 2.jpg…
+Muốn có chú thích dưới ảnh: đặt tên ảnh như  1-lop-chuyen-anh.jpg  hoặc nhắn tôi.

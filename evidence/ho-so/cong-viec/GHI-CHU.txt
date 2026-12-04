@@ -1,0 +1,4 @@
+Hồ sơ — Công việc (ảnh nơi làm, thư xác nhận, sản phẩm).
+
+Bỏ ảnh (.jpg/.png) vào thư mục này. Đặt tên theo thứ tự muốn hiện: 1.jpg, 2.jpg…
+Muốn có chú thích dưới ảnh: đặt tên ảnh như  1-lop-chuyen-anh.jpg  hoặc nhắn tôi.

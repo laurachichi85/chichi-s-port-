@@ -1,0 +1,4 @@
+Mốc 10 — Hai hướng đi, một câu hỏi. Gợi ý: ảnh khảo sát sơ bộ (VnExpress / 界面新闻), sơ đồ thực nghiệm.
+
+Bỏ ảnh (.jpg/.png) vào thư mục này. Đặt tên theo thứ tự muốn hiện: 1.jpg, 2.jpg…
+Muốn có chú thích dưới ảnh: đặt tên ảnh như  1-lop-chuyen-anh.jpg  hoặc nhắn tôi.
