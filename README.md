@@ -13,6 +13,10 @@ Mở thử: chạy `python3 -m http.server` trong thư mục này rồi vào htt
 
 > **Nguyên tắc bắt buộc: không dùng icon.** Không thêm emoji, ký hiệu (dấu tick, dấu x, ngôi sao, mũi tên, cây kéo…), icon font, SVG icon hay ảnh icon. Nút, nhãn và trạng thái chỉ dùng chữ và màu. Hình vẽ tay (cô gái, hành tinh, tấm vé, hoa) là minh hoạ, không tính là icon.
 >
+> **Bảng màu Starry Night, chỉ 5 màu, không gradient:** `#F2E199` · `#6FB8E6` · `#ECB44D` · `#1B3A68` · `#191939`.
+>
+> **Mỗi trang vừa một màn hình** trên máy tính, không cuộn dọc.
+>
 > **Không tự vẽ hình bằng code.** Không dựng hình minh hoạ bằng SVG, CSS hay canvas; chỉ dùng hình vẽ tay trong `images/`.
 
 Toàn bộ màu, font, cỡ chữ, khoảng cách và component dùng chung nằm trong `global.css`. Mọi trang link file này **trước** css riêng của trang. Xem trực quan ở `design-system.html`.

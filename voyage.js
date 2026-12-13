@@ -51,7 +51,7 @@
     planets: [
       {
         mark: "初探", key: "Chạm Ngõ", name: "Hành tinh Chạm Ngõ", line: "Những năm lời nói làm tôi đau, và thứ đã kéo tôi đứng dậy.",
-        color: "#a8cdf2", size: 0.72, mood: "sad", land: "storm", pose: "sitstars",
+        color: "#6FB8E6", size: 0.72, mood: "sad", land: "storm", pose: "sitstars",
         asteroids: [
           { title: "Bạo lực ngôn từ", when: "Lớp 7 – lớp 11 · 2017 – 2021", mood: "scared", pose: "hugknees",
             body: "Từ cuối lớp 7 đến hết lớp 11, tôi đi qua những năm bị bạo lực ngôn từ ở trường. Rồi tôi bắt đầu quan sát: một lời nói lan đi thế nào, và vì sao người ta tin nó.",
@@ -73,7 +73,7 @@
       },
       {
         mark: "深耕", key: "Đào Sâu", name: "Hành tinh Đào Sâu", line: "Học tập, nghiên cứu, giải thưởng: những ngôi sao tôi tự thắp.",
-        color: "#c8b5ec", size: 0.9, mood: "proud", land: "study", pose: "lookup",
+        color: "#F2E199", size: 0.9, mood: "proud", land: "study", pose: "lookup",
         asteroids: [
           { title: "“很有意思”", when: "Đại học Hà Nội · 2022", mood: "shocked", pose: "wave",
             body: "Mới học, tôi khen một người bạn “很有意思”, tưởng là “ý tứ” theo nghĩa Hán Việt, hoá ra lại là “thú vị”. Thêm “对你” thì thành “có cảm tình với bạn”, còn “意思意思” lại là chuyện quà cáp.",
@@ -112,7 +112,7 @@
       },
       {
         mark: "破界", key: "Vượt Giới Hạn", name: "Hành tinh Vượt Giới Hạn", line: "Đứng lớp, phiên dịch, xây cộng đồng, kể chuyện: những nơi tôi trao lại.",
-        color: "#f8c9a6", size: 1.08, mood: "determined", land: "work", pose: "dance",
+        color: "#ECB44D", size: 1.08, mood: "determined", land: "work", pose: "dance",
         asteroids: [
           { title: "Gia sư", when: "2021 – nay", mood: "proud", pose: "wave2",
             body: "Người từng thu mình giờ đứng lớp mỗi tuần.",
@@ -152,7 +152,7 @@
       },
       {
         mark: "致远", key: "Vươn Xa", name: "Hành tinh Vươn Xa", line: "Một lá thư không đỗ, một câu hỏi rõ hơn, và con đường phía trước.",
-        color: "#f4a483", size: 1.26, mood: "proud", land: "dawn", pose: "telescope",
+        color: "#6FB8E6", size: 1.26, mood: "proud", land: "dawn", pose: "telescope",
         asteroids: [
           { title: "Trượt CSC 2026", when: "2026", mood: "shocked", pose: "back",
             body: "Lần đầu nộp hồ sơ học bổng CSC vào ngành Truyền thông quốc tế, Đại học Nhân dân Trung Quốc (RUC), tôi không đỗ. Tôi đọc lại kế hoạch của chính mình như cách rà một nguồn tin, và thấy nó nói nhiều về con người tôi muốn trở thành, nhưng chưa trả lời được câu hỏi quan trọng nhất.",
@@ -276,8 +276,11 @@
 
   // 2 · lịch trình (overview)
   html += page("lich-trinh", "pg-board", `
-    <div class="board-wrap scroll-y">
-      <h2 class="mono">${esc(B.title)}</h2>
+    <div class="board-wrap">
+      <div class="board-head">
+        <h2 class="mono">${esc(B.title)}</h2>
+        <div class="motto"><span class="han">${esc(B.motto)}</span><span class="sub">${esc(B.mottoSub)}</span><p>${esc(B.mottoLine)}</p></div>
+      </div>
       <div class="flightmap" aria-label="Lộ trình bốn hành tinh">
         <svg class="fm-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${flightPath()}" pathLength="1"/></svg>
         ${DATA.planets.map((p, i) => { const [x, y] = FM[i], n = DATA.planets.length; return `
@@ -291,7 +294,6 @@
           </span>
         </button>`; }).join("")}
       </div>
-      <div class="motto"><span class="han">${esc(B.motto)}</span><span class="sub">${esc(B.mottoSub)}</span><p>${esc(B.mottoLine)}</p></div>
       <div class="board-low">
         <div class="mission"><span class="lbl">${esc(B.missionLabel)}</span><p>${esc(B.mission)}</p><small>${esc(B.missionSub)}</small></div>
         <div class="done"><span class="lbl">${esc(B.doneLabel)}</span>${B.done.map(([n, t]) => `<div><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join("")}</div>
@@ -305,7 +307,7 @@
   const ROT = [0, 68, 142, 205, 280, 32, 110, 250];
   DATA.planets.forEach((p, i) => {
     const off = DATA.planets.slice(0, i).reduce((n, q) => n + q.asteroids.length, 0);
-    html += page(`hanh-tinh-${i + 1}`, `pg-planet${p.asteroids.length % 2 ? " mid" : ""}${p.land === "storm" ? " sky-storm" : ""}${p.land === "dawn" ? " sky-dawn" : ""}`, `
+    html += page(`hanh-tinh-${i + 1}`, `pg-planet${p.asteroids.length % 2 ? " mid" : ""}`, `
       <div class="p-head" style="--pc:${p.color}">
         <span class="mk">${p.mark}</span>
         <span class="lbl">Hành tinh ${two(i + 1)} · ${["cô bé tí hon", "cô bé lớn thêm chút", "cô gái đã lớn", "cô gái trưởng thành"][i]}</span>
@@ -371,7 +373,7 @@
     target = i; flying = Date.now();
     track.scrollTo({ left: i * track.clientWidth, behavior: reduced ? "auto" : "smooth" });
   };
-  let lock = 0;
+  let lastWheel = 0, fired = false;
   track.addEventListener("wheel", (e) => {
     if (drawerOpen) return;
     const inner = e.target.closest(".scroll-y");
@@ -381,9 +383,13 @@
     }
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;                      // trackpad sideways: native
     e.preventDefault();
+    // Một lần vuốt = một trang. Trackpad và Magic Mouse còn bắn sự kiện quán tính 1–2 giây sau khi dừng tay,
+    // nên chỉ coi là lần vuốt mới khi đã im lặng ít nhất 240ms; mọi sự kiện trong cùng một lần vuốt bị bỏ qua.
     const now = Date.now();
-    if (now - lock < 650 || Math.abs(e.deltaY) < 4) return;
-    lock = now;
+    if (now - lastWheel > 240) fired = false;
+    lastWheel = now;
+    if (fired || Math.abs(e.deltaY) < 4) return;
+    fired = true;
     go(from() + (e.deltaY > 0 ? 1 : -1));
   }, { passive: false });
   addEventListener("keydown", (e) => {

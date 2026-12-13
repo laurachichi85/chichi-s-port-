@@ -9,22 +9,22 @@ body { overflow: hidden; }
 .stars { background: var(--bg) url("images/night-sky.jpg") center / cover no-repeat; }
 
 /* ---------- minh hoạ ---------- */
-.girl { display: block; height: auto; pointer-events: none; user-select: none; filter: drop-shadow(0 0 14px #ffe9a633); }
+.girl { display: block; height: auto; pointer-events: none; user-select: none; filter: drop-shadow(0 0 14px #F2E19933); }
 
 /* ---------- route bar ---------- */
 .route { position: fixed; top: 0; left: 0; right: 0; height: var(--top); z-index: 30; display: flex; align-items: center; padding: 0 clamp(26px, 6vw, 90px);
-  background: linear-gradient(#0b0e33f2, #0b0e3300); }
+  background: none; }
 .route .line { position: relative; flex: 1; height: 3px; background: var(--line); border-radius: 2px; margin-top: -14px; }
-.route .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3), var(--c4)); border-radius: 2px; }
+.route .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--crescent-moon); border-radius: 2px; }
 .route .stop { position: absolute; top: 50%; left: calc(var(--i) / 6 * 100%); transform: translate(-50%, -50%); background: none; border: 0; padding: 0; cursor: pointer; }
 .route .dot { display: block; width: 14px; height: 14px; border-radius: 50%; border: var(--bw) solid var(--indigo-500); background: var(--navy-900); transition: border-color .3s, background .3s, transform .3s; }
 .route .nm { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 700 12px/1 var(--font-display); letter-spacing: .04em; color: var(--text-faint); transition: color .3s; }
 .route .stop:nth-child(4) .nm, .route .stop:nth-child(5) .nm, .route .stop:nth-child(6) .nm, .route .stop:nth-child(7) .nm { font: 700 15px/1 var(--font-han); }
 .route .stop:last-of-type .nm, .route .stop:nth-child(2) .nm, .route .stop:nth-child(3) .nm { font: 700 12px/1 var(--font-display); }
 .route .stop.past .dot { border-color: var(--c2); background: var(--c2); }
-.route .stop.now .dot { border-color: var(--accent); background: var(--accent); transform: scale(1.3); box-shadow: 0 0 0 5px #ffd95e33; }
+.route .stop.now .dot { border-color: var(--accent); background: var(--accent); transform: scale(1.3); box-shadow: 0 0 0 5px #ECB44D33; }
 .route .stop.now .nm { color: var(--accent); }
-.route .mini-ship { position: absolute; top: 50%; left: 0; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px #ffd95e33, 0 0 14px var(--accent); translate: -50% 0; pointer-events: none; transition: left .12s linear; }
+.route .mini-ship { position: absolute; top: 50%; left: 0; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px #ECB44D33, 0 0 14px var(--accent); translate: -50% 0; pointer-events: none; transition: left .12s linear; }
 
 /* ---------- horizontal track ---------- */
 .track { position: fixed; inset: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; }
@@ -38,7 +38,6 @@ body { overflow: hidden; }
 /* ---------- 1 · ticket ---------- */
 .pg-ticket { display: flex; align-items: center; justify-content: center; }
 .platform { display: flex; align-items: flex-end; gap: clamp(10px, 3vw, 40px); padding: 0 4vw 6vh; max-width: 1180px; width: 100%; justify-content: center; position: relative; }
-.platform::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4.4vh; height: 1px; background: linear-gradient(90deg, transparent, #3a3f56 20%, #3a3f56 80%, transparent); }
 .cat-hold { position: relative; z-index: 2; flex: none; width: clamp(110px, 13vw, 170px); transition: transform 1s cubic-bezier(.5,0,.3,1), opacity .6s; }
 .cat-hold .girl { width: 100%; animation: bob 3.6s ease-in-out infinite; }
 .cat-hold .say { position: absolute; bottom: 104%; left: -6px; width: 250px; margin: 0; opacity: 0; transform: translateY(8px); transition: opacity .6s .5s, transform .6s .5s; }
@@ -46,9 +45,9 @@ body { overflow: hidden; }
 @keyframes bob { 50% { transform: translateY(-8px); } }
 
 /* vé: ảnh vẽ tay, cắt làm hai mảnh (thân + cuống) theo đường xé; mọi vị trí tính theo ảnh gốc 774 × 1117 */
-.ticket { --gold: #ffd95e; --lav: #a3a9ff; --navy: #1d2273;
+.ticket { --gold: var(--crescent-moon); --lav: var(--blue-skies); --navy: var(--darkest-blue);
   position: relative; flex: none; width: min(460px, calc((100dvh - var(--top) - 13vh) * 774 / 1117)); aspect-ratio: 774 / 1117; container-type: inline-size;
-  filter: drop-shadow(0 24px 34px #0009); transform: rotate(-4deg) translateY(30px); opacity: 0; transition: transform 1s cubic-bezier(.2,.8,.2,1), opacity .8s; margin-bottom: 1vh; }
+  filter: drop-shadow(0 24px 34px #19193999); transform: rotate(-4deg) translateY(30px); opacity: 0; transition: transform 1s cubic-bezier(.2,.8,.2,1), opacity .8s; margin-bottom: 1vh; }
 .here .ticket { transform: rotate(-4deg); opacity: 1; }
 .t-main { position: absolute; left: 0; right: 0; bottom: 0; top: 28.11%; background: url("images/ticket-main.webp") 0 0 / 100% 100% no-repeat; }
 .t-name { position: absolute; left: 11%; right: 11%; top: 17.6%; height: 11.2%; display: flex; align-items: center; justify-content: center; gap: 2.6cqw; color: var(--navy); white-space: nowrap; }
@@ -62,14 +61,14 @@ body { overflow: hidden; }
   background: url("images/ticket-stub.webp") 0 0 / 100% 100% no-repeat; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.8cqw; text-align: center; transition: transform .25s; }
 .t-stub .t-head { font: 800 max(12px, 4.4cqw)/1.1 var(--font-display); letter-spacing: .06em; text-shadow: 0 .5cqw 0 var(--navy-950); text-transform: uppercase; color: var(--gold); }
 .t-stub .to { font: 700 max(9px, 2.4cqw)/1.2 var(--font-display); letter-spacing: .08em; color: var(--lav); }
-.t-stub .tear-hint { font: 700 max(9.5px, 2.5cqw)/1.3 var(--font-display); color: #ffe9a6; opacity: .85; }
+.t-stub .tear-hint { font: 700 max(9.5px, 2.5cqw)/1.3 var(--font-display); color: #F2E199; opacity: .85; }
 /* đang soát vé: vé rung nhẹ, cuống hé lên */
 .ticket.checking { animation: check .7s ease-in-out; }
 .ticket.checking .t-stub { transform: translateY(-6px) rotate(-1.5deg); }
 @keyframes check { 20%, 60% { rotate: 1.2deg; } 40%, 80% { rotate: -1.2deg; } }
 .ticket.torn .t-stub { pointer-events: none; animation: fall 1.4s cubic-bezier(.4,0,.6,1) forwards; }
 @keyframes fall { 22% { transform: translate(-6px, -34px) rotate(-7deg); } 100% { transform: translate(160px, 80vh) rotate(42deg); opacity: 0; } }
-.stamp { position: absolute; left: 72.5%; top: 54%; padding: 1.6cqw 3cqw; border: 2.5px solid #ff9db8; border-radius: 10px; color: #ff9db8; background: #1d2273cc; font: 800 max(11px, 3.4cqw)/1.1 var(--font-display); letter-spacing: .16em;
+.stamp { position: absolute; left: 72.5%; top: 54%; padding: 1.6cqw 3cqw; border: 2.5px solid #ECB44D; border-radius: 10px; color: #ECB44D; background: #1B3A68cc; font: 800 max(11px, 3.4cqw)/1.1 var(--font-display); letter-spacing: .16em;
   text-transform: uppercase; text-align: center; white-space: nowrap; translate: -50% -50%; transform: rotate(-12deg) scale(2.4); opacity: 0; transition: transform .35s cubic-bezier(.3,1.6,.5,1) .35s, opacity .2s .35s; pointer-events: none; }
 .stamp small { display: block; font-size: .66em; font-weight: 600; letter-spacing: .1em; }
 .ticket.torn .stamp { transform: rotate(-12deg) scale(1); opacity: .95; }
@@ -82,26 +81,27 @@ body { overflow: hidden; }
 .board-cta .btn:disabled { animation: none; opacity: 1; cursor: progress; }
 .board-cta .ic { font-size: 1.15em; line-height: 1; }
 .board-cta .t-caption { color: var(--text-muted); }
-@keyframes callme { 0%, 70%, 100% { box-shadow: 0 4px 0 var(--btn-sh), 0 0 0 0 #ffd95e66; } 85% { box-shadow: 0 4px 0 var(--btn-sh), 0 0 0 10px #ffd95e00; } }
+@keyframes callme { 0%, 70%, 100% { box-shadow: 0 4px 0 var(--btn-sh), 0 0 0 0 #ECB44D66; } 85% { box-shadow: 0 4px 0 var(--btn-sh), 0 0 0 10px #ECB44D00; } }
 .boarding .board-cta .t-caption { opacity: 0; }
 
 .t-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .t-row .lbl { width: 100%; color: var(--lav); }
 .chip.bag b { color: var(--c3); }
 .dock { position: absolute; left: -260px; bottom: 9vh; width: 240px; transition: left 1.1s cubic-bezier(.2,.8,.3,1); }
-.dock .flyer { width: 100%; filter: drop-shadow(0 0 16px #ffe9a666); }
+.dock .flyer { width: 100%; filter: drop-shadow(0 0 16px #F2E19966); }
 .boarding .dock { left: 6vw; }
 .boarding .cat-hold { transform: translate(-6vw, 20px) scale(.3); opacity: 0; }
 .launch .dock { left: 120vw; transition: left 1.3s cubic-bezier(.6,0,.8,.4); }
 
 /* ---------- 2 · board (overview) ---------- */
 .pg-board { display: flex; justify-content: center; }
-.board-wrap { width: min(1060px, 92vw); max-height: calc(100vh - var(--top)); max-height: calc(100dvh - var(--top)); padding: 3vh 4px 7vh; }
-.board-wrap h2 { margin: 0 0 14px; font: var(--type-h2); color: var(--accent); text-shadow: 0 3px 0 var(--navy-950); }
+.board-wrap { width: min(1100px, 92vw); height: calc(100vh - var(--top)); height: calc(100dvh - var(--top)); padding: 1.5vh 4px 3vh; display: flex; flex-direction: column; gap: 14px; }
+.board-head { display: flex; align-items: center; gap: 24px; }
+.board-wrap h2 { margin: 0; flex: none; font: var(--type-h2); color: var(--accent); text-shadow: 0 3px 0 var(--navy-950); }
 /* bản đồ đường bay: 4 hành tinh trên một đường bay vàng, thẻ thông tin nối bằng đường chấm */
-.flightmap { --pl: clamp(78px, 7.6vw, 104px); --gap: 30px; position: relative; height: 560px; margin: 0 0 18px; }
+.flightmap { --pl: clamp(78px, 7.6vw, 104px); --gap: 30px; position: relative; flex: 1 1 auto; min-height: 320px; }
 .fm-path { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.fm-path path { fill: none; stroke: var(--gold-400); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 6px #ffd95ecc) drop-shadow(0 0 18px #ffd95e66);
+.fm-path path { fill: none; stroke: var(--gold-400); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 6px #ECB44Dcc) drop-shadow(0 0 18px #ECB44D66);
   stroke-dasharray: 1; stroke-dashoffset: 1; }
 .here .fm-path path { animation: fly 2.2s var(--ease-out) .2s forwards; }
 @keyframes fly { to { stroke-dashoffset: 0; } }
@@ -123,15 +123,14 @@ body { overflow: hidden; }
 .fm-line { font: var(--type-body-sm); color: var(--text-muted); }
 .fm-meta { padding-top: 6px; border-top: var(--bw) dashed var(--line); font: 700 12px/1.3 var(--font-display); letter-spacing: .04em; color: var(--text-faint); }
 .fm-stop:focus { outline: none; } .fm-stop:focus-visible .fm-card { outline: 2px dashed var(--accent); outline-offset: 3px; }
-.board-low { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px; margin-top: 18px; }
-.mission { padding: 20px 22px; border: var(--bw) dashed var(--indigo-500); border-radius: var(--r-lg); background: #12164999; }
-.mission p { margin: 8px 0; font: var(--type-h3); }
+.board-low { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 14px; flex: none; }
+.mission { padding: 12px 16px; border: var(--bw) dashed var(--line-strong); border-radius: var(--r-lg); background: var(--surface-glass); }
+.mission p { margin: 4px 0; font: 700 clamp(14px, 1.2vw, 16.5px)/1.35 var(--font-display); }
 .mission small { font: var(--type-caption); color: var(--muted); }
-.done { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-content: start; }
+.done { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; align-content: start; }
 .done .lbl { grid-column: 1 / -1; }
-.done div:last-child:nth-child(even) { grid-column: 1 / -1; }
-.done div { padding: 12px 14px; border: var(--bw) solid var(--line); border-radius: var(--r-md); background: var(--surface); }
-.done b { display: block; font: 800 30px/1.1 var(--font-display); color: var(--accent); text-shadow: 0 3px 0 var(--navy-950); }
+.done div { padding: 10px 12px; border: var(--bw) solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+.done b { display: block; font: 800 clamp(19px, 1.7vw, 24px)/1.1 var(--font-display); color: var(--accent); }
 .done span { font: var(--type-caption); color: var(--muted); display: block; }
 
 /* ---------- 3–6 · planets ---------- */
@@ -151,7 +150,7 @@ body { overflow: hidden; }
    nên chân cô đặt ở 270 × tỉ lệ của hình, tính theo khung trang để không bao giờ bị cắt.
    Hành tinh có tiểu hành tinh nằm giữa (.mid): cô gái thấp lại để không đè lên nó (tâm ở 42% chiều cao trang). */
 .planet-cat { --lh: 50vh; --b: max(100vw * 270 / 1400, var(--lh) * 270 / 500); position: absolute; left: 50%; bottom: calc(var(--b) - 16px); z-index: 2;
-  width: auto; max-width: 42vw; object-fit: contain; height: calc(min(25vh, 230px) * var(--ps, 1)); translate: -50% 0; filter: drop-shadow(0 0 10px #ffe9a640); }
+  width: auto; max-width: 42vw; object-fit: contain; height: calc(min(25vh, 230px) * var(--ps, 1)); translate: -50% 0; filter: drop-shadow(0 0 10px #F2E19940); }
 .pg-planet.mid .planet-cat { height: min(calc(min(25vh, 230px) * var(--ps, 1)), max(130px, calc(58vh - var(--b) - 64px))); }
 .pg-planet .planet-cat { opacity: 0; transition: opacity .6s .6s; }
 .pg-planet.here .planet-cat { opacity: 1; }
@@ -161,7 +160,7 @@ body { overflow: hidden; }
   background: none; border: 0; padding: 0; cursor: pointer; pointer-events: auto; opacity: 0; transition: opacity .6s; }
 .here .rock { opacity: 1; transition-delay: calc(.3s + var(--d) / 4); }
 .rock .orb { position: relative; display: block; width: 80px; height: 80px; animation: drift 6s ease-in-out var(--d) infinite;
-  filter: drop-shadow(0 8px 12px #05071fb3); transition: transform .3s var(--ease-out), filter .3s; }
+  filter: drop-shadow(0 8px 12px #191939b3); transition: transform .3s var(--ease-out), filter .3s; }
 .rock .orb img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .rock .orb .num { position: absolute; left: 50%; bottom: -8px; translate: -50% 0; padding: 2px 9px; border: var(--bw) solid var(--pc); border-radius: var(--r-pill);
   background: var(--navy-900); font: 800 11px/1.25 var(--font-display); letter-spacing: .06em; color: var(--pc); transition: background .3s, color .3s; }
@@ -175,7 +174,7 @@ body { overflow: hidden; }
 
 /* ---------- drawer ---------- */
 /* ---------- câu chuyện: hộp nội dung nổi giữa màn hình ---------- */
-.scrim { position: fixed; inset: 0; z-index: 40; background: #05071fcc; backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity .35s; }
+.scrim { position: fixed; inset: 0; z-index: 40; background: #191939cc; backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity .35s; }
 .scrim.open { opacity: 1; pointer-events: auto; }
 .drawer { position: fixed; left: 50%; top: 50%; z-index: 41; width: min(820px, 92vw); max-height: min(84vh, 720px); max-height: min(84dvh, 720px);
   display: grid; grid-template-columns: 250px minmax(0, 1fr); overflow: hidden;
@@ -185,7 +184,7 @@ body { overflow: hidden; }
 .drawer.open { transform: none; opacity: 1; visibility: visible; transition: transform .45s var(--ease-pop), opacity .25s, visibility 0s; }
 .drawer .x { position: absolute; top: 14px; right: 14px; z-index: 2; }
 .d-art { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 30px 18px; text-align: center;
-  background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--pc) 32%, transparent), transparent 68%), var(--navy-950); border-right: var(--bw) solid var(--line); }
+  background: var(--darkest-blue); border-right: var(--bw) solid var(--line); }
 .d-art .girl { width: auto; height: 210px; max-width: 210px; object-fit: contain; animation: pop .5s var(--ease-pop); }
 .d-count { font: 800 13px/1 var(--font-display); letter-spacing: .1em; color: var(--text-faint); white-space: nowrap; }
 .d-scroll { overflow-y: auto; padding: 34px 36px 30px; overscroll-behavior: contain; }
@@ -212,18 +211,10 @@ body { overflow: hidden; }
 .d-nav .btn { max-width: 48%; overflow: hidden; text-overflow: ellipsis; }
 
 /* ---------- board · core message ---------- */
-.motto { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 10px; padding: 14px 18px; border: var(--bw) dashed var(--indigo-500); border-radius: var(--r-lg); background: #12164999; }
-.motto .han { font: 700 clamp(26px, 2.6vw, 34px)/1.1 var(--font-han); color: var(--love); text-shadow: 0 3px 0 var(--navy-950); }
-.motto .sub { font: var(--type-h3); color: var(--accent); }
-.motto p { flex-basis: 100%; margin: 2px 0 0; font: var(--type-body); color: var(--text-muted); }
-
-/* ---------- bầu trời: tối dần rồi sáng lên (初探), bình minh (致远) ---------- */
-.sky-storm::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(#05071fd9, #0b0e3399 60%, transparent); }
-.here.sky-storm::before { animation: clear 1.6s 7s forwards; }
-@keyframes clear { to { opacity: .25; } }
-.sky-dawn::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 3s .4s;
-  background: radial-gradient(ellipse 70% 55% at 50% 78%, #f4a48366, #f4a4831f 55%, transparent 75%); }
-.here.sky-dawn::before { opacity: 1; }
+.motto { flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0; padding: 8px 14px; border: var(--bw) dashed var(--line-strong); border-radius: var(--r-md); background: var(--surface-glass); }
+.motto .han { font: 700 clamp(20px, 1.9vw, 26px)/1.1 var(--font-han); color: var(--love); }
+.motto .sub { font: 700 15px/1.2 var(--font-display); color: var(--accent); }
+.motto p { flex-basis: 100%; margin: 0; font: var(--type-body-sm); color: var(--text-muted); }
 
 /* ---------- 7 · flower planet ---------- */
 .pg-end { display: flex; flex-direction: column; }
@@ -246,14 +237,24 @@ body { overflow: hidden; }
 .g-clip { position: absolute; inset: 0; overflow: hidden; }
 .g-ground { position: absolute; left: 50%; top: 30%; width: max(150vw, 1400px); aspect-ratio: 1; translate: -50% 0; border-radius: 50%;
   background: url("images/planets/ground-jupiter.webp") center / cover no-repeat; }
-.garden-girl { position: absolute; left: 50%; bottom: 70%; height: min(22vh, 200px); width: auto; translate: -50% 4px; filter: drop-shadow(0 0 10px #ffe9a640); }
+.garden-girl { position: absolute; left: 50%; bottom: 70%; height: min(22vh, 200px); width: auto; translate: -50% 4px; filter: drop-shadow(0 0 10px #F2E19940); }
 .flower { position: absolute; transform: translate(-50%, calc(-100% + 4px)); transform-origin: 50% 100%; background: none; border: 0; padding: 0; cursor: pointer; line-height: 0; animation: sway 4s ease-in-out var(--d) infinite; }
-.flower:hover, .flower:focus-visible { filter: drop-shadow(0 0 12px #ffe9a6); }
+.flower:hover, .flower:focus-visible { filter: drop-shadow(0 0 12px #F2E199); }
 .flower:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
 .flower img { display: block; width: auto; pointer-events: none; }
 .flower.fresh img { animation: bloom 1.2s cubic-bezier(.3,1.5,.5,1); transform-origin: 50% 100%; }
 @keyframes sway { 50% { transform: translate(-50%, calc(-100% + 4px)) rotate(4deg); } }
 @keyframes bloom { from { transform: scale(0, .1); } }
+
+/* ---------- màn hình thấp: thu gọn để mỗi trang vẫn vừa một màn ---------- */
+@media (min-width: 761px) and (max-height: 940px) {
+  .flightmap { --pl: 72px; --gap: 16px; }
+  .fm-line { display: none; }
+  .fm-card { padding: 10px 14px; gap: 4px; }
+  .board-wrap { gap: 10px; }
+  .done div { padding: 8px 10px; }
+  .done span { font-size: 11px; }
+}
 
 /* ---------- small screens ---------- */
 @media (max-width: 760px) {
@@ -264,8 +265,7 @@ body { overflow: hidden; }
   .page { overflow-y: auto; }
   .pg-ticket { align-items: flex-start; }
   .platform { flex-direction: column; align-items: center; gap: 4px; padding: 10px 0 90px; }
-  .platform::after { display: none; }
-  .cat-hold { width: 78px; align-self: flex-start; margin-left: 6vw; }
+    .cat-hold { width: 78px; align-self: flex-start; margin-left: 6vw; }
   .cat-hold .say { left: 108%; bottom: 12%; width: min(230px, 62vw); font-size: 12.5px; padding: 9px 11px; }
   .ticket { width: min(86vw, 400px); transform: rotate(-2deg) translateY(30px); }
   .here .ticket { transform: rotate(-2deg); }
@@ -276,13 +276,17 @@ body { overflow: hidden; }
   .hint { bottom: 12px; font-size: 11px; white-space: nowrap; }
   .dock { width: 150px; bottom: 30px; }
   .flightmap { height: auto; display: grid; gap: 14px; margin: 8px 0 20px; padding-left: 4px; }
-  .flightmap::before { content: ""; position: absolute; left: calc(4px + var(--pl) / 2); top: 30px; bottom: 30px; border-left: 3px solid var(--gold-400); filter: drop-shadow(0 0 6px #ffd95ecc); }
+  .flightmap::before { content: ""; position: absolute; left: calc(4px + var(--pl) / 2); top: 30px; bottom: 30px; border-left: 3px solid var(--gold-400); filter: drop-shadow(0 0 6px #ECB44Dcc); }
   .fm-path { display: none; }
   .fm-stop { position: relative; left: auto; top: auto; translate: none; width: 100%; height: auto; display: grid; grid-template-columns: var(--pl) minmax(0, 1fr); align-items: center; gap: 14px; }
   .fm-stop::after { display: none; }
   .fm-planet { width: var(--pl); height: var(--pl); }
   .fm-stop .fm-card, .fm-stop.down .fm-card, .fm-stop.up .fm-card { position: static; width: auto; translate: none; }
+  .board-wrap { height: auto; align-self: flex-start; }
+  .flightmap { flex: none; }
+  .board-head { flex-direction: column; align-items: stretch; gap: 10px; }
   .board-low { grid-template-columns: minmax(0, 1fr); }
+  .done { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .p-head { position: relative; top: auto; left: auto; transform: none; margin: 2vh auto 0; }
   .belt { position: relative; inset: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; padding: 18px 16px 40vh; pointer-events: auto; }
   .rock { position: static; transform: none; width: auto; }

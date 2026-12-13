@@ -1,6 +1,6 @@
 /* Nội dung nằm trong content.json (sửa qua Pages CMS, xem .pages.yml) — không cần đụng vào file này. */
 fetch("content.json", { cache: "no-cache" }).then((r) => r.json()).then((S) => {
-  const COLORS = ["#a8cdf2", "#c8b5ec", "#f2b5d4", "#f8c9a6"];
+  const COLORS = ["#6FB8E6", "#F2E199", "#ECB44D", "#6FB8E6"];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let lang = localStorage.getItem("kc-lang") || "vi";
