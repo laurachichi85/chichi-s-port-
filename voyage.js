@@ -7,7 +7,7 @@
   const two = (n) => String(n).padStart(2, "0");
 
   /* ================= nội dung ================= */
-  const DATA = {
+  const DATA_VI = {
     ticket: {
       head: "Vé du hành liên hành tinh",
       no: "KC · 2004",
@@ -209,6 +209,27 @@
     }
   };
 
+  /* ================= ngôn ngữ =================
+     Bản dịch nằm trong i18n.js. Khách mới vào sẽ chọn ngôn ngữ trước; lựa chọn được nhớ (localStorage "kc-lang"). */
+  const I18N = window.KC_I18N || { vi: { ui: {} } };
+  const LANGS = [["en", "English"], ["zh", "中文"], ["vi", "Tiếng Việt"]];
+  const merge = (a, b) => {
+    if (b === undefined) return a;
+    if (Array.isArray(a)) return a.map((x, k) => merge(x, b[k]));
+    if (a && typeof a === "object") { const o = { ...a }; for (const k in b) o[k] = merge(a[k], b[k]); return o; }
+    return b;
+  };
+  const fmt = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => o[k]);
+  let saved = null; try { saved = localStorage.getItem("kc-lang"); } catch {}
+
+  function boot(lang) {
+  const DATA = merge(DATA_VI, (I18N[lang] || {}).data);
+  const U = { ...I18N.vi.ui, ...((I18N[lang] || {}).ui || {}) };
+  document.documentElement.lang = { en: "en", zh: "zh-Hans", vi: "vi" }[lang] || "vi";
+  document.title = U.docTitle;
+  document.getElementById("hint").textContent = U.hint;
+  document.getElementById("route").setAttribute("aria-label", U.route);
+
   /* ================= hình vẽ ================= */
   // cô gái: mỗi dáng là một ảnh riêng trong images/girl/, chọn theo từng câu chuyện
   const POSE_BY_MOOD = { calm: "back", happy: "twirl", sad: "hugknees", scared: "hugknees", shocked: "back", angry: "wand", determined: "run",
@@ -260,7 +281,7 @@
         </div>
         <div class="t-stub" id="stub" aria-hidden="true">
           <span class="t-head">${esc(T.head)}</span>
-          <span class="mono to">${esc(T.no)} · 4 hành tinh</span>
+          <span class="mono to">${esc(T.no)} · ${esc(U.planets4)}</span>
           <span class="tear-hint">${esc(T.stubHint)}</span>
         </div>
       </div>
@@ -281,7 +302,7 @@
         </div>
       </div>
     </div>
-    <div class="dock">${girl("leap", "flyer")}</div>`, "Sân ga");
+    <div class="dock">${girl("leap", "flyer")}</div>`, U.stops[0]);
 
   // 2 · lịch trình (overview)
   html += page("lich-trinh", "pg-board", `
@@ -290,16 +311,16 @@
         <h2 class="mono">${esc(B.title)}</h2>
         <div class="motto card card--gold"><span class="t-label">${esc(B.mottoSub)}</span><p><span class="han">${esc(B.motto)}</span>${esc(B.mottoLine)}</p></div>
       </div>
-      <div class="flightmap" aria-label="Lộ trình bốn hành tinh">
+      <div class="flightmap" aria-label="${esc(U.flightmapAria)}">
         <svg class="fm-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${flightPath()}" pathLength="1"/></svg>
         ${DATA.planets.map((p, i) => { const [x, y] = FM[i], n = DATA.planets.length; return `
         <button class="fm-stop ${i % 2 ? "up" : "down"}" type="button" data-go="${i + 2}" style="--x:${x}%;--y:${y}%;--pc:${p.color};--ax:${[0.28, 0.5, 0.5, 0.72][i] ?? 0.5};--i:${i}">
           <img class="fm-planet" src="images/planets/ground-${GROUND[p.land] || "moon"}.webp" alt="" draggable="false">
           <span class="fm-card card">
-            <span class="t-label">${i === 0 ? "Khởi hành" : i === n - 1 ? "Điểm đến" : `Trạm dừng ${two(i + 1)}`}</span>
+            <span class="t-label">${esc(i === 0 ? U.depart : i === n - 1 ? U.arrive : fmt(U.stopN, { n: two(i + 1) }))}</span>
             <span class="fm-title"><span class="han">${p.mark}</span><b>${esc(p.key)}</b></span>
             <span class="fm-line">${esc(p.line)}</span>
-            <span class="fm-meta">Chặng ${two(i + 1)} · ${p.asteroids.length} tiểu hành tinh</span>
+            <span class="fm-meta">${esc(fmt(U.leg, { n: two(i + 1), k: p.asteroids.length }))}</span>
           </span>
         </button>`; }).join("")}
       </div>
@@ -307,7 +328,7 @@
         <div class="mission card"><span class="lbl">${esc(B.missionLabel)}</span><p>${esc(B.mission)}</p><small>${esc(B.missionSub)}</small></div>
         <div class="done card"><span class="lbl">${esc(B.doneLabel)}</span>${B.done.map(([n, t]) => `<div><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join("")}</div>
       </div>
-    </div>`, "Lịch trình");
+    </div>`, U.stops[1]);
 
   // 3–6 · bốn hành tinh
   // tiểu hành tinh xếp thành vòng cung giữa tiêu đề và mặt đất
@@ -319,7 +340,7 @@
     html += page(`hanh-tinh-${i + 1}`, `pg-planet${p.asteroids.length % 2 ? " mid" : ""}`, `
       <div class="p-head" style="--pc:${p.color}">
         <span class="mk">${p.mark}</span>
-        <span class="lbl">Hành tinh ${two(i + 1)} · ${["cô bé tí hon", "cô bé lớn thêm chút", "cô gái đã lớn", "cô gái trưởng thành"][i]}</span>
+        <span class="lbl">${esc(fmt(U.planetLbl, { n: two(i + 1) }))} · ${esc(U.ages[i])}</span>
         <h2>${esc(p.name)}</h2>
         <p>${esc(p.line)}</p>
       </div>
@@ -331,7 +352,7 @@
       ${land(p)}
       <img class="girl planet-cat" src="${GIRL}${poseOf(p)}.webp?v=2" alt="" aria-hidden="true" draggable="false" style="--ps:${p.size}">
       <div class="cat pcat" data-cat="idle" aria-hidden="true"></div>
-      <p class="tap mono">bấm vào một tiểu hành tinh để nghe chuyện</p>`, p.name);
+      <p class="tap mono">${esc(U.tap)}</p>`, p.name);
   });
 
   // 7 · trạm cuối: hành tinh hoa
@@ -364,13 +385,13 @@
       <div class="g-clip"><div class="g-ground"></div></div>
       ${girl("moon", "garden-girl")}
       <div class="cat cat-sleep" data-cat="sleep" aria-hidden="true"></div>
-    </div>`, "Hành tinh hoa");
+    </div>`, U.stops[6]);
 
   track.innerHTML = html;
 
   /* ================= tuyến bay (thanh trên cùng) ================= */
   const route = document.getElementById("route");
-  const stopNames = ["Sân ga", "Lịch trình", "初探", "深耕", "破界", "致远", "Hành tinh hoa"];
+  const stopNames = U.stops;
   route.innerHTML = `<div class="line"><span class="fill"></span>${stopNames.map((s, i) => `
     <button class="stop" type="button" data-go="${i}" style="--i:${i}"><span class="dot"></span><span class="nm">${esc(s)}</span></button>`).join("")}
     <span class="mini-ship"></span></div>`;
@@ -567,7 +588,7 @@
   }
   track.addEventListener("scroll", () => requestAnimationFrame(onScroll), { passive: true });
   onScroll();
-  if (matchMedia("(pointer: coarse)").matches) document.getElementById("hint").textContent = "vuốt sang trái để bay";
+  if (matchMedia("(pointer: coarse)").matches) document.getElementById("hint").textContent = U.swipe;
   setTimeout(() => pageEls[0].classList.add("here"), 60);
 
   /* ================= lên tàu: bấm nút → soát vé, xé cuống → cất cánh ================= */
@@ -595,7 +616,7 @@
     const p = DATA.planets[pi], a = p.asteroids[ai];
     drawer.style.setProperty("--pc", p.color);
     drawer.innerHTML = `
-      <div class="d-bar"><span>${p.mark} ${esc(p.name)} · tiểu hành tinh ${two(ai + 1)}</span><button class="x btn btn--sm" type="button">Đóng</button></div>
+      <div class="d-bar"><span>${p.mark} ${esc(p.name)} · ${esc(fmt(U.ast, { n: two(ai + 1) }))}</span><button class="x btn btn--sm" type="button">${esc(U.close)}</button></div>
       <div class="d-art">${girl(poseOf(a), "k-mood")}<span class="d-count t-num">${two(ai + 1)} / ${two(p.asteroids.length)}</span></div>
       <div class="d-scroll">
         <h3 id="drawerTitle">${esc(a.title)}</h3>
@@ -604,11 +625,11 @@
         ${a.list ? `<ul>${a.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
         ${a.table ? `<table class="cmp">${a.table.map((r, k) => `<tr>${r.map((c, j) => k === 0 || j === 0 ? `<th>${esc(c)}</th>` : `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>` : ""}
         ${a.dirs ? `<div class="dirs">${a.dirs.map(([l, t, q]) => `<div><span class="lbl">${esc(l)}</span><p class="topic">${esc(t)}</p><p>${esc(q)}</p></div>`).join("")}</div>` : ""}
-        ${a.wins ? `<div class="wins"><span class="lbl">Thành tích</span>${a.wins.map((w) => `<span class="chip">${esc(w)}</span>`).join("")}</div>` : ""}
+        ${a.wins ? `<div class="wins"><span class="lbl">${esc(U.wins)}</span>${a.wins.map((w) => `<span class="chip">${esc(w)}</span>`).join("")}</div>` : ""}
         <div class="lesson card card--accent"><p>${esc(a.lesson)}</p></div>
         <div class="d-nav">
-          ${ai > 0 ? `<button class="btn btn--ghost btn--sm" type="button" data-step="-1">Trước: ${esc(p.asteroids[ai - 1].title)}</button>` : "<span></span>"}
-          ${ai < p.asteroids.length - 1 ? `<button class="btn btn--ghost btn--sm" type="button" data-step="1">Tiếp: ${esc(p.asteroids[ai + 1].title)}</button>` : ""}
+          ${ai > 0 ? `<button class="btn btn--ghost btn--sm" type="button" data-step="-1">${esc(U.prev)}: ${esc(p.asteroids[ai - 1].title)}</button>` : "<span></span>"}
+          ${ai < p.asteroids.length - 1 ? `<button class="btn btn--ghost btn--sm" type="button" data-step="1">${esc(U.next)}: ${esc(p.asteroids[ai + 1].title)}</button>` : ""}
         </div>
       </div>`;
     drawer.dataset.p = pi; drawer.dataset.a = ai;
@@ -664,9 +685,9 @@
   function grow() {
     garden.querySelectorAll(".flower").forEach((el) => el.remove());
     let k = 0;
-    E.wishes.forEach((w) => { place(order[k % order.length], k, "Hái một bông hoa để nhận lời chúc", { from: E.wishFrom, text: w }); k++; });
+    E.wishes.forEach((w) => { place(order[k % order.length], k, U.pick, { from: E.wishFrom, text: w }); k++; });
     const mine = load();
-    mine.forEach((n, j) => { place(order[k % order.length], k, `Bông hoa của ${n.name}`, { from: `Lời nhắn của ${n.name}`, text: n.msg }, j === mine.length - 1 && n.fresh); k++; });
+    mine.forEach((n, j) => { place(order[k % order.length], k, fmt(U.flowerOf, { name: n.name }), { from: fmt(U.noteOf, { name: n.name }), text: n.msg }, j === mine.length - 1 && n.fresh); k++; });
   }
   document.getElementById("bookForm").addEventListener("submit", (e) => {
     e.preventDefault();
@@ -679,4 +700,39 @@
   });
   grow();
   let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(grow, 200); });
+
+  /* nút đổi ngôn ngữ ở góc dưới bên trái */
+  const sw = document.createElement("div");
+  sw.className = "lang-sw"; sw.setAttribute("role", "group"); sw.setAttribute("aria-label", U.langLabel);
+  sw.innerHTML = LANGS.map(([k, n]) => `<button type="button" data-lang="${k}" class="${k === lang ? "on" : ""}" aria-pressed="${k === lang}" title="${esc(n)}">${{ en: "EN", zh: "中", vi: "VI" }[k]}</button>`).join("");
+  sw.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-lang]"); if (!b || b.dataset.lang === lang) return;
+    try { localStorage.setItem("kc-lang", b.dataset.lang); } catch {}
+    location.reload();
+  });
+  document.body.appendChild(sw);
+  }
+
+  /* màn chọn ngôn ngữ cho khách mới */
+  function pickLang() {
+    const el = document.createElement("div");
+    el.className = "lang-pick";
+    el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-labelledby", "langTitle");
+    el.innerHTML = `<div class="lp-win card card--gold">
+      <span class="t-label" id="langTitle">Language · 语言 · Ngôn ngữ</span>
+      <p class="lp-lead">Choose a language to begin the journey<br><span class="lp-zh">请选择语言，开始旅程</span></p>
+      <div class="lp-opts">${LANGS.map(([k, n]) => `<button class="btn ${k === "vi" ? "btn--ghost" : "btn--primary"} btn--block" type="button" data-lang="${k}">${n}</button>`).join("")}</div>
+    </div>`;
+    document.body.appendChild(el);
+    el.querySelector("button").focus();
+    el.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-lang]"); if (!b) return;
+      try { localStorage.setItem("kc-lang", b.dataset.lang); } catch {}
+      el.classList.add("out");
+      setTimeout(() => el.remove(), 400);
+      boot(b.dataset.lang);
+    });
+  }
+
+  if (I18N[saved] && LANGS.some(([k]) => k === saved)) boot(saved); else pickLang();
 })();

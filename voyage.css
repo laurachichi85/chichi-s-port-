@@ -345,3 +345,20 @@ body { overflow: hidden; }
 @keyframes rock { 0%, 100% { transform: rotate(-3.5deg); } 50% { transform: rotate(3.5deg); } }
 .planet-cat { transform-origin: 50% 100%; animation: sway 5s ease-in-out infinite; }
 .garden-girl { transform-origin: 50% 100%; animation: rock 6s ease-in-out infinite; }
+
+/* ---------- ngôn ngữ: màn chọn cho khách mới + nút đổi nhanh ---------- */
+.lang-pick { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; background: rgba(25, 25, 57, .78); transition: opacity .4s; }
+.lang-pick.out { opacity: 0; pointer-events: none; }
+.lp-win { --cp: 22px; width: min(420px, 100%); box-shadow: var(--shadow-sticker); animation: pop .5s var(--ease-pop); }
+.lp-lead { margin: 4px 0 18px; font: var(--type-body); color: var(--text); text-align: center; }
+.lp-zh { color: var(--text-muted); }
+.lp-opts { display: grid; gap: 12px; }
+.lang-sw { position: fixed; left: 16px; bottom: 16px; z-index: 30; display: flex; gap: 6px; }
+.lang-sw button { min-width: 38px; height: 34px; padding: 0 8px; border: var(--bw) solid var(--blue-skies); border-radius: var(--r-sm); background: var(--darkest-blue);
+  color: var(--blue-skies); font: 400 20px/1 var(--font-pixel); cursor: pointer; box-shadow: 3px 3px 0 var(--darkest-blue); }
+.lang-sw button.on { background: var(--crescent-moon); border-color: var(--crescent-moon); color: var(--darkest-blue); }
+.lang-sw button:focus-visible { outline: 2px solid var(--starlight); outline-offset: 2px; }
+/* chữ Hán: không giãn chữ kiểu tiêu đề Latin */
+:lang(zh) .t-stub .t-head, :lang(zh) .lbl, :lang(zh) .t-label { letter-spacing: .04em; }
+.hint:empty { display: none; }
+@media (max-width: 760px) { .lang-sw { left: auto; right: 10px; bottom: 10px; } .lang-sw button { min-width: 32px; height: 30px; font-size: 18px; } }

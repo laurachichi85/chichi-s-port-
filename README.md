@@ -39,3 +39,9 @@ Toàn bộ màu, font, cỡ chữ, khoảng cách và component dùng chung nằ
 `images/girl/*.webp` là ảnh loop lấy từ `cosmic-girl-motion-kit/loops/` (đã cắt sát viền, đổi về tên dáng cũ). Ảnh tĩnh gốc nằm trong `images/girl/still/` và được dùng khi người xem bật giảm chuyển động. Dáng `face` chưa có bản loop nên vẫn tĩnh.
 
 Hành tinh lớn xoay nhẹ qua lại (±5°), hành tinh trên bản đồ lộ trình vừa nổi vừa nghiêng.
+
+## Ngôn ngữ
+
+Trang có ba ngôn ngữ: English, 中文 (giản thể) và Tiếng Việt. Khách mới vào sẽ thấy màn chọn ngôn ngữ trước; lựa chọn được nhớ trong trình duyệt (`localStorage` khoá `kc-lang`). Ba nút EN · 中 · VI ở góc dưới để đổi lại.
+
+Nội dung gốc tiếng Việt nằm trong `DATA_VI` (voyage.js). Bản dịch nằm trong `i18n.js`: `KC_I18N.en.data` / `KC_I18N.zh.data` có cùng cấu trúc với `DATA_VI` (chỉ phần chữ), `ui` là chữ giao diện. Sửa nội dung tiếng Việt thì nhớ sửa cả hai bản dịch.

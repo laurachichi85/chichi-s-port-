@@ -311,11 +311,11 @@
   --c1: var(--blue-skies); --c2: var(--starlight); --c3: var(--crescent-moon); --c4: var(--blue-skies);
 
   /* ---------- 3. Tokens · chữ ---------- */
-  --font-display: "Baloo 2", "Nunito", system-ui, sans-serif;   /* tiêu đề, nút, nhãn, số */
-  --font-body: "Nunito", "Baloo 2", system-ui, sans-serif;      /* đoạn văn */
+  --font-display: "Baloo 2", "Nunito", "Noto Sans SC", system-ui, sans-serif;   /* tiêu đề, nút, nhãn, số */
+  --font-body: "Nunito", "Baloo 2", "Noto Sans SC", system-ui, sans-serif;      /* đoạn văn */
   --font-han: "Noto Sans TC", "Noto Sans SC", sans-serif;       /* chữ Hán */
   --font-script: "Whispering Signature", cursive;               /* chữ ký, nhấn */
-  --font-pixel: "VT323", "Baloo 2", monospace;                  /* thanh cửa sổ, nhãn, nút, số */
+  --font-pixel: "VT323", "Baloo 2", "Noto Sans SC", monospace;                  /* thanh cửa sổ, nhãn, nút, số */
 
   /* cỡ chữ: co giãn theo màn hình, có sàn và trần */
   --fs-display: clamp(40px, 5.2vw, 68px);
