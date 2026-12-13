@@ -447,8 +447,8 @@
     drawer.style.setProperty("--pc", p.color);
     drawer.innerHTML = `
       <button class="x btn btn--ghost btn--icon btn--sm" type="button" aria-label="Đóng">✕</button>
+      <div class="d-art">${girl(poseOf(a), "k-mood")}<span class="mood badge">Chi đang ${esc(MOOD_NAME[a.mood] || "")}</span><span class="d-count t-num">${two(ai + 1)} / ${two(p.asteroids.length)}</span></div>
       <div class="d-scroll">
-        <div class="d-cat">${girl(poseOf(a), "k-mood")}<span class="mood badge">Chi đang ${esc(MOOD_NAME[a.mood] || "")}</span></div>
         <span class="lbl">${p.mark} ${esc(p.name)} · tiểu hành tinh ${two(ai + 1)}</span>
         <h3 id="drawerTitle">${esc(a.title)}</h3>
         <span class="when mono">${esc(a.when)}</span>
