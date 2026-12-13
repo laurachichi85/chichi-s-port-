@@ -1,9 +1,10 @@
 # Kim Chi · Personal Story
 
-Trang portfolio một trang, song ngữ Tiếng Việt / 中文, chia theo 4 chương 起 · 承 · 轉 · 結.
+Portfolio của Kim Chi, gồm hai trang:
 
-- `content.js`: toàn bộ chữ (sửa nội dung ở đây)
-- `main.js`: dựng trang, vẽ đường gradient và các bông hoa
-- `styles.css`: màu sắc, font chữ, bố cục
+- **Trang chủ** (`index.html`, `voyage.css`, `voyage.js`): chuyến bay ngang của chú mèo con. Mèo cầm tấm vé, xé cuống để lên tàu, rồi bay qua các hành tinh; bấm vào tiểu hành tinh để đọc câu chuyện. Toàn bộ chữ nằm trong phần `DATA` ở đầu `voyage.js`.
+- **Bản cũ** (`story.html`, `styles.css`, `main.js`, `content.json`): trang kéo dọc song ngữ Tiếng Việt / 中文, chia 4 chương 起 · 承 · 轉 · 結. Chữ nằm trong `content.json`.
 
-Mở thử: mở `index.html` bằng trình duyệt, hoặc chạy `python3 -m http.server` trong thư mục này rồi vào http://localhost:8000
+`voyage.html` chỉ chuyển hướng về trang chủ, để link cũ vẫn mở được.
+
+Mở thử: chạy `python3 -m http.server` trong thư mục này rồi vào http://localhost:8000
