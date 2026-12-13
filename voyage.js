@@ -214,8 +214,6 @@
     proud: "reachstar", curious: "lookup", moved: "holdstar", embarrassed: "sleep", smug: "leap" };
   const poseOf = (o) => o.pose || POSE_BY_MOOD[o.mood] || "back";
   const girl = (pose, cls = "") => `<img class="girl ${cls}" src="images/girl/${pose}.webp" alt="" aria-hidden="true" draggable="false" decoding="async">`;
-  const MOOD_NAME = { calm: "bình yên", happy: "vui", sad: "buồn", scared: "sợ hãi", shocked: "sốc", angry: "giận", determined: "quyết tâm",
-    proud: "tự hào", curious: "tò mò", moved: "xúc động", embarrassed: "mệt", smug: "tự tin, hơi gian" };
 
   // mặt đất của từng hành tinh: một hành tinh vẽ tay cỡ lớn, cô gái đứng trên đỉnh.
   // Khung 1400 × 500; đỉnh hành tinh ở y = 230 (cách đáy 270, khớp với vị trí cô gái trong css).
@@ -417,7 +415,7 @@
     drawer.style.setProperty("--pc", p.color);
     drawer.innerHTML = `
       <button class="x btn btn--ghost btn--sm" type="button">Đóng</button>
-      <div class="d-art">${girl(poseOf(a), "k-mood")}<span class="mood badge">Chi đang ${esc(MOOD_NAME[a.mood] || "")}</span><span class="d-count t-num">${two(ai + 1)} / ${two(p.asteroids.length)}</span></div>
+      <div class="d-art">${girl(poseOf(a), "k-mood")}<span class="d-count t-num">${two(ai + 1)} / ${two(p.asteroids.length)}</span></div>
       <div class="d-scroll">
         <span class="lbl">${p.mark} ${esc(p.name)} · tiểu hành tinh ${two(ai + 1)}</span>
         <h3 id="drawerTitle">${esc(a.title)}</h3>
