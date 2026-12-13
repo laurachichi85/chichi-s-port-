@@ -1,0 +1,202 @@
+{
+  "idle_glow": {
+    "src": "loops/idle_glow.webp",
+    "poster": "poses/idle_glow.png",
+    "loop": true,
+    "durationMs": 3000,
+    "width": 210,
+    "height": 329
+  },
+  "idle_back": {
+    "src": "loops/idle_back.webp",
+    "poster": "poses/idle_back.png",
+    "loop": true,
+    "durationMs": 3000,
+    "width": 166,
+    "height": 319
+  },
+  "look_up": {
+    "src": "loops/look_up.webp",
+    "poster": "poses/look_up.png",
+    "loop": true,
+    "durationMs": 3000,
+    "width": 180,
+    "height": 312
+  },
+  "arms_open": {
+    "src": "loops/arms_open.webp",
+    "poster": "poses/arms_open.png",
+    "loop": true,
+    "durationMs": 3000,
+    "width": 272,
+    "height": 304
+  },
+  "reach_star": {
+    "src": "loops/reach_star.webp",
+    "poster": "poses/reach_star.png",
+    "loop": true,
+    "durationMs": 3000,
+    "width": 228,
+    "height": 331
+  },
+  "hold_star": {
+    "src": "loops/hold_star.webp",
+    "poster": "poses/hold_star.png",
+    "loop": true,
+    "durationMs": 3000,
+    "width": 185,
+    "height": 303
+  },
+  "walk": {
+    "src": "loops/walk.webp",
+    "poster": "poses/walk.png",
+    "loop": true,
+    "durationMs": 1200,
+    "width": 245,
+    "height": 304
+  },
+  "run": {
+    "src": "loops/run.webp",
+    "poster": "poses/run.png",
+    "loop": true,
+    "durationMs": 1200,
+    "width": 246,
+    "height": 301
+  },
+  "leap": {
+    "src": "loops/leap.webp",
+    "poster": "poses/leap.png",
+    "loop": true,
+    "durationMs": 1200,
+    "width": 237,
+    "height": 270
+  },
+  "magic_walk": {
+    "src": "loops/magic_walk.webp",
+    "poster": "poses/magic_walk.png",
+    "loop": true,
+    "durationMs": 1200,
+    "width": 228,
+    "height": 308
+  },
+  "magic_sway": {
+    "src": "loops/magic_sway.webp",
+    "poster": "poses/magic_sway.png",
+    "loop": true,
+    "durationMs": 3000,
+    "width": 308,
+    "height": 320
+  },
+  "magic_dance": {
+    "src": "loops/magic_dance.webp",
+    "poster": "poses/magic_dance.png",
+    "loop": true,
+    "durationMs": 1200,
+    "width": 313,
+    "height": 321
+  },
+  "stargaze": {
+    "src": "loops/stargaze.webp",
+    "poster": "poses/stargaze.png",
+    "loop": true,
+    "durationMs": 3000,
+    "width": 272,
+    "height": 254
+  },
+  "read": {
+    "src": "loops/read.webp",
+    "poster": "poses/read.png",
+    "loop": true,
+    "durationMs": 3000,
+    "width": 302,
+    "height": 176
+  },
+  "laptop": {
+    "src": "loops/laptop.webp",
+    "poster": "poses/laptop.png",
+    "loop": true,
+    "durationMs": 3000,
+    "width": 285,
+    "height": 193
+  },
+  "study": {
+    "src": "loops/study.webp",
+    "poster": "poses/study.png",
+    "loop": true,
+    "durationMs": 3000,
+    "width": 238,
+    "height": 186
+  },
+  "celebrate": {
+    "src": "loops/celebrate.webp",
+    "poster": "poses/celebrate.png",
+    "loop": true,
+    "durationMs": 1200,
+    "width": 247,
+    "height": 214
+  },
+  "sleep": {
+    "src": "loops/sleep.webp",
+    "poster": "poses/sleep.png",
+    "loop": true,
+    "durationMs": 3000,
+    "width": 261,
+    "height": 178
+  },
+  "music": {
+    "src": "loops/music.webp",
+    "poster": "poses/music.png",
+    "loop": true,
+    "durationMs": 3000,
+    "width": 254,
+    "height": 190
+  },
+  "wave_left": {
+    "src": "loops/wave_left.webp",
+    "poster": "poses/wave_left.png",
+    "loop": true,
+    "durationMs": 1200,
+    "width": 184,
+    "height": 265
+  },
+  "wave_right": {
+    "src": "loops/wave_right.webp",
+    "poster": "poses/wave_right.png",
+    "loop": true,
+    "durationMs": 1200,
+    "width": 184,
+    "height": 264
+  },
+  "heart": {
+    "src": "loops/heart.webp",
+    "poster": "poses/heart.png",
+    "loop": true,
+    "durationMs": 3000,
+    "width": 179,
+    "height": 266
+  },
+  "sit": {
+    "src": "loops/sit.webp",
+    "poster": "poses/sit.png",
+    "loop": true,
+    "durationMs": 3000,
+    "width": 247,
+    "height": 211
+  },
+  "telescope": {
+    "src": "loops/telescope.webp",
+    "poster": "poses/telescope.png",
+    "loop": true,
+    "durationMs": 3000,
+    "width": 327,
+    "height": 254
+  },
+  "moon_sit": {
+    "src": "loops/moon_sit.webp",
+    "poster": "poses/moon_sit.png",
+    "loop": true,
+    "durationMs": 3000,
+    "width": 260,
+    "height": 258
+  }
+}
