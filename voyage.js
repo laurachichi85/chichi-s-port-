@@ -22,7 +22,11 @@
       bagLabel: "Hành lý mang theo",
       bags: [["真", "Sự thật"], ["人", "Con người"], ["文", "Văn hoá"], ["桥", "Nhịp cầu"]],
       stub: "Cuống vé",
-      stubHint: "xé để lên tàu",
+      stubHint: "xé khi lên tàu",
+      cta: "Lên tàu · Cất cánh",
+      ctaNote: "Bấm để soát vé, xé cuống và bắt đầu hành trình",
+      ctaBusy: ["Đang soát vé…", "Xé cuống vé…", "Cất cánh!"],
+      ctaDone: "Đã lên tàu · Tiếp tục bay",
       boarded: "Đã lên tàu",
       say: "Xin chào, tôi là Chi Chi, còn được gọi là Laura. Ngôn ngữ đã từng làm tôi đau đớn, nhưng cũng chính ngôn ngữ đã kéo tôi đứng dậy."
     },
@@ -273,15 +277,21 @@
           <dl>${T.fields.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
           <div class="stamp" aria-hidden="true">${esc(T.boarded)}<small>KC · 2026</small></div>
         </div>
-        <button class="t-stub" id="stub" type="button" aria-label="Xé cuống vé để lên tàu">
+        <div class="t-stub" id="stub" aria-hidden="true">
           <span class="t-head">${esc(T.head)}</span>
           <span class="mono to">${esc(T.no)} → 4 hành tinh</span>
           <span class="tear-hint">✂ ${esc(T.stubHint)}</span>
-        </button>
+        </div>
       </div>
-      <div class="t-tags card card--glass">
-        <div class="t-row"><span class="lbl">${esc(T.traitsLabel)}</span>${T.traits.map(([m, n]) => `<span class="chip"><b>${m}</b>${esc(n)}</span>`).join("")}</div>
-        <div class="t-row"><span class="lbl">${esc(T.bagLabel)}</span>${T.bags.map(([m, n]) => `<span class="chip bag"><b>${m}</b>${esc(n)}</span>`).join("")}</div>
+      <div class="t-side">
+        <div class="t-tags card card--glass">
+          <div class="t-row"><span class="lbl">${esc(T.traitsLabel)}</span>${T.traits.map(([m, n]) => `<span class="chip"><b>${m}</b>${esc(n)}</span>`).join("")}</div>
+          <div class="t-row"><span class="lbl">${esc(T.bagLabel)}</span>${T.bags.map(([m, n]) => `<span class="chip bag"><b>${m}</b>${esc(n)}</span>`).join("")}</div>
+        </div>
+        <div class="board-cta">
+          <button class="btn btn--primary btn--lg btn--block" id="onboard" type="button"><span class="ic" aria-hidden="true">🚀</span><span class="tx">${esc(T.cta)}</span></button>
+          <p class="t-caption">${esc(T.ctaNote)}</p>
+        </div>
       </div>
     </div>
     <div class="dock">${ship(false)}</div>`, "Sân ga");
@@ -411,26 +421,23 @@
   if (matchMedia("(pointer: coarse)").matches) document.getElementById("hint").textContent = "vuốt sang trái để bay";
   setTimeout(() => pageEls[0].classList.add("here"), 60);
 
-  /* ================= xé cuống vé → lên tàu ================= */
-  const ticket = document.getElementById("ticket"), stub = document.getElementById("stub");
-  let torn = false, drag = null;
-  function tear() {
-    if (torn) return;
+  /* ================= lên tàu: bấm nút → soát vé, xé cuống → cất cánh ================= */
+  const ticket = document.getElementById("ticket"), onboard = document.getElementById("onboard");
+  const ctaText = onboard.querySelector(".tx");
+  let torn = false;
+  function board() {
+    if (torn) { go(1); return; }               // đã lên tàu: nút chỉ đưa sang trang tiếp
     torn = true;
-    ticket.classList.add("torn");
-    const pg = document.getElementById("ve");
-    setTimeout(() => pg.classList.add("boarding"), 500);
-    setTimeout(() => pg.classList.add("launch"), reduced ? 600 : 1700);
-    setTimeout(() => go(1), reduced ? 900 : 2900);
+    const pg = document.getElementById("ve"), t = (ms) => (reduced ? Math.min(ms, 300) : ms);
+    onboard.disabled = true;
+    ctaText.textContent = T.ctaBusy[0];
+    ticket.classList.add("checking");          // vé rung nhẹ: đang soát
+    setTimeout(() => { ticket.classList.remove("checking"); ticket.classList.add("torn"); ctaText.textContent = T.ctaBusy[1]; }, t(700));
+    setTimeout(() => { pg.classList.add("boarding"); ctaText.textContent = T.ctaBusy[2]; }, t(1300));
+    setTimeout(() => pg.classList.add("launch"), t(2400));
+    setTimeout(() => { go(1); onboard.disabled = false; ctaText.textContent = T.ctaDone; onboard.querySelector(".ic").textContent = "✓"; }, t(3500));
   }
-  stub.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY }; stub.setPointerCapture(e.pointerId); });
-  stub.addEventListener("pointermove", (e) => {
-    if (!drag || torn) return;
-    const dx = e.clientX - drag.x, dy = Math.min(0, e.clientY - drag.y);
-    stub.style.transform = `translate(${dx * 0.3}px, ${dy * 0.6}px) rotate(${-dy * 0.06 + dx * 0.02}deg)`;
-    if (dy < -60) { drag = null; stub.style.transform = ""; tear(); }
-  });
-  stub.addEventListener("pointerup", () => { if (drag) { stub.style.transform = ""; drag = null; tear(); } });
+  onboard.addEventListener("click", board);
 
   /* ================= ngăn kéo câu chuyện ================= */
   const drawer = document.getElementById("drawer"), scrim = document.getElementById("scrim");
