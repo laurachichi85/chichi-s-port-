@@ -32,6 +32,10 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--bg) url("images/night-sky.jpg") center / cover no-repeat;
+}
 html[lang="zh"] body { font-family: "Noto Sans SC", var(--sans); }
 
 /* script lettering: swashes reach far outside the letter box, so give them room */

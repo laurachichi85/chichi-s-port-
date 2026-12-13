@@ -19,11 +19,7 @@ button { font: inherit; color: inherit; }
 
 /* starfield */
 .stars, .stars::before { position: fixed; inset: 0; pointer-events: none; }
-.stars { background-image:
-  radial-gradient(1px 1px at 12% 18%, #fff9 50%, transparent 51%), radial-gradient(1px 1px at 68% 9%, #fff7 50%, transparent 51%),
-  radial-gradient(1.4px 1.4px at 84% 62%, #fff8 50%, transparent 51%), radial-gradient(1px 1px at 33% 77%, #fff5 50%, transparent 51%),
-  radial-gradient(1px 1px at 52% 41%, #fff5 50%, transparent 51%), radial-gradient(1.2px 1.2px at 91% 28%, #fff7 50%, transparent 51%);
-  background-size: 380px 380px; }
+.stars { background: var(--bg) url("images/night-sky.jpg") center / cover no-repeat; }
 .stars::before { content: ""; background-image: radial-gradient(1.2px 1.2px at 25% 35%, #c8b5ecaa 50%, transparent 51%), radial-gradient(1px 1px at 75% 85%, #a8cdf2aa 50%, transparent 51%), radial-gradient(1.5px 1.5px at 55% 15%, #f2b5d488 50%, transparent 51%);
   background-size: 290px 290px; animation: twinkle 4s ease-in-out infinite alternate; }
 @keyframes twinkle { from { opacity: .2; } to { opacity: 1; } }
