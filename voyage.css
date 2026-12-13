@@ -153,8 +153,8 @@ body { overflow: hidden; }
 
 .belt { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .rock { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 16px; width: 150px;
-  background: none; border: 0; padding: 0; cursor: pointer; pointer-events: auto; opacity: 0; transition: opacity .6s; }
-.here .rock { opacity: 1; transition-delay: calc(.3s + var(--d) / 4); }
+  background: none; border: 0; padding: 0; cursor: pointer; pointer-events: auto; opacity: 0; scale: .4; transition: opacity .5s, scale .6s var(--ease-pop); }
+.here .rock { opacity: 1; scale: 1; transition-delay: calc(.3s + var(--d) / 4); }
 .rock .orb { position: relative; display: block; width: 80px; height: 80px; animation: drift 6s ease-in-out var(--d) infinite;
   transition: transform .3s var(--ease-out), filter .3s; }
 .rock .orb img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
@@ -242,6 +242,24 @@ body { overflow: hidden; }
 @keyframes sway { 50% { transform: translate(-50%, calc(-100% + 4px)) rotate(4deg); } }
 @keyframes bloom { from { transform: scale(0, .1); } }
 
+/* ---------- mèo đồng hành (images/cat/*.webp, dải khung) ---------- */
+.cat { width: 92px; aspect-ratio: 1; background-repeat: no-repeat; background-position: 0 0; pointer-events: none; }
+.cat.flip { scale: -1 1; }
+.cat-buddy { position: absolute; right: -60%; bottom: 0; width: 64%; pointer-events: auto; cursor: pointer; }
+.pcat { position: absolute; z-index: 4; left: 50%; top: 60%; opacity: 0; transition: opacity .4s; }
+.here .pcat { opacity: 1; }
+.cat-sleep { position: absolute; left: calc(50% + min(13vh, 120px)); bottom: calc(70% - 22px); width: 96px; pointer-events: auto; cursor: pointer; z-index: 3; }
+
+/* ---------- bay giữa các hành tinh lớn ---------- */
+.warp { position: fixed; inset: 0; z-index: 28; background: var(--bg) url("images/night-sky.jpg") center / cover no-repeat; opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s .25s; overflow: hidden; }
+.warp.on { opacity: 1; visibility: visible; transition: opacity .25s; }
+.warp .wp { position: absolute; object-fit: contain; }
+.warp .w-cat { position: absolute; width: 120px; }
+/* trong lúc hạ cánh: mặt đất hiện ngay, tiểu hành tinh chờ rồi mới bật ra */
+.hold .land .ground-img { transition: none; opacity: 1; transform: none; }
+.here.hold .rock { opacity: 0; scale: .4; transition: none; }
+.here.hold .pcat { opacity: 0; }
+
 /* ---------- màn hình thấp: thu gọn để mỗi trang vẫn vừa một màn ---------- */
 @media (min-width: 761px) and (max-height: 1000px) {
   .flightmap { --pl: 72px; --gap: 16px; }
@@ -286,6 +304,8 @@ body { overflow: hidden; }
   .p-head { position: relative; top: auto; left: auto; transform: none; margin: 2vh auto 0; }
   .belt { position: relative; inset: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; padding: 18px 16px 40vh; pointer-events: auto; }
   .rock { position: static; transform: none; width: auto; }
+  .cat { width: 64px; }
+  .cat-buddy { width: 64%; }
   .land { position: absolute; height: 34vh; }
   .planet-cat, .pg-planet.mid .planet-cat { --lh: 34vh; height: calc(min(19vh, 170px) * var(--ps, 1)); }
   .end-top { grid-template-columns: minmax(0, 1fr); max-height: none; padding: 2vh 6vw 0; overflow: visible; }

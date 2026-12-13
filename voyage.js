@@ -248,7 +248,7 @@
   // 1 · sân ga: cô gái và tấm vé
   html += page("ve", "pg-ticket", `
     <div class="platform">
-      <div class="cat-hold">${girl("wave", "k-hold")}<p class="say bubble">${esc(T.say)}</p></div>
+      <div class="cat-hold">${girl("wave", "k-hold")}<div class="cat cat-buddy" data-cat="idle" aria-hidden="true"></div><p class="say bubble">${esc(T.say)}</p></div>
       <div class="ticket" id="ticket">
         <div class="t-main">
           <div class="t-name"><span class="nm">Kim Chi</span><span class="han">阮金芝</span></div>
@@ -322,6 +322,7 @@
         </button>`).join("")}</div>
       ${land(p)}
       <img class="girl planet-cat" src="images/girl/${poseOf(p)}.webp" alt="" aria-hidden="true" draggable="false" style="--ps:${p.size}">
+      <div class="cat pcat" data-cat="idle" aria-hidden="true"></div>
       <p class="tap mono">bấm vào một tiểu hành tinh để nghe chuyện</p>`, p.name);
   });
 
@@ -351,6 +352,7 @@
     <div class="garden" id="garden">
       <div class="g-clip"><div class="g-ground"></div></div>
       ${girl("moon", "garden-girl")}
+      <div class="cat cat-sleep" data-cat="sleep" aria-hidden="true"></div>
     </div>`, "Hành tinh hoa");
 
   track.innerHTML = html;
@@ -363,6 +365,144 @@
     <span class="mini-ship"></span></div>`;
   const fill = route.querySelector(".fill"), mini = route.querySelector(".mini-ship"), stops = [...route.querySelectorAll(".stop")];
 
+  /* ================= mèo đồng hành =================
+     Ảnh: images/cat/<trạng thái>.webp, mỗi file là một dải khung 192px (lấy từ cat-motion-kit, chỉ giữ các trạng thái sạch).
+     [số khung, khung/giây, có lặp không] */
+  const CAT = { idle: [4, 5, 1], blink: [4, 5, 0], walk: [8, 8, 1], happy: [4, 5, 0], curious: [4, 5, 0], sleep: [4, 5, 1], tail: [4, 5, 1], wink: [4, 5, 0] };
+  Object.keys(CAT).forEach((k) => { const im = new Image(); im.src = `images/cat/${k}.webp`; });
+  const cats = new Map();
+  function cat(el) {
+    if (cats.has(el)) return cats.get(el);
+    let timer = 0, state = "";
+    const rest = el.dataset.cat || "idle";
+    const play = (name, fps) => {
+      const [n, f, loop] = CAT[name];
+      clearTimeout(timer); state = name;
+      el.style.backgroundImage = `url("images/cat/${name}.webp")`;
+      el.style.backgroundSize = `${n * 100}% 100%`;
+      let i = 0;
+      const tick = () => {
+        el.style.backgroundPosition = `${(i / (n - 1)) * 100}% 0`;
+        if (reduced) return;
+        if (++i === n) { if (loop) i = 0; else { timer = setTimeout(() => play(rest), 1000 / (fps || f)); return; } }
+        timer = setTimeout(tick, 1000 / (fps || f));
+      };
+      tick();
+    };
+    const c = { el, play, get state() { return state; } };
+    cats.set(el, c); play(rest);
+    return c;
+  }
+  document.querySelectorAll(".cat").forEach(cat);
+  setInterval(() => cats.forEach((c) => { if (c.state === "idle" && Math.random() < 0.5) c.play("blink"); }), 5200);
+  // mèo ở sân ga: rê chuột thì vẫy đuôi, bấm thì vui
+  const buddy = cat(document.querySelector(".cat-buddy"));
+  buddy.el.addEventListener("pointerenter", () => buddy.play("tail"));
+  buddy.el.addEventListener("pointerleave", () => buddy.play("idle"));
+  buddy.el.addEventListener("click", () => buddy.play("happy"));
+  const sleeper = cat(document.querySelector(".cat-sleep"));
+  sleeper.el.addEventListener("click", () => sleeper.play("wink"));
+
+  // mèo trên mỗi hành tinh: ngồi cạnh cô gái, bấm tiểu hành tinh nào thì đi tới ngồi lên đó
+  const CS = () => (innerWidth < 761 ? 64 : 92);                 // cỡ mèo (px)
+  const relTo = (pg, el) => { const a = pg.getBoundingClientRect(), b = el.getBoundingClientRect(); return { x: b.left - a.left, y: b.top - a.top + pg.scrollTop, w: b.width, h: b.height }; };
+  function seatByGirl(pg) {
+    const el = pg.querySelector(".pcat"), g = pg.querySelector(".planet-cat");
+    if (!el || !g) return;
+    const r = relTo(pg, g), cs = CS();
+    el.style.transition = "none";
+    el.style.left = `${r.x + r.w * 0.82}px`; el.style.top = `${r.y + r.h - cs * 0.9}px`;
+    el.classList.remove("flip"); el.dataset.at = "";
+  }
+  // đặt mèo cạnh cô gái lần đầu vào trang (chờ ảnh cô gái tải xong để đo đúng)
+  function seatOnce(pg) {
+    if (!pg || pg.dataset.seated || !pg.querySelector(".pcat")) return;
+    const g = pg.querySelector(".planet-cat");
+    if (g.complete && g.naturalHeight) { pg.dataset.seated = "1"; requestAnimationFrame(() => seatByGirl(pg)); }
+    else g.addEventListener("load", () => seatOnce(pg), { once: true });
+  }
+  addEventListener("resize", () => document.querySelectorAll(".pg-planet").forEach((pg) => { if (pg.dataset.seated) seatByGirl(pg); }));
+  let catBusy = false;
+  function catTo(pi, ai, done) {
+    const pg = document.getElementById(`hanh-tinh-${pi + 1}`), el = pg && pg.querySelector(".pcat");
+    const rock = pg && pg.querySelectorAll(".rock")[ai];
+    if (!el || !rock || reduced) { done && done(); return; }
+    if (el.dataset.at === String(ai)) { cat(el).play("happy"); done && done(); return; }
+    const o = relTo(pg, rock.querySelector(".orb")), cs = CS();
+    const x = o.x + o.w / 2 - cs / 2, y = o.y - cs * 0.78;
+    const x0 = parseFloat(el.style.left) || x, y0 = parseFloat(el.style.top) || y;
+    const dur = Math.min(1100, 320 + Math.hypot(x - x0, y - y0) * 0.9);
+    el.classList.toggle("flip", x < x0);
+    cat(el).play("walk", 13);
+    el.style.transition = `left ${dur}ms cubic-bezier(.45,0,.3,1), top ${dur}ms cubic-bezier(.2,0,.3,1)`;
+    el.style.left = `${x}px`; el.style.top = `${y}px`;
+    el.dataset.at = String(ai); catBusy = true;
+    setTimeout(() => { catBusy = false; cat(el).play("curious"); done && done(); }, dur);
+  }
+
+  /* ================= bay giữa các hành tinh lớn =================
+     Mèo bay từ hành tinh đang đứng sang hành tinh đích; tới nơi, hành tinh đích phóng to thành mặt đất của trang,
+     rồi các tiểu hành tinh mới lần lượt hiện ra. */
+  const groundOf = (i) => (i >= 2 && i < 2 + DATA.planets.length ? GROUND[DATA.planets[i - 2].land] || "moon" : i === 2 + DATA.planets.length ? "jupiter" : "");
+  const warp = document.createElement("div");
+  warp.className = "warp"; warp.setAttribute("aria-hidden", "true");
+  warp.innerHTML = `<img class="wp wp-from" alt=""><img class="wp wp-to" alt=""><div class="cat w-cat" data-cat="walk"></div>`;
+  document.body.appendChild(warp);
+  const wFrom = warp.querySelector(".wp-from"), wTo = warp.querySelector(".wp-to"), wCat = cat(warp.querySelector(".w-cat"));
+  let warping = false;
+  const canWarp = () => !reduced && innerWidth > 760;
+  function doWarp(a, b, land) {
+    warping = true;
+    const W = innerWidth, H = innerHeight, dir = b > a ? 1 : -1, size = Math.min(W, H) * 0.3, cs = 120;
+    const A = { x: dir > 0 ? W * 0.2 : W * 0.8, y: H * 0.62 }, B = { x: dir > 0 ? W * 0.8 : W * 0.2, y: H * 0.36 };
+    const place = (img, P, src) => { img.hidden = !src; if (src) img.src = `images/planets/ground-${src}.webp`; Object.assign(img.style, { width: `${size}px`, height: `${size}px`, left: `${P.x - size / 2}px`, top: `${P.y - size / 2}px`, transform: "none", opacity: 1 }); };
+    place(wFrom, A, groundOf(a)); place(wTo, B, groundOf(b));
+    const c = wCat.el;
+    c.classList.toggle("flip", dir < 0);
+    const p0 = { x: (groundOf(a) ? A.x : dir > 0 ? -cs : W + cs) - cs / 2, y: (groundOf(a) ? A.y - size / 2 - cs * 0.75 : H * 0.5) };
+    const p2 = { x: B.x - cs / 2, y: B.y - size / 2 - cs * 0.75 }, p1 = { x: (p0.x + p2.x) / 2, y: Math.min(p0.y, p2.y) - H * 0.22 };
+    Object.assign(c.style, { left: `${p0.x}px`, top: `${p0.y}px`, opacity: 1 });
+    wCat.play("walk", 14);
+    warp.classList.add("on");
+    const fly = 1050, t0 = performance.now() + 250;
+    const step = (now) => {
+      const t = Math.min(1, Math.max(0, (now - t0) / fly)), e = t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2, u = 1 - e;
+      c.style.left = `${u * u * p0.x + 2 * u * e * p1.x + e * e * p2.x}px`;
+      c.style.top = `${u * u * p0.y + 2 * u * e * p1.y + e * e * p2.y}px`;
+      c.style.rotate = `${dir * (1 - 2 * e) * -14}deg`;
+      if (t < 1) requestAnimationFrame(step); else arrive();
+    };
+    requestAnimationFrame(step);
+    const arrive = () => {
+      wCat.play("happy");
+      const pg = pageEls[b];
+      pg.classList.add("hold");
+      track.scrollTo({ left: b * track.clientWidth, behavior: "auto" });
+      onScroll();
+      // phóng hành tinh đích tới đúng chỗ mặt đất của trang (khung 1400 × 500, đỉnh cách đáy 270, bán kính 900)
+      let dest;
+      const g = pg.querySelector(".ground-img, .g-ground");
+      if (g) { const r = g.getBoundingClientRect(); dest = { x: r.left, y: r.top, w: r.width }; }
+      else dest = { x: W / 2 - W, y: H * 0.6, w: W * 2 };
+      const sc = dest.w / size;
+      wTo.style.transformOrigin = "0 0";
+      wTo.animate([{ transform: "none" }, { transform: `translate(${dest.x - (B.x - size / 2)}px, ${dest.y - (B.y - size / 2)}px) scale(${sc})` }],
+        { duration: 750, easing: "cubic-bezier(.6,0,.2,1)", fill: "forwards" });
+      wFrom.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: "forwards" });
+      c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, delay: 250, fill: "forwards" });
+      setTimeout(() => {
+        warp.classList.remove("on");
+        setTimeout(() => {
+          pg.classList.remove("hold");
+          seatByGirl(pg); const pc = pg.querySelector(".pcat"); if (pc) cat(pc).play("happy");
+          [wTo, wFrom, c].forEach((el) => el.getAnimations().forEach((an) => an.cancel()));
+          warping = false; target = b; flying = Date.now() - 900;
+          land && land();
+        }, 280);
+      }, 800);
+    };
+  }
+
   /* ================= điều hướng ngang ================= */
   const pageEls = [...track.querySelectorAll(".page")];
   const cur = () => Math.round(track.scrollLeft / track.clientWidth);
@@ -371,6 +511,9 @@
   const from = () => (Date.now() - flying < 900 ? target : cur());
   const go = (i) => {
     i = Math.max(0, Math.min(pageEls.length - 1, i));
+    if (warping) return;
+    const now = cur();
+    if (canWarp() && i !== now && groundOf(i)) { doWarp(now, i); return; }
     target = i; flying = Date.now();
     track.scrollTo({ left: i * track.clientWidth, behavior: reduced ? "auto" : "smooth" });
   };
@@ -382,16 +525,16 @@
       const atTop = inner.scrollTop <= 0, atEnd = inner.scrollTop + inner.clientHeight >= inner.scrollHeight - 2;
       if ((e.deltaY < 0 && !atTop) || (e.deltaY > 0 && !atEnd)) return;     // let the page scroll itself first
     }
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;                      // trackpad sideways: native
     e.preventDefault();
     // Một lần vuốt = một trang. Trackpad và Magic Mouse còn bắn sự kiện quán tính 1–2 giây sau khi dừng tay,
     // nên chỉ coi là lần vuốt mới khi đã im lặng ít nhất 240ms; mọi sự kiện trong cùng một lần vuốt bị bỏ qua.
     const now = Date.now();
     if (now - lastWheel > 240) fired = false;
     lastWheel = now;
-    if (fired || Math.abs(e.deltaY) < 4) return;
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;   // vuốt ngang hay dọc đều tính
+    if (warping || fired || Math.abs(d) < 4) return;
     fired = true;
-    go(from() + (e.deltaY > 0 ? 1 : -1));
+    go(from() + (d > 0 ? 1 : -1));
   }, { passive: false });
   addEventListener("keydown", (e) => {
     if (drawerOpen) { if (e.key === "Escape") closeDrawer(); return; }
@@ -408,6 +551,7 @@
     const c = cur();
     stops.forEach((s, i) => { s.classList.toggle("past", i < c); s.classList.toggle("now", i === c); });
     pageEls.forEach((el, i) => el.classList.toggle("here", i === c));
+    seatOnce(pageEls[c]);
     if (c > 0) document.getElementById("hint").classList.add("gone");
   }
   track.addEventListener("scroll", () => requestAnimationFrame(onScroll), { passive: true });
@@ -468,11 +612,11 @@
     drawer.classList.remove("open"); scrim.classList.remove("open"); drawer.setAttribute("aria-hidden", "true");
     if (lastFocus) lastFocus.focus();
   }
-  track.addEventListener("click", (e) => { const r = e.target.closest(".rock"); if (r) openDrawer(+r.dataset.p, +r.dataset.a); });
+  track.addEventListener("click", (e) => { const r = e.target.closest(".rock"); if (r && !catBusy) catTo(+r.dataset.p, +r.dataset.a, () => openDrawer(+r.dataset.p, +r.dataset.a)); });
   drawer.addEventListener("click", (e) => {
     if (e.target.closest(".x")) closeDrawer();
     const s = e.target.closest("[data-step]");
-    if (s) openDrawer(+drawer.dataset.p, +drawer.dataset.a + +s.dataset.step);
+    if (s) { const pi = +drawer.dataset.p, ai = +drawer.dataset.a + +s.dataset.step; catTo(pi, ai); openDrawer(pi, ai); }
   });
   scrim.addEventListener("click", closeDrawer);
 

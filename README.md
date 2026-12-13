@@ -24,3 +24,12 @@ Toàn bộ màu, font, cỡ chữ, khoảng cách và component dùng chung nằ
 - **Font:** Baloo 2 cho tiêu đề; VT323 (chữ pixel) cho thanh cửa sổ, nhãn, nút và số; Nunito cho đoạn văn (cả hai tự host trong `fonts/`, đủ tiếng Việt); Noto Sans TC cho chữ Hán; Whispering Signature cho chữ ký.
 - **Bậc chữ:** `.t-display`, `h1`/`.t-h1`, `h2`/`.t-h2`, `h3`/`.t-h3`, `.t-sub`, `.t-body-lg`, `.t-body`, `.t-body-sm`, `.t-caption`, `.t-label`, `.t-btn`. Trong css, dùng `font: var(--type-h2)` và các biến tương tự.
 - **Component:** `.btn` (`--primary`, `--secondary`, `--outline`, `--ghost`, `--sm`, `--lg`, `--block`), `.chip`, `.badge`, `.card` = cửa sổ retro có thanh tiêu đề (`--glass`, `--gold`, `--accent`), `.bubble`, `.input`, `.divider--perf`, `.stamp-mark`.
+
+## Mèo đồng hành
+
+Ảnh trong `images/cat/` lấy từ `cat-motion-kit/`: mỗi trạng thái là một dải khung 192px (idle, blink, walk, happy, curious, sleep, tail, wink). Các trạng thái jump, excited, run trong kit có khung bị thủng nên chưa dùng.
+
+- Sân ga: mèo ngồi cạnh cô gái; rê chuột thì vẫy đuôi, bấm thì vui.
+- Mỗi hành tinh: mèo ngồi cạnh cô gái; bấm tiểu hành tinh nào thì mèo đi tới ngồi lên đó rồi mới mở câu chuyện; bấm Trước / Tiếp thì mèo đi theo.
+- Chuyển giữa các hành tinh lớn (máy tính): mèo bay từ hành tinh đang đứng sang hành tinh đích, hành tinh đích phóng to thành mặt đất, rồi các tiểu hành tinh lần lượt hiện ra.
+- Trạm cuối: mèo ngủ trên Hành tinh hoa.
