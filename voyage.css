@@ -159,19 +159,20 @@ body { overflow: hidden; }
 .pg-planet.here .planet-cat { opacity: 1; }
 
 .belt { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-.rock { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 6px; width: 150px;
+.rock { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 16px; width: 150px;
   background: none; border: 0; padding: 0; cursor: pointer; pointer-events: auto; opacity: 0; transition: opacity .6s; }
 .here .rock { opacity: 1; transition-delay: calc(.3s + var(--d) / 4); }
-.rock .orb { position: relative; width: 64px; height: 64px; display: grid; place-items: center; border: var(--bw) solid var(--pc); border-radius: 46% 54% 50% 50% / 55% 45% 55% 45%;
-  background: radial-gradient(circle at 35% 30%, var(--navy-700), var(--navy-950) 70%); box-shadow: var(--shadow-sticker); font: 800 14px/1 var(--font-display); color: var(--pc); animation: drift 6s ease-in-out var(--d) infinite;
-  transition: transform .3s, box-shadow .3s; }
-.rock .orb::after { content: ""; position: absolute; width: 10px; height: 8px; border-radius: 50%; border: 1px solid var(--pc); opacity: .5; left: 14px; bottom: 14px; }
+.rock .orb { position: relative; display: block; width: 80px; height: 80px; animation: drift 6s ease-in-out var(--d) infinite;
+  filter: drop-shadow(0 8px 12px #05071fb3); transition: transform .3s var(--ease-out), filter .3s; }
+.rock .orb img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.rock .orb.ring img { transform: scale(1.4); }
+.rock .orb .num { position: absolute; left: 50%; bottom: -8px; translate: -50% 0; padding: 2px 9px; border: var(--bw) solid var(--pc); border-radius: var(--r-pill);
+  background: var(--navy-900); font: 800 11px/1.25 var(--font-display); letter-spacing: .06em; color: var(--pc); transition: background .3s, color .3s; }
 @keyframes drift { 50% { transform: translateY(-8px) rotate(6deg); } }
-.rock:hover .orb, .rock:focus-visible .orb { transform: scale(1.15); box-shadow: 0 0 0 6px #ffffff10, 0 0 30px -4px var(--pc); }
+.rock:hover .orb, .rock:focus-visible .orb { scale: 1.14; filter: drop-shadow(0 0 22px color-mix(in srgb, var(--pc) 70%, transparent)); }
 .rock .rl { font: 700 14px/1.3 var(--font-display); text-align: center; color: var(--text); text-shadow: 0 2px 6px var(--navy-950); }
 .rock .rw { font: var(--type-caption); color: var(--text-muted); text-align: center; text-shadow: 0 2px 6px var(--navy-950); }
-.rock.visited .orb { background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--pc) 40%, var(--navy-700)), var(--navy-950) 75%); }
-.rock.visited .orb::before { content: "✓"; position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; border-radius: 50%; background: var(--pc); color: var(--navy-900); font: 800 11px/1 var(--font-display); display: grid; place-items: center; }
+.rock.visited .orb .num { background: var(--pc); color: var(--navy-900); }  /* đã đọc: số đổi sang nền màu, không dùng icon */
 .rock:focus { outline: none; }
 .tap { position: absolute; left: 0; right: 0; bottom: 14px; z-index: 3; margin: 0; text-align: center; font: var(--type-caption); letter-spacing: .04em; color: var(--text-muted); }
 

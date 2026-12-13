@@ -90,7 +90,7 @@
             lesson: "Ngôn ngữ không chỉ chở thông tin, mà còn kiến tạo ý nghĩa." },
           { title: "Đường lên HSK6", when: "2024 – 2026", mood: "determined", pose: "startrail",
             body: "Tôi giành học bổng một học kỳ học trực tuyến chương trình HSK6 của Đại học Giao thông Tây An, đạt HSK6 năm 2025. Điểm chưa ưng, tôi thi lại.",
-            wins: ["HSK6 236 → 251", "HSKK cao cấp 72", "Học bổng ĐH Giao thông Tây An"],
+            wins: ["HSK6 từ 236 lên 251", "HSKK cao cấp 72", "Học bổng ĐH Giao thông Tây An"],
             lesson: "Chưa ưng thì làm lại, và làm tốt hơn." },
           { title: "Giải thưởng", when: "2024 – 2025", mood: "happy", pose: "spin",
             body: "Hai lần tôi đứng ở nơi từng làm mình sợ nhất: trước người khác, và trước chính cuốn sách đã cứu mình.",
@@ -126,7 +126,7 @@
             lesson: "Đứng giữa bàn đàm phán, tôi thấy một câu dịch lệch có thể đổi cả một thương vụ." },
           { title: "LIFE THH · Trạm Hán ngữ", when: "2024 – 2025", mood: "moved", pose: "heart",
             body: "Thực tập truyền thông doanh nghiệp ở LIFE THH, tôi xây Trạm Hán ngữ: một group học tiếng Trung và văn hoá, nơi người học hỏi mà không sợ bị cười. Tôi từng thiếu một nơi an toàn như thế.",
-            wins: ["0 → gần 10.000 thành viên"],
+            wins: ["Từ 0 lên gần 10.000 thành viên"],
             lesson: "Đó là cách tôi trả ơn những điều đã nâng tôi dậy." },
           { title: "Hưng Thịnh Phát", when: "12/2025 – 4/2026", mood: "determined", pose: "run",
             body: "Phiên dịch kiêm hành chính cho đối tác Shenzhen Chasing Technology: phiên dịch Trung – Việt, tìm khách hàng, soạn báo giá và hợp đồng, nghiệm thu tại công trình.",
@@ -163,7 +163,7 @@
             lesson: "Lý tưởng thì vẫn vậy; điều tôi đổi là cách làm." },
           { title: "Hoàn thiện bản thân", when: "2026", mood: "determined", pose: "reachstar",
             body: "Những tháng sau đó, tôi vừa đi làm toàn thời gian vừa viết nghiên cứu, thi lại HSK và mở kênh TikTok để kể công khai hành trình săn học bổng.",
-            wins: ["2 bài Tạp chí Kinh tế - Tài chính", "HSK6 236 → 251"],
+            wins: ["2 bài Tạp chí Kinh tế - Tài chính", "HSK6 từ 236 lên 251"],
             lesson: "Một lá thư không đỗ không phải là dấu chấm hết. Càng ngã, càng lớn." },
           { title: "Khi không rõ ai đang nói", when: "2025 – 2026", mood: "angry", pose: "wand",
             body: "Ba phát hiện đến gần như cùng lúc, ở ba nơi tôi đang đứng.",
@@ -279,8 +279,8 @@
         </div>
         <div class="t-stub" id="stub" aria-hidden="true">
           <span class="t-head">${esc(T.head)}</span>
-          <span class="mono to">${esc(T.no)} → 4 hành tinh</span>
-          <span class="tear-hint">✂ ${esc(T.stubHint)}</span>
+          <span class="mono to">${esc(T.no)} · 4 hành tinh</span>
+          <span class="tear-hint">${esc(T.stubHint)}</span>
         </div>
       </div>
       <div class="t-side">
@@ -289,7 +289,7 @@
           <div class="t-row"><span class="lbl">${esc(T.bagLabel)}</span>${T.bags.map(([m, n]) => `<span class="chip bag"><b>${m}</b>${esc(n)}</span>`).join("")}</div>
         </div>
         <div class="board-cta">
-          <button class="btn btn--primary btn--lg btn--block" id="onboard" type="button"><span class="ic" aria-hidden="true">🚀</span><span class="tx">${esc(T.cta)}</span></button>
+          <button class="btn btn--primary btn--lg btn--block" id="onboard" type="button"><span class="tx">${esc(T.cta)}</span></button>
           <p class="t-caption">${esc(T.ctaNote)}</p>
         </div>
       </div>
@@ -317,7 +317,10 @@
   // 3–6 · bốn hành tinh
   // tiểu hành tinh xếp thành vòng cung giữa tiêu đề và mặt đất
   const spot = (j, n) => { const t = n > 1 ? j / (n - 1) : .5; return [10 + 80 * t, 64 - 22 * Math.sin(Math.PI * t)]; };
+  // mỗi tiểu hành tinh là một hành tinh vẽ tay (images/planets/), xoay vòng qua cả hành trình
+  const PLANET_IMG = ["moon", "jupiter", "ice", "neptune", "saturn", "mars"];
   DATA.planets.forEach((p, i) => {
+    const off = DATA.planets.slice(0, i).reduce((n, q) => n + q.asteroids.length, 0);
     html += page(`hanh-tinh-${i + 1}`, `pg-planet${p.asteroids.length % 2 ? " mid" : ""}${p.land === "storm" ? " sky-storm" : ""}${p.land === "dawn" ? " sky-dawn" : ""}`, `
       <div class="p-head" style="--pc:${p.color}">
         <span class="mk">${p.mark}</span>
@@ -327,7 +330,7 @@
       </div>
       <div class="belt" style="--pc:${p.color}">${p.asteroids.map((a, j) => `
         <button class="rock" type="button" data-p="${i}" data-a="${j}" style="--x:${spot(j, p.asteroids.length)[0].toFixed(1)}%;--y:${spot(j, p.asteroids.length)[1].toFixed(1)}%;--d:${(j * 0.7).toFixed(1)}s">
-          <span class="orb"><span class="mono">${two(j + 1)}</span></span>
+          <span class="orb${PLANET_IMG[(off + j) % PLANET_IMG.length] === "saturn" ? " ring" : ""}"><img src="images/planets/${PLANET_IMG[(off + j) % PLANET_IMG.length]}.webp" alt="" draggable="false" decoding="async"><span class="num">${two(j + 1)}</span></span>
           <span class="rl">${esc(a.title)}</span><span class="rw mono">${esc(a.when)}</span>
         </button>`).join("")}</div>
       ${land(p)}
@@ -435,7 +438,7 @@
     setTimeout(() => { ticket.classList.remove("checking"); ticket.classList.add("torn"); ctaText.textContent = T.ctaBusy[1]; }, t(700));
     setTimeout(() => { pg.classList.add("boarding"); ctaText.textContent = T.ctaBusy[2]; }, t(1300));
     setTimeout(() => pg.classList.add("launch"), t(2400));
-    setTimeout(() => { go(1); onboard.disabled = false; ctaText.textContent = T.ctaDone; onboard.querySelector(".ic").textContent = "✓"; }, t(3500));
+    setTimeout(() => { go(1); onboard.disabled = false; ctaText.textContent = T.ctaDone; }, t(3500));
   }
   onboard.addEventListener("click", board);
 
@@ -446,7 +449,7 @@
     const p = DATA.planets[pi], a = p.asteroids[ai];
     drawer.style.setProperty("--pc", p.color);
     drawer.innerHTML = `
-      <button class="x btn btn--ghost btn--icon btn--sm" type="button" aria-label="Đóng">✕</button>
+      <button class="x btn btn--ghost btn--sm" type="button">Đóng</button>
       <div class="d-art">${girl(poseOf(a), "k-mood")}<span class="mood badge">Chi đang ${esc(MOOD_NAME[a.mood] || "")}</span><span class="d-count t-num">${two(ai + 1)} / ${two(p.asteroids.length)}</span></div>
       <div class="d-scroll">
         <span class="lbl">${p.mark} ${esc(p.name)} · tiểu hành tinh ${two(ai + 1)}</span>
@@ -456,11 +459,11 @@
         ${a.list ? `<ul>${a.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
         ${a.table ? `<table class="cmp">${a.table.map((r, k) => `<tr>${r.map((c, j) => k === 0 || j === 0 ? `<th>${esc(c)}</th>` : `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>` : ""}
         ${a.dirs ? `<div class="dirs">${a.dirs.map(([l, t, q]) => `<div><span class="lbl">${esc(l)}</span><p class="topic">${esc(t)}</p><p>${esc(q)}</p></div>`).join("")}</div>` : ""}
-        ${a.wins ? `<div class="wins"><span class="lbl">Thành tích</span>${a.wins.map((w) => `<span class="chip">★ ${esc(w)}</span>`).join("")}</div>` : ""}
+        ${a.wins ? `<div class="wins"><span class="lbl">Thành tích</span>${a.wins.map((w) => `<span class="chip">${esc(w)}</span>`).join("")}</div>` : ""}
         <div class="lesson card card--accent"><p>${esc(a.lesson)}</p></div>
         <div class="d-nav">
-          ${ai > 0 ? `<button class="btn btn--ghost btn--sm" type="button" data-step="-1">← ${esc(p.asteroids[ai - 1].title)}</button>` : "<span></span>"}
-          ${ai < p.asteroids.length - 1 ? `<button class="btn btn--ghost btn--sm" type="button" data-step="1">${esc(p.asteroids[ai + 1].title)} →</button>` : ""}
+          ${ai > 0 ? `<button class="btn btn--ghost btn--sm" type="button" data-step="-1">Trước: ${esc(p.asteroids[ai - 1].title)}</button>` : "<span></span>"}
+          ${ai < p.asteroids.length - 1 ? `<button class="btn btn--ghost btn--sm" type="button" data-step="1">Tiếp: ${esc(p.asteroids[ai + 1].title)}</button>` : ""}
         </div>
       </div>`;
     drawer.dataset.p = pi; drawer.dataset.a = ai;

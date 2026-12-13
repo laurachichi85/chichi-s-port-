@@ -31,6 +31,23 @@
     </header>
 
     <section>
+      <h2>Nguyên tắc</h2>
+      <div class="card card--gold">
+        <span class="t-label">Bắt buộc</span>
+        <h3 style="margin:6px 0 8px;color:var(--navy-900)">Không dùng icon</h3>
+        <p class="t-body">Không thêm icon dưới bất kỳ dạng nào: emoji, ký hiệu như dấu tick, dấu x, ngôi sao, mũi tên, cây kéo, icon font, SVG icon hay ảnh icon. Nút, nhãn và trạng thái chỉ dùng chữ và màu: nút đóng ghi "Đóng", điều hướng ghi "Trước" / "Tiếp", trạng thái "đã đọc" đổi màu nền. Hình vẽ tay (cô gái, hành tinh, tấm vé, con tàu) là minh hoạ, không phải icon.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Minh hoạ · hành tinh</h2>
+      <div class="card card--glass" style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:center">
+        <img src="images/planets/moon.webp" alt="" style="width:80px"><img src="images/planets/jupiter.webp" alt="" style="width:80px"><img src="images/planets/ice.webp" alt="" style="width:80px"><img src="images/planets/neptune.webp" alt="" style="width:80px"><img src="images/planets/saturn.webp" alt="" style="width:112px"><img src="images/planets/mars.webp" alt="" style="width:80px">
+        <p class="t-caption" style="width:100%;text-align:center">images/planets/ · mỗi tiểu hành tinh dùng một hình, xoay vòng theo thứ tự</p>
+      </div>
+    </section>
+
+    <section>
       <h2>Typography · bậc chữ</h2>
       <div class="card card--glass">
         <div class="spec"><code>.t-display<br>--type-display</code><span class="t-display">Chuyến tàu</span></div>
@@ -54,15 +71,15 @@
       <h2>Buttons</h2>
       <div class="card card--glass" style="display:grid;gap:18px">
         <div class="row"><button class="btn btn--primary">Primary</button><button class="btn btn--secondary">Secondary</button><button class="btn btn--outline">Outline</button><button class="btn btn--ghost">Ghost</button><button class="btn btn--primary" disabled>Disabled</button></div>
-        <div class="row"><button class="btn btn--primary btn--sm">Small</button><button class="btn btn--primary">Medium</button><button class="btn btn--primary btn--lg">Large · Quay</button><button class="btn btn--ghost btn--icon" aria-label="Đóng">✕</button><button class="btn btn--secondary btn--icon btn--sm" aria-label="Tiếp">→</button></div>
-        <p class="t-caption"><code class="k">.btn</code> + <code class="k">--primary | --secondary | --outline | --ghost</code> + <code class="k">--sm | --lg | --icon | --block</code>. Bóng khối 4px, bấm thì nút lún xuống.</p>
+        <div class="row"><button class="btn btn--primary btn--sm">Small</button><button class="btn btn--primary">Medium</button><button class="btn btn--primary btn--lg">Large · Quay</button><button class="btn btn--ghost btn--sm">Đóng</button><button class="btn btn--secondary btn--sm">Tiếp</button></div>
+        <p class="t-caption"><code class="k">.btn</code> + <code class="k">--primary | --secondary | --outline | --ghost</code> + <code class="k">--sm | --lg | --block</code>. Bóng khối 4px, bấm thì nút lún xuống. Nút chỉ có chữ, không kèm icon.</p>
       </div>
     </section>
 
     <section>
       <h2>Chip · Badge · Stamp</h2>
       <div class="card card--glass" style="display:grid;gap:16px">
-        <div class="row"><span class="chip"><b>敏</b>Nhạy với ngôn từ</span><span class="chip"><b>真</b>Không tin vội</span><span class="chip chip--gold"><b>文</b>Văn hoá</span><span class="chip chip--accent" style="--pc:var(--c3)">★ Nghiệp vụ Báo chí</span></div>
+        <div class="row"><span class="chip"><b>敏</b>Nhạy với ngôn từ</span><span class="chip"><b>真</b>Không tin vội</span><span class="chip chip--gold"><b>文</b>Văn hoá</span><span class="chip chip--accent" style="--pc:var(--c3)">Nghiệp vụ Báo chí</span></div>
         <div class="row"><span class="badge">Đã cập bến</span><span class="badge" style="--pc:var(--c1)">起</span><span class="badge badge--solid" style="--pc:var(--c3)">Đang ở đây</span><span class="badge badge--solid">Sắp tới</span><span class="stamp-mark">Đã lên tàu</span></div>
       </div>
     </section>

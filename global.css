@@ -4,6 +4,13 @@
    chữ tròn mập (Baloo 2) cho tiêu đề và nút, chữ tròn mềm (Nunito) cho đoạn văn.
    Mọi trang link file này TRƯỚC css riêng của trang.
 
+   NGUYÊN TẮC BẮT BUỘC: KHÔNG DÙNG ICON.
+   Không thêm icon dưới bất kỳ dạng nào: emoji (🚀 ✨), ký hiệu (✓ ✕ ★ ✂ → ←),
+   icon font, SVG icon, ảnh icon. Nút, nhãn, trạng thái chỉ dùng chữ và màu.
+   Ví dụ: nút đóng ghi "Đóng"; điều hướng ghi "Trước" / "Tiếp"; trạng thái
+   "đã đọc" thể hiện bằng đổi màu nền, không dùng dấu tick.
+   Minh hoạ vẽ tay (cô gái, hành tinh, tấm vé, con tàu) là hình minh hoạ, không phải icon.
+
    1. Fonts            5. Typography (base + class t-*)
    2. Tokens · màu     6. Components: button, chip, badge, card, bubble,
    3. Tokens · chữ        input, divider, stamp
@@ -354,7 +361,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- 6. Components ---------- */
 
-/* Button: .btn + biến thể (--primary | --secondary | --outline | --ghost) + cỡ (--sm | --lg) + --icon */
+/* Button: .btn + biến thể (--primary | --secondary | --outline | --ghost) + cỡ (--sm | --lg) + --block. Chỉ có chữ, không icon. */
 .btn { --btn-bg: var(--surface-2); --btn-fg: var(--text); --btn-bd: var(--line-strong); --btn-sh: var(--navy-950);
   display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); min-height: 42px; padding: 0 var(--sp-5);
   border: var(--bw) solid var(--btn-bd); border-radius: var(--r-pill); background: var(--btn-bg); color: var(--btn-fg);
@@ -372,11 +379,9 @@ button { font: inherit; color: inherit; }
 .btn--ghost:hover { --btn-fg: var(--text); --btn-bd: var(--line-strong); }
 .btn--sm { min-height: 34px; padding: 0 var(--sp-4); font-size: var(--fs-btn-sm); }
 .btn--lg { min-height: 52px; padding: 0 var(--sp-6); font-size: var(--fs-btn-lg); }
-.btn--icon { width: 42px; min-height: 42px; padding: 0; }
-.btn--icon.btn--sm { width: 34px; }
 .btn--block { display: flex; width: 100%; }
 
-/* Chip: nhãn tròn có chữ Hán ở đầu (b) */
+/* Chip: nhãn tròn; chữ Hán ở đầu (b) là chữ, không phải icon */
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 9px; border: var(--bw) solid var(--line); border-radius: var(--r-pill);
   background: #ffffff08; font: 600 var(--fs-caption)/1.3 var(--font-body); color: var(--text); }
 .chip b { font: 700 1.05em/1 var(--font-han); color: var(--accent); }
