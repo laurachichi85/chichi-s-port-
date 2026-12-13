@@ -1,24 +1,5 @@
-/* Whispering Signature – Letterara Studio, free for personal use */
-@font-face {
-  font-family: "Whispering Signature";
-  src: url("fonts/WhisperingSignature.ttf") format("truetype");
-  font-display: swap;
-}
-
-:root {
-  --bg: #161925;
-  --ink: #ece9f3;
-  --muted: #9ea3b8;
-  --faint: #5d6278;
-  --c1: #a8cdf2; /* xanh  – 起 */
-  --c2: #c8b5ec; /* tím   – 承 */
-  --c3: #f2b5d4; /* hồng  – 轉 */
-  --c4: #f8c9a6; /* đào   – 結 */
-  --script: "Whispering Signature", cursive;
-  --sans: "Be Vietnam Pro", "Noto Sans SC", system-ui, sans-serif;
-  --han: "Noto Sans TC", "Noto Sans SC", sans-serif;
-  --col: min(1120px, 94vw);
-}
+/* Trang kể chuyện bản cũ. Màu, font, token lấy từ global.css (link trước file này). */
+:root { --col: min(1120px, 94vw); }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -108,6 +89,7 @@ html[lang="zh"] .chapter-head .lede { font-style: normal; }
 .step .card { position: relative; z-index: 1; max-width: 460px; padding: 22px 26px;
   opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }
 .step.seen .card { opacity: 1; transform: none; }
+.step .card { border-color: var(--accent, var(--line-strong)); }
 .step.left .card  { grid-column: 1; grid-row: 1; justify-self: end; text-align: right; }
 .step.right .card { grid-column: 2; grid-row: 1; justify-self: start; }
 
@@ -250,7 +232,7 @@ html[lang="zh"] .card .growth { font-style: normal; }
   .hero .script { font-size: clamp(54px, 16.5vw, 120px); padding: .05em .3em .15em; }
   .step, .step.left, .step.right { grid-template-columns: var(--gutter) minmax(0,1fr); min-height: 0; padding: 40px 0; }
   .step .anchor, .step.left .anchor, .step.right .anchor { grid-column: 1; grid-row: 1; justify-self: start; align-self: start; margin: 70px 0 0 46px; }
-  .step .card, .step.left .card, .step.right .card { grid-column: 2; grid-row: 1; justify-self: start; text-align: left; padding: 6px 20px 6px 0; max-width: none; background: none; }
+  .step .card, .step.left .card, .step.right .card { grid-column: 2; grid-row: 1; justify-self: start; text-align: left; padding: 6px 20px 6px 0; max-width: none; background: none; border: 0; box-shadow: none; }
   .card h3 { font-size: 21px; }
   .ov-grid { grid-template-columns: minmax(0, 1fr); }
   .ov-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -1,0 +1,415 @@
+/* =====================================================================
+   GLOBAL DESIGN SYSTEM · Kim Chi · Chuyến tàu liên hành tinh
+   Concept: tấm vé vũ trụ vẽ tay. Navy đậm, vàng sticker, viền dày, góc tròn,
+   chữ tròn mập (Baloo 2) cho tiêu đề và nút, chữ tròn mềm (Nunito) cho đoạn văn.
+   Mọi trang link file này TRƯỚC css riêng của trang.
+
+   1. Fonts            5. Typography (base + class t-*)
+   2. Tokens · màu     6. Components: button, chip, badge, card, bubble,
+   3. Tokens · chữ        input, divider, stamp
+   4. Tokens · khoảng cách, bo góc, bóng, chuyển động
+   ===================================================================== */
+
+/* ---------- 1. Fonts ---------- */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=Noto+Sans+TC:wght@300;400;700&display=swap");
+
+/* Whispering Signature – Letterara Studio, free for personal use (chữ ký tay, chỉ dùng để nhấn) */
+@font-face { font-family: "Whispering Signature"; src: url("fonts/WhisperingSignature.ttf") format("truetype"); font-display: swap; }
+
+/* Baloo 2 & Nunito: tự host (Fontsource, SIL OFL), đủ tiếng Việt */
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("fonts/baloo-2/baloo-2-vietnamese-500-normal.woff2") format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("fonts/baloo-2/baloo-2-latin-ext-500-normal.woff2") format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("fonts/baloo-2/baloo-2-latin-500-normal.woff2") format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("fonts/baloo-2/baloo-2-vietnamese-600-normal.woff2") format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("fonts/baloo-2/baloo-2-latin-ext-600-normal.woff2") format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("fonts/baloo-2/baloo-2-latin-600-normal.woff2") format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("fonts/baloo-2/baloo-2-vietnamese-700-normal.woff2") format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("fonts/baloo-2/baloo-2-latin-ext-700-normal.woff2") format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("fonts/baloo-2/baloo-2-latin-700-normal.woff2") format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: url("fonts/baloo-2/baloo-2-vietnamese-800-normal.woff2") format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: url("fonts/baloo-2/baloo-2-latin-ext-800-normal.woff2") format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: url("fonts/baloo-2/baloo-2-latin-800-normal.woff2") format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("fonts/nunito/nunito-vietnamese-400-normal.woff2") format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("fonts/nunito/nunito-latin-ext-400-normal.woff2") format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("fonts/nunito/nunito-latin-400-normal.woff2") format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url("fonts/nunito/nunito-vietnamese-400-italic.woff2") format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url("fonts/nunito/nunito-latin-ext-400-italic.woff2") format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url("fonts/nunito/nunito-latin-400-italic.woff2") format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("fonts/nunito/nunito-vietnamese-600-normal.woff2") format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("fonts/nunito/nunito-latin-ext-600-normal.woff2") format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("fonts/nunito/nunito-latin-600-normal.woff2") format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("fonts/nunito/nunito-vietnamese-700-normal.woff2") format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("fonts/nunito/nunito-latin-ext-700-normal.woff2") format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("fonts/nunito/nunito-latin-700-normal.woff2") format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: url("fonts/nunito/nunito-vietnamese-800-normal.woff2") format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: url("fonts/nunito/nunito-latin-ext-800-normal.woff2") format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: url("fonts/nunito/nunito-latin-800-normal.woff2") format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* ---------- 2. Tokens · màu ---------- */
+:root {
+  /* bảng màu gốc, lấy từ tấm vé */
+  --navy-950: #0b0e33;
+  --navy-900: #121649;
+  --navy-800: #1b2070;
+  --navy-700: #262c8c;
+  --indigo-500: #4a52d4;   /* viền vé */
+  --indigo-300: #8c93ff;
+  --lav-200: #c3c7ff;
+  --gold-600: #e0a92a;     /* bóng dưới của vàng */
+  --gold-400: #ffd95e;     /* vàng sticker */
+  --gold-200: #ffecaa;
+  --cream: #fff8e7;
+  --pink-300: #ff9db8;
+  --sky-400: #5aa2ea;
+
+  /* màu theo vai trò: dùng những biến này trong mọi component */
+  --bg: #0f1240;
+  --surface: var(--navy-900);
+  --surface-2: var(--navy-800);
+  --surface-glass: #121649d9;
+  --line: #2d3494;
+  --line-strong: var(--indigo-500);
+  --text: #f4f2ff;
+  --text-muted: #b3b6e6;
+  --text-faint: #7c81c2;
+  --accent: var(--gold-400);
+  --accent-ink: var(--navy-900);   /* chữ đặt trên nền accent */
+  --accent-2: var(--indigo-300);
+  --love: var(--pink-300);
+
+  /* màu bốn hành tinh 起 承 轉 結 */
+  --c1: #a8cdf2; --c2: #c8b5ec; --c3: #f2b5d4; --c4: #f8c9a6;
+
+  /* ---------- 3. Tokens · chữ ---------- */
+  --font-display: "Baloo 2", "Nunito", system-ui, sans-serif;   /* tiêu đề, nút, nhãn, số */
+  --font-body: "Nunito", "Baloo 2", system-ui, sans-serif;      /* đoạn văn */
+  --font-han: "Noto Sans TC", "Noto Sans SC", sans-serif;       /* chữ Hán */
+  --font-script: "Whispering Signature", cursive;               /* chữ ký, nhấn */
+
+  /* cỡ chữ: co giãn theo màn hình, có sàn và trần */
+  --fs-display: clamp(40px, 5.2vw, 68px);
+  --fs-h1: clamp(30px, 3.6vw, 44px);
+  --fs-h2: clamp(23px, 2.5vw, 30px);
+  --fs-h3: clamp(18px, 1.7vw, 21px);
+  --fs-sub: clamp(15.5px, 1.3vw, 17.5px);
+  --fs-body-lg: 17px;
+  --fs-body: 15px;
+  --fs-body-sm: 13.5px;
+  --fs-caption: 12px;
+  --fs-label: 11.5px;
+  --fs-btn: 14.5px;
+  --fs-btn-sm: 12.5px;
+  --fs-btn-lg: 16.5px;
+
+  /* bậc chữ hoàn chỉnh, dùng bằng `font: var(--type-…)` */
+  --type-display: 800 var(--fs-display)/1.02 var(--font-display);
+  --type-h1: 800 var(--fs-h1)/1.08 var(--font-display);
+  --type-h2: 700 var(--fs-h2)/1.18 var(--font-display);
+  --type-h3: 700 var(--fs-h3)/1.28 var(--font-display);
+  --type-sub: 600 var(--fs-sub)/1.5 var(--font-body);
+  --type-body-lg: 400 var(--fs-body-lg)/1.7 var(--font-body);
+  --type-body: 400 var(--fs-body)/1.7 var(--font-body);
+  --type-body-sm: 400 var(--fs-body-sm)/1.55 var(--font-body);
+  --type-caption: 600 var(--fs-caption)/1.45 var(--font-body);
+  --type-label: 700 var(--fs-label)/1.3 var(--font-display);
+  --type-btn: 700 var(--fs-btn)/1 var(--font-display);
+  --track-label: .14em;     /* nhãn viết hoa giãn chữ */
+  --track-btn: .03em;
+
+  /* ---------- 4. Tokens · khoảng cách, bo góc, bóng, chuyển động ---------- */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
+  --r-sm: 8px; --r-md: 14px; --r-lg: 22px; --r-pill: 999px;
+  --bw: 2px;                                    /* viền dày như nét vẽ của vé */
+  --shadow-sticker: 0 4px 0 var(--navy-950);    /* bóng khối, kiểu sticker */
+  --shadow-float: 0 22px 40px #05071f99;
+  --glow-gold: 0 0 18px #ffd95e55;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-pop: cubic-bezier(.3, 1.6, .5, 1);
+  --dur-1: .15s; --dur-2: .3s; --dur-3: .6s;
+
+  /* tên cũ, giữ cho các file css hiện có */
+  --ink: var(--text); --muted: var(--text-muted); --faint: var(--text-faint); --panel: var(--surface);
+  --sans: var(--font-body); --mono: var(--font-display); --han: var(--font-han); --script: var(--font-script);
+}
+
+/* ---------- 5. Typography ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: var(--type-body); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+h1, h2, h3, h4 { margin: 0; color: var(--text); text-wrap: balance; }
+h1 { font: var(--type-h1); }
+h2 { font: var(--type-h2); }
+h3 { font: var(--type-h3); }
+p { margin: 0; text-wrap: pretty; }
+a { color: var(--accent); text-underline-offset: .18em; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--gold-400); color: var(--navy-900); }
+:focus-visible { outline: 2px dashed var(--accent); outline-offset: 3px; }
+
+/* bậc chữ, dùng như class */
+.t-display { font: var(--type-display); letter-spacing: -.01em; }
+.t-h1 { font: var(--type-h1); }
+.t-h2 { font: var(--type-h2); }
+.t-h3 { font: var(--type-h3); }
+.t-sub { font: var(--type-sub); color: var(--text-muted); }          /* subheading / sapo */
+.t-body-lg { font: var(--type-body-lg); }
+.t-body { font: var(--type-body); }
+.t-body-sm { font: var(--type-body-sm); }
+.t-caption { font: var(--type-caption); color: var(--text-faint); }
+.t-label, .lbl { display: block; font: var(--type-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--text-faint); }  /* eyebrow, nhãn trường */
+.t-btn { font: var(--type-btn); letter-spacing: var(--track-btn); }
+.t-num, .mono { font-family: var(--font-display); font-variant-numeric: tabular-nums; }
+.t-han { font-family: var(--font-han); }
+.t-script { font-family: var(--font-script); font-weight: 400; line-height: 1.4; }
+.t-gold { color: var(--accent); } .t-muted { color: var(--text-muted); } .t-faint { color: var(--text-faint); }
+.t-sticker { color: var(--accent); text-shadow: 0 3px 0 var(--navy-950); }  /* chữ vàng nổi như trên vé */
+
+/* ---------- 6. Components ---------- */
+
+/* Button: .btn + biến thể (--primary | --secondary | --outline | --ghost) + cỡ (--sm | --lg) + --icon */
+.btn { --btn-bg: var(--surface-2); --btn-fg: var(--text); --btn-bd: var(--line-strong); --btn-sh: var(--navy-950);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); min-height: 42px; padding: 0 var(--sp-5);
+  border: var(--bw) solid var(--btn-bd); border-radius: var(--r-pill); background: var(--btn-bg); color: var(--btn-fg);
+  font: var(--type-btn); letter-spacing: var(--track-btn); text-decoration: none; white-space: nowrap; cursor: pointer; user-select: none;
+  box-shadow: 0 4px 0 var(--btn-sh); transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out), background var(--dur-2), color var(--dur-2); }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 5px 0 var(--btn-sh); }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--btn-sh); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .45; cursor: default; transform: none; box-shadow: 0 4px 0 var(--btn-sh); }
+.btn--primary { --btn-bg: var(--gold-400); --btn-fg: var(--navy-900); --btn-bd: var(--gold-400); --btn-sh: var(--gold-600); }
+.btn--primary:hover { --btn-bg: var(--gold-200); }
+.btn--secondary { --btn-bg: var(--navy-700); --btn-fg: var(--cream); --btn-bd: var(--indigo-500); }
+.btn--outline { --btn-bg: transparent; --btn-fg: var(--accent); --btn-bd: var(--accent); --btn-sh: transparent; }
+.btn--outline:hover { --btn-bg: #ffd95e1a; }
+.btn--ghost { --btn-bg: transparent; --btn-fg: var(--text-muted); --btn-bd: var(--line); --btn-sh: transparent; }
+.btn--ghost:hover { --btn-fg: var(--text); --btn-bd: var(--line-strong); }
+.btn--sm { min-height: 34px; padding: 0 var(--sp-4); font-size: var(--fs-btn-sm); }
+.btn--lg { min-height: 52px; padding: 0 var(--sp-6); font-size: var(--fs-btn-lg); }
+.btn--icon { width: 42px; min-height: 42px; padding: 0; }
+.btn--icon.btn--sm { width: 34px; }
+.btn--block { display: flex; width: 100%; }
+
+/* Chip: nhãn tròn có chữ Hán ở đầu (b) */
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 9px; border: var(--bw) solid var(--line); border-radius: var(--r-pill);
+  background: #ffffff08; font: 600 var(--fs-caption)/1.3 var(--font-body); color: var(--text); }
+.chip b { font: 700 1.05em/1 var(--font-han); color: var(--accent); }
+.chip--gold { background: var(--gold-400); border-color: var(--gold-400); color: var(--navy-900); }
+.chip--gold b { color: var(--navy-800); }
+.chip--accent { border-color: var(--pc, var(--accent-2)); color: var(--pc, var(--accent-2)); }
+
+/* Badge: nhãn nhỏ góc bo, chữ in hoa (trạng thái, ngày) */
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: var(--r-sm); border: var(--bw) solid currentColor;
+  font: var(--type-label); letter-spacing: .08em; text-transform: uppercase; color: var(--pc, var(--accent)); white-space: nowrap; }
+.badge--solid { background: var(--pc, var(--accent)); border-color: var(--pc, var(--accent)); color: var(--navy-900); }
+
+/* Card: khối nội dung kiểu vé, viền dày + bóng sticker */
+.card { position: relative; padding: var(--sp-5); border: var(--bw) solid var(--line-strong); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-sticker); }
+.card--glass { background: var(--surface-glass); backdrop-filter: blur(6px); }
+.card--gold { background: var(--gold-400); border-color: var(--gold-600); color: var(--navy-900); box-shadow: 0 4px 0 var(--gold-600); }
+.card--gold .t-label, .card--gold .lbl { color: var(--navy-700); }
+.card--accent { border-color: var(--pc, var(--accent)); border-left-width: 5px; }
+
+/* Bubble: bong bóng lời thoại */
+.bubble { position: relative; padding: var(--sp-3) var(--sp-4); border: var(--bw) solid var(--line-strong); border-radius: var(--r-md) var(--r-md) var(--r-md) 4px;
+  background: var(--surface); box-shadow: var(--shadow-sticker); font: 600 var(--fs-body-sm)/1.55 var(--font-body); color: var(--text); }
+
+/* Input & textarea */
+.input { width: 100%; padding: 10px 14px; border: var(--bw) solid var(--line); border-radius: var(--r-md); background: var(--navy-950); color: var(--text);
+  font: var(--type-body-sm); resize: none; transition: border-color var(--dur-2); }
+.input::placeholder { color: var(--text-faint); }
+.input:focus { outline: none; border-color: var(--accent); }
+
+/* Divider: đường xé của vé (nét đứt dày) */
+.divider { height: 0; border: 0; border-top: var(--bw) solid var(--line); margin: var(--sp-4) 0; }
+.divider--perf { height: 4px; border: 0; background: repeating-linear-gradient(90deg, var(--indigo-500) 0 18px, transparent 18px 28px); border-radius: 4px; }
+
+/* Stamp: con dấu nghiêng */
+.stamp-mark { display: inline-block; padding: 6px 14px; border: 2.5px solid var(--love); border-radius: var(--r-sm); color: var(--love);
+  font: 800 14px/1.1 var(--font-display); letter-spacing: .16em; text-transform: uppercase; text-align: center; transform: rotate(-10deg); }

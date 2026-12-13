@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design system · Kim Chi</title>
+  <link rel="stylesheet" href="global.css">
+  <style>
+    /* chỉ là bố cục của trang tra cứu; mọi style thật nằm trong global.css */
+    body { background: var(--bg) url("images/night-sky.jpg") center / cover fixed; }
+    .wrap { width: min(1080px, 92vw); margin: 0 auto; padding: var(--sp-8) 0; display: grid; gap: var(--sp-7); }
+    section { display: grid; gap: var(--sp-4); }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-3); }
+    .sw { border: var(--bw) solid var(--line); border-radius: var(--r-md); overflow: hidden; background: var(--surface); }
+    .sw i { display: block; height: 64px; background: var(--c); }
+    .sw span { display: block; padding: 8px 10px; font: var(--type-caption); color: var(--text-muted); }
+    .sw b { display: block; font: 700 13px/1.3 var(--font-display); color: var(--text); }
+    .spec { display: grid; grid-template-columns: 170px 1fr; gap: var(--sp-4); align-items: baseline; padding: var(--sp-3) 0; border-top: var(--bw) solid var(--line); }
+    .spec code { font: 600 11.5px/1.5 ui-monospace, monospace; color: var(--text-faint); }
+    code.k { font: 600 12px/1.5 ui-monospace, monospace; color: var(--accent); }
+    @media (max-width: 640px) { .spec { grid-template-columns: 1fr; gap: 4px; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <span class="t-label">global.css · v1</span>
+      <h1 class="t-display t-sticker" style="margin-top:8px">Design system</h1>
+      <p class="t-sub" style="max-width:640px;margin-top:12px">Tấm vé vũ trụ vẽ tay: navy đậm, vàng sticker, viền dày 2px, góc tròn. Tiêu đề và nút dùng Baloo 2 (tròn, mập), đoạn văn dùng Nunito (tròn, dễ đọc), chữ Hán dùng Noto Sans TC, chữ ký dùng Whispering Signature.</p>
+    </header>
+
+    <section>
+      <h2>Typography · bậc chữ</h2>
+      <div class="card card--glass">
+        <div class="spec"><code>.t-display<br>--type-display</code><span class="t-display">Chuyến tàu</span></div>
+        <div class="spec"><code>h1 · .t-h1<br>--type-h1</code><span class="t-h1">Hành tinh Gốc Rễ</span></div>
+        <div class="spec"><code>h2 · .t-h2<br>--type-h2</code><span class="t-h2">Lịch trình chuyến bay</span></div>
+        <div class="spec"><code>h3 · .t-h3<br>--type-h3</code><span class="t-h3">Ngày tốt nghiệp</span></div>
+        <div class="spec"><code>.t-sub<br>--type-sub</code><span class="t-sub">Subheading: bốn năm học để hiểu đúng một lời nói.</span></div>
+        <div class="spec"><code>.t-body-lg<br>--type-body-lg</code><span class="t-body-lg">Ngôn từ từng làm tôi đau, rồi chữa lành cho tôi.</span></div>
+        <div class="spec"><code>body · .t-body<br>--type-body</code><span class="t-body">Body text: cử nhân Ngôn ngữ Trung Quốc (Biên – Phiên dịch), Đại học Hà Nội. Bên cạnh đó là chương trình tiếng Pháp B1.</span></div>
+        <div class="spec"><code>.t-body-sm<br>--type-body-sm</code><span class="t-body-sm">Chữ nhỏ cho danh sách, bảng, ghi chú phụ.</span></div>
+        <div class="spec"><code>.t-caption<br>--type-caption</code><span class="t-caption">Caption · Nam Định · 2004 – 2019</span></div>
+        <div class="spec"><code>.t-label · .lbl<br>--type-label</code><span class="t-label">Đặc điểm nhận dạng</span></div>
+        <div class="spec"><code>.t-btn<br>--type-btn</code><span class="t-btn">Gửi lời nhắn</span></div>
+        <div class="spec"><code>.t-han</code><span class="t-han" style="font-size:34px">起 承 轉 結 · 阮金芝</span></div>
+        <div class="spec"><code>.t-script</code><span class="t-script t-gold" style="font-size:44px">with love, Kim Chi</span></div>
+        <div class="spec"><code>.t-sticker</code><span class="t-h2 t-sticker">VÉ DU HÀNH LIÊN HÀNH TINH</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Buttons</h2>
+      <div class="card card--glass" style="display:grid;gap:18px">
+        <div class="row"><button class="btn btn--primary">Primary</button><button class="btn btn--secondary">Secondary</button><button class="btn btn--outline">Outline</button><button class="btn btn--ghost">Ghost</button><button class="btn btn--primary" disabled>Disabled</button></div>
+        <div class="row"><button class="btn btn--primary btn--sm">Small</button><button class="btn btn--primary">Medium</button><button class="btn btn--primary btn--lg">Large · Quay</button><button class="btn btn--ghost btn--icon" aria-label="Đóng">✕</button><button class="btn btn--secondary btn--icon btn--sm" aria-label="Tiếp">→</button></div>
+        <p class="t-caption"><code class="k">.btn</code> + <code class="k">--primary | --secondary | --outline | --ghost</code> + <code class="k">--sm | --lg | --icon | --block</code>. Bóng khối 4px, bấm thì nút lún xuống.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Chip · Badge · Stamp</h2>
+      <div class="card card--glass" style="display:grid;gap:16px">
+        <div class="row"><span class="chip"><b>敏</b>Nhạy với ngôn từ</span><span class="chip"><b>真</b>Không tin vội</span><span class="chip chip--gold"><b>文</b>Văn hoá</span><span class="chip chip--accent" style="--pc:var(--c3)">★ Nghiệp vụ Báo chí</span></div>
+        <div class="row"><span class="badge">Đã cập bến</span><span class="badge" style="--pc:var(--c1)">起</span><span class="badge badge--solid" style="--pc:var(--c3)">Đang ở đây</span><span class="badge badge--solid">Sắp tới</span><span class="stamp-mark">Đã lên tàu</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Card · Bubble · Input · Divider</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px">
+        <div class="card"><span class="t-label">.card</span><h3 style="margin:6px 0">Hành trang đã có</h3><p class="t-body-sm t-muted">Viền 2px, bo 22px, bóng sticker.</p></div>
+        <div class="card card--gold"><span class="t-label">.card--gold</span><h3 style="margin:6px 0;color:var(--navy-900)">Special express</h3><p class="t-body-sm">Dùng cho điểm nhấn.</p></div>
+        <div class="card card--accent" style="--pc:var(--c2)"><span class="t-label">.card--accent</span><p style="margin-top:6px;font-style:italic">Bài học: mỗi chữ mang theo cả một nền văn hoá.</p></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;align-items:start">
+        <p class="bubble">Xin chào, tôi là Kim Chi. Tôi có một tấm vé, và bốn hành tinh muốn kể cho bạn nghe.</p>
+        <div class="card card--glass" style="display:grid;gap:10px"><input class="input" placeholder="Tên của bạn"><textarea class="input" rows="2" placeholder="Để lại một lời nhắn…"></textarea><button class="btn btn--primary btn--sm" style="justify-self:end">Gửi lời nhắn</button></div>
+      </div>
+      <hr class="divider--perf">
+    </section>
+
+    <section>
+      <h2>Màu</h2>
+      <div class="grid">
+        <div class="sw" style="--c:var(--navy-950)"><i></i><span><b>--navy-950</b>#0b0e33</span></div>
+        <div class="sw" style="--c:var(--navy-900)"><i></i><span><b>--navy-900</b>#121649 · surface</span></div>
+        <div class="sw" style="--c:var(--navy-800)"><i></i><span><b>--navy-800</b>#1b2070</span></div>
+        <div class="sw" style="--c:var(--indigo-500)"><i></i><span><b>--indigo-500</b>#4a52d4 · viền</span></div>
+        <div class="sw" style="--c:var(--indigo-300)"><i></i><span><b>--indigo-300</b>#8c93ff</span></div>
+        <div class="sw" style="--c:var(--gold-400)"><i></i><span><b>--gold-400</b>#ffd95e · accent</span></div>
+        <div class="sw" style="--c:var(--gold-600)"><i></i><span><b>--gold-600</b>#e0a92a</span></div>
+        <div class="sw" style="--c:var(--cream)"><i></i><span><b>--cream</b>#fff8e7</span></div>
+        <div class="sw" style="--c:var(--pink-300)"><i></i><span><b>--pink-300</b>#ff9db8 · love</span></div>
+        <div class="sw" style="--c:var(--c1)"><i></i><span><b>--c1</b>起</span></div>
+        <div class="sw" style="--c:var(--c2)"><i></i><span><b>--c2</b>承</span></div>
+        <div class="sw" style="--c:var(--c3)"><i></i><span><b>--c3</b>轉</span></div>
+        <div class="sw" style="--c:var(--c4)"><i></i><span><b>--c4</b>結</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Khoảng cách · bo góc</h2>
+      <div class="card card--glass">
+        <p class="t-body-sm">Khoảng cách <code class="k">--sp-1…8</code>: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64px. Bo góc <code class="k">--r-sm 8 · --r-md 14 · --r-lg 22 · --r-pill</code>. Viền <code class="k">--bw 2px</code>. Bóng <code class="k">--shadow-sticker · --shadow-float · --glow-gold</code>.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

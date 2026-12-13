@@ -238,7 +238,7 @@
   // 1 · sân ga: cô gái và tấm vé
   html += page("ve", "pg-ticket", `
     <div class="platform">
-      <div class="cat-hold">${girl("wave", "k-hold")}<p class="say">${esc(T.say)}</p></div>
+      <div class="cat-hold">${girl("wave", "k-hold")}<p class="say bubble">${esc(T.say)}</p></div>
       <div class="ticket" id="ticket">
         <div class="t-main">
           <div class="t-name"><span class="nm">Kim Chi</span><span class="han">阮金芝</span></div>
@@ -251,7 +251,7 @@
           <span class="tear-hint">✂ ${esc(T.stubHint)}</span>
         </button>
       </div>
-      <div class="t-tags">
+      <div class="t-tags card card--glass">
         <div class="t-row"><span class="lbl">${esc(T.traitsLabel)}</span>${T.traits.map(([m, n]) => `<span class="chip"><b>${m}</b>${esc(n)}</span>`).join("")}</div>
         <div class="t-row"><span class="lbl">${esc(T.bagLabel)}</span>${T.bags.map(([m, n]) => `<span class="chip bag"><b>${m}</b>${esc(n)}</span>`).join("")}</div>
       </div>
@@ -313,19 +313,19 @@
           <svg class="wheel" id="wheel" viewBox="-104 -104 208 208" aria-hidden="true"><g id="wheelG">${E.wishes.map((_, k) => wedge(k)).join("")}</g><circle r="14" class="hub"/></svg>
           <span class="pin" aria-hidden="true"></span>
         </div>
-        <button class="spin" id="spin" type="button">${esc(E.wheelBtn)}</button>
+        <button class="spin btn btn--primary btn--lg" id="spin" type="button">${esc(E.wheelBtn)}</button>
         <p class="wish" id="wish" aria-live="polite"></p>
       </div>
       <div class="end-right">
         <div class="end-cat">${girl("moon", "k-end")}</div>
         <p class="quote">${esc(E.quote)}</p>
         <p class="sign">${esc(E.sign)}</p>
-        <div class="book">
+        <div class="book card">
           <h3>${esc(E.bookTitle)}</h3>
           <form id="bookForm">
-            <input name="name" maxlength="40" placeholder="${esc(E.namePh)}" required>
-            <textarea name="msg" maxlength="300" rows="2" placeholder="${esc(E.msgPh)}" required></textarea>
-            <button type="submit">${esc(E.send)}</button>
+            <input class="input" name="name" maxlength="40" placeholder="${esc(E.namePh)}" required>
+            <textarea class="input" name="msg" maxlength="300" rows="2" placeholder="${esc(E.msgPh)}" required></textarea>
+            <button class="btn btn--primary btn--sm" type="submit">${esc(E.send)}</button>
           </form>
           <small class="note">${esc(E.bookNote)}</small>
           <ul class="notes" id="notes"></ul>
@@ -419,9 +419,9 @@
     const p = DATA.planets[pi], a = p.asteroids[ai];
     drawer.style.setProperty("--pc", p.color);
     drawer.innerHTML = `
-      <button class="x" type="button" aria-label="Đóng">✕</button>
+      <button class="x btn btn--ghost btn--icon btn--sm" type="button" aria-label="Đóng">✕</button>
       <div class="d-scroll">
-        <div class="d-cat">${girl(poseOf(a), "k-mood")}<span class="mood mono">Chi đang ${esc(MOOD_NAME[a.mood] || "")}</span></div>
+        <div class="d-cat">${girl(poseOf(a), "k-mood")}<span class="mood badge">Chi đang ${esc(MOOD_NAME[a.mood] || "")}</span></div>
         <span class="lbl">${p.mark} ${esc(p.name)} · tiểu hành tinh ${two(ai + 1)}</span>
         <h3 id="drawerTitle">${esc(a.title)}</h3>
         <span class="when mono">${esc(a.when)}</span>
@@ -430,10 +430,10 @@
         ${a.table ? `<table class="cmp">${a.table.map((r, k) => `<tr>${r.map((c, j) => k === 0 || j === 0 ? `<th>${esc(c)}</th>` : `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>` : ""}
         ${a.dirs ? `<div class="dirs">${a.dirs.map(([l, t, q]) => `<div><span class="lbl">${esc(l)}</span><p class="topic">${esc(t)}</p><p>${esc(q)}</p></div>`).join("")}</div>` : ""}
         ${a.wins ? `<div class="wins"><span class="lbl">Thành tích</span>${a.wins.map((w) => `<span class="chip">★ ${esc(w)}</span>`).join("")}</div>` : ""}
-        <div class="lesson"><span class="lbl">Bài học Chi nhặt được</span><p>${esc(a.lesson)}</p></div>
+        <div class="lesson card card--accent"><span class="lbl">Bài học Chi nhặt được</span><p>${esc(a.lesson)}</p></div>
         <div class="d-nav">
-          ${ai > 0 ? `<button type="button" data-step="-1">← ${esc(p.asteroids[ai - 1].title)}</button>` : "<span></span>"}
-          ${ai < p.asteroids.length - 1 ? `<button type="button" data-step="1">${esc(p.asteroids[ai + 1].title)} →</button>` : ""}
+          ${ai > 0 ? `<button class="btn btn--ghost btn--sm" type="button" data-step="-1">← ${esc(p.asteroids[ai - 1].title)}</button>` : "<span></span>"}
+          ${ai < p.asteroids.length - 1 ? `<button class="btn btn--ghost btn--sm" type="button" data-step="1">${esc(p.asteroids[ai + 1].title)} →</button>` : ""}
         </div>
       </div>`;
     drawer.dataset.p = pi; drawer.dataset.a = ai;
