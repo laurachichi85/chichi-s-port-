@@ -1,6 +1,6 @@
 /* Chuyến tàu liên hành tinh — bản thử (tiếng Việt).
    Trang kéo ngang: vé → lịch trình → 4 hành tinh (mỗi hành tinh có các tiểu hành tinh bấm vào được) → trạm cuối.
-   Mèo con lớn dần qua mỗi hành tinh, và đổi cảm xúc theo từng câu chuyện. Toàn bộ chữ nằm trong DATA. */
+   Cô gái lớn dần qua mỗi hành tinh, mỗi câu chuyện một dáng hình riêng (images/girl/). Toàn bộ chữ nằm trong DATA. */
 (() => {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -11,7 +11,6 @@
     ticket: {
       head: "Vé du hành liên hành tinh",
       no: "KC · 2004",
-      species: "mèo con",
       fields: [
         ["Từ", "Hành tinh Nam Định"],
         ["Đến", "Thạc sĩ · Trung Quốc"],
@@ -44,21 +43,21 @@
     planets: [
       {
         mark: "起", key: "Gốc Rễ", name: "Hành tinh Gốc Rễ", line: "Nơi lời nói lần đầu làm tôi đau, và nơi tôi học cách đứng dậy.",
-        status: "Đã cập bến", color: "#a8cdf2", size: 0.72, mood: "curious", land: "home",
+        status: "Đã cập bến", color: "#a8cdf2", size: 0.72, mood: "curious", land: "home", pose: "sitstars",
         asteroids: [
-          { title: "Nơi tôi lớn lên", when: "Nam Định · 2004 – 2019", mood: "happy",
+          { title: "Nơi tôi lớn lên", when: "Nam Định · 2004 – 2019", mood: "happy", pose: "twirl",
             body: "Tôi lớn lên ở Nam Định (nay thuộc Ninh Bình), vùng đất của di sản nhà Trần và truyền thống Hán học. Nhà tôi dạy ba điều: tử tế, biết ơn, chăm chỉ. Từ lớp 6, tôi học chuyên Anh, và lần đầu tin rằng mình giỏi một điều gì đó.",
             lesson: "Từ nhỏ, tôi đã quen để ý đến cảm xúc của người khác." },
-          { title: "Những năm lặng im", when: "Lớp 7 – lớp 11 · 2017 – 2021", mood: "sad",
+          { title: "Những năm lặng im", when: "Lớp 7 – lớp 11 · 2017 – 2021", mood: "sad", pose: "hugknees",
             body: "Từ cuối lớp 7 đến hết lớp 11, tôi đi qua những năm bị bạo lực ngôn từ ở trường. Tôi thu mình lại và nghi ngờ chính mình. Rồi tôi bắt đầu quan sát: một lời nói lan đi thế nào, và vì sao người ta tin nó.",
             lesson: "Sự nhạy cảm từng khiến tôi đau dần trở thành khả năng quan sát." },
-          { title: "Đứng dậy bằng con chữ", when: "Hà Nội · 2019 – 2021", mood: "determined",
+          { title: "Đứng dậy bằng con chữ", when: "Hà Nội · 2019 – 2021", mood: "determined", pose: "readlying",
             body: "Lên Hà Nội học cấp 3, tôi chọn dùng lời nói theo hướng ngược lại: viết để giúp người khác.",
             list: ["Firest (2019 – 2020): viết nội dung, đưa trang dự án lên 20.000 người theo dõi, gây quỹ cho trẻ em khó khăn.",
                    "Libra (2021): làm nội dung và PR, quyên khoảng 80 triệu đồng xây trường cho trẻ em vùng cao."],
             wins: ["20.000 người theo dõi", "80 triệu đồng gây quỹ"],
             lesson: "Lần đầu tiên, tôi dùng chính con chữ để làm một điều tốt." },
-          { title: "Cây hợp hoan", when: "Hè 2021", mood: "moved",
+          { title: "Cây hợp hoan", when: "Hè 2021", mood: "moved", pose: "holdstar",
             body: "Thứ giữ tôi lại với tiếng Trung là 《我与地坛》 của 史铁生: một người ngồi xe lăn chọn lặng lẽ quan sát cuộc đời thay vì gục ngã. Đọc ông trong những ngày tối nhất, tôi hiểu rằng học hỏi là được sinh ra lần nữa. Ngay sau khi đạt IELTS 7.0, tôi rẽ hướng: học tiếng Trung mỗi ngày 4–6 tiếng.",
             wins: ["IELTS 7.0"],
             lesson: "Ngôn từ từng làm tôi đau, giờ kéo tôi trở lại. Lần này, tôi tự chọn thứ ngôn ngữ mình muốn học." }
@@ -66,24 +65,24 @@
       },
       {
         mark: "承", key: "Học Tập", name: "Hành tinh Học Tập", line: "Bốn năm Biên – Phiên dịch: học để hiểu đúng một lời nói.",
-        status: "Đã cập bến", color: "#c8b5ec", size: 0.9, mood: "happy", land: "study",
+        status: "Đã cập bến", color: "#c8b5ec", size: 0.9, mood: "happy", land: "study", pose: "lookup",
         asteroids: [
-          { title: "“很有意思”", when: "Đại học Hà Nội · 2022", mood: "shocked",
+          { title: "“很有意思”", when: "Đại học Hà Nội · 2022", mood: "shocked", pose: "wave",
             body: "Mới học, tôi khen một người bạn “很有意思”, tưởng là “ý tứ” theo nghĩa Hán Việt, hoá ra lại là “thú vị”. Thêm “对你” thì thành “có cảm tình với bạn”, còn “意思意思” lại là chuyện quà cáp.",
             lesson: "Nghĩa của một lời nói nằm ở ngữ cảnh và văn hoá. Người Việt học tiếng Trung dễ tự tin nhầm, vì tưởng vốn Hán Việt đã đủ." },
-          { title: "Chữ 水", when: "2023 – 2024", mood: "curious",
+          { title: "Chữ 水", when: "2023 – 2024", mood: "curious", pose: "idea",
             body: "Tôi làm trưởng nhóm đề tài nghiên cứu đầu tiên: giải mã giá trị văn hoá Trung Hoa qua các từ ngữ chứa chữ 水, và đối chiếu với tiếng Việt.",
             wins: ["Trưởng nhóm 3 người", "Kỷ yếu khoa"],
             lesson: "Mỗi chữ mang theo cả một nền văn hoá." },
-          { title: "Đường lên HSK6", when: "2024 – 2026", mood: "determined",
+          { title: "Đường lên HSK6", when: "2024 – 2026", mood: "determined", pose: "startrail",
             body: "Tôi giành học bổng một học kỳ học trực tuyến chương trình HSK6 của Đại học Giao thông Tây An, đạt HSK6 năm 2025, rồi tiếp tục thi lại để nâng điểm.",
             wins: ["HSK6 236 → 251", "HSKK cao cấp 72", "Học bổng ĐH Giao thông Tây An"],
             lesson: "Trượt thì làm lại, và làm tốt hơn." },
-          { title: "Dịch lại cuốn sách đã cứu mình", when: "2025", mood: "moved",
+          { title: "Dịch lại cuốn sách đã cứu mình", when: "2025", mood: "moved", pose: "write",
             body: "Tôi dịch 《我与地坛》, chính cuốn sách từng kéo tôi dậy, để dự Cuộc thi Dịch văn học Trung – Việt lần thứ nhất, cùng hơn 2.000 thí sinh.",
             wins: ["Giấy chứng nhận cuộc thi", "Tổng Lãnh sự quán Trung Quốc tại TP.HCM & Chibooks tổ chức"],
             lesson: "Có những cuốn sách mình đọc hai lần: một lần để được cứu, một lần để trao lại." },
-          { title: "Nghiên cứu & công bố", when: "2025 – 2026", mood: "proud",
+          { title: "Nghiên cứu & công bố", when: "2025 – 2026", mood: "proud", pose: "reachstar",
             body: "Từ khoá luận đến tạp chí, tôi theo đuổi một mạch: ngôn ngữ, truyền thông và niềm tin.",
             list: ["Tác giả chính: tác động của truyền thông số tới xuất khẩu hàng hoá văn hoá ASEAN+3 (Tạp chí Kinh tế - Tài chính).",
                    "Tác giả thứ hai: sở hữu trí tuệ, truyền thông số và tăng trưởng ASEAN+3 (Tạp chí Kinh tế - Tài chính).",
@@ -92,7 +91,7 @@
                    "Khoá luận: thuật ngữ logistics trên báo Trung – Việt."],
             wins: ["5 công trình", "2 bài tạp chí"],
             lesson: "Ngôn ngữ không chỉ chở thông tin, mà còn kiến tạo ý nghĩa." },
-          { title: "Ngày tốt nghiệp", when: "2026", mood: "happy",
+          { title: "Ngày tốt nghiệp", when: "2026", mood: "happy", pose: "yay",
             body: "Cử nhân Ngôn ngữ Trung Quốc (Biên – Phiên dịch), Đại học Hà Nội. Bên cạnh đó là chương trình tiếng Pháp B1 và Chứng chỉ Nghiệp vụ Báo chí.",
             wins: ["GPA 3.38/4.0", "Tiếng Pháp B1", "Nghiệp vụ Báo chí"],
             lesson: "Bốn năm học để hiểu đúng một lời nói." }
@@ -100,31 +99,31 @@
       },
       {
         mark: "轉", key: "Công Việc", name: "Hành tinh Công Việc", line: "Đứng lớp, phiên dịch, xây cộng đồng: những nơi tôi trao lại.",
-        status: "Đang ở đây", color: "#f2b5d4", size: 1.08, mood: "proud", land: "work",
+        status: "Đang ở đây", color: "#f2b5d4", size: 1.08, mood: "proud", land: "work", pose: "dance",
         asteroids: [
-          { title: "Đứng lớp", when: "2021 – nay", mood: "proud",
+          { title: "Đứng lớp", when: "2021 – nay", mood: "proud", pose: "wave2",
             body: "Người từng thu mình giờ đứng lớp mỗi tuần.",
             list: ["Từ 2021: gia sư HSK 1–5, tiếng Anh, và tiếng Việt cho người nước ngoài.",
                    "2022: giáo viên, trợ giảng ở Oxbridge Education.",
                    "2025: dạy HSK 1–3 ở Trung tâm Gia Minh, tự xây giáo trình."],
             lesson: "Đứng lớp cho tôi thấy học viên Việt Nam hay sai ở đâu, và họ học từ những nguồn nào." },
-          { title: "Lên sân khấu", when: "2024", mood: "happy",
+          { title: "Lên sân khấu", when: "2024", mood: "happy", pose: "spin",
             body: "Tôi diễn vở Cinderella bằng tiếng Trung, và cả đội đoạt giải Khuyến khích Cuộc thi Kịch nói tiếng Trung mùa 2.",
             wins: ["Giải Khuyến khích"],
             lesson: "Cô bé từng sợ bị nhìn giờ dám đứng giữa sân khấu." },
-          { title: "Người đứng giữa hai bờ", when: "2021 – 2026", mood: "determined",
+          { title: "Người đứng giữa hai bờ", when: "2021 – 2026", mood: "determined", pose: "armsopen",
             body: "Tôi dịch từ báo cáo y tế, phụ đề phim đến hợp đồng, rồi phiên dịch Trung – Anh – Việt ở triển lãm, nhà máy và cho một công ty phim ngắn AI. Đầu năm 2026, tôi làm phiên dịch toàn thời gian cho một công ty đối tác Trung Quốc.",
             wins: ["Phiên dịch Trung – Anh – Việt", "Kính, xây dựng, y tế, mỹ phẩm, phim ngắn AI…"],
             lesson: "Đứng giữa bàn đàm phán, tôi thấy một câu dịch lệch có thể đổi cả một thương vụ." },
-          { title: "Trạm Hán ngữ", when: "2024 – 2025", mood: "moved",
+          { title: "Trạm Hán ngữ", when: "2024 – 2025", mood: "moved", pose: "heart",
             body: "Tôi từng thiếu một nơi an toàn để lên tiếng, nên tôi xây một nơi như thế: cộng đồng văn hoá và học tiếng Trung, nơi người học hỏi mà không sợ bị cười.",
             wins: ["0 → gần 10.000 thành viên"],
             lesson: "Đó là cách tôi trả ơn những điều đã nâng tôi dậy." },
-          { title: "Kể chuyện trên mạng", when: "2026 – nay", mood: "happy",
+          { title: "Kể chuyện trên mạng", when: "2026 – nay", mood: "happy", pose: "headphones",
             body: "Tôi chia sẻ động lực học, mẹo ôn thi và cả hành trình săn học bổng trên TikTok; dịch, biên tập nội dung về văn hoá Trung Hoa cho Mộng Trung Hoa; làm chiến lược nội dung cho Gloweb, kể những chuyện tình xuyên văn hoá.",
             wins: ["5.000+ người theo dõi TikTok trong 7 tháng"],
             lesson: "Một câu chuyện được kể đúng có thể làm ai đó bớt cô đơn." },
-          { title: "Văn phòng toàn thời gian", when: "2026", mood: "embarrassed",
+          { title: "Văn phòng toàn thời gian", when: "2026", mood: "embarrassed", pose: "sleep",
             body: "Ở RR Donnelley, tôi quản lý trọn chu trình đơn hàng, từ nhà cung cấp, chứng từ, thông quan đến giao hàng, và làm đầu mối với khách hàng lớn. Ban ngày đi làm, buổi tối viết nghiên cứu.",
             wins: ["Account Executive – CSR"],
             lesson: "Bận rộn không phải lý do để dừng lại." }
@@ -132,31 +131,31 @@
       },
       {
         mark: "結", key: "Phía Trước", name: "Hành tinh Phía Trước", line: "Một lá thư không đỗ, một câu hỏi rõ hơn, và con đường phía trước.",
-        status: "Sắp tới", color: "#f8c9a6", size: 1.26, mood: "determined", land: "future",
+        status: "Sắp tới", color: "#f8c9a6", size: 1.26, mood: "determined", land: "future", pose: "telescope",
         asteroids: [
-          { title: "Một lá thư không đỗ", when: "2026", mood: "shocked",
+          { title: "Một lá thư không đỗ", when: "2026", mood: "shocked", pose: "back",
             body: "Lần đầu nộp hồ sơ ngành Truyền thông quốc tế ở Đại học Nhân dân Trung Quốc, tôi không đỗ. Tôi đọc lại kế hoạch của chính mình như cách rà một nguồn tin, và thấy nó nói nhiều về con người tôi muốn trở thành, nhưng chưa trả lời được câu hỏi quan trọng nhất.",
             table: [["", "Năm ngoái", "Năm nay"],
                     ["Học để làm gì?", "Làm “cầu nối văn hoá”", "Trả lời một câu hỏi cụ thể về niềm tin"],
                     ["Tạo ra gì?", "Thúc đẩy hiểu biết hai nước", "Bộ hướng dẫn gắn nhãn và ghi nguồn"],
                     ["Cho ai?", "“Nhân dân hai nước”", "Biên tập viên, giáo viên, người học Việt Nam"]],
             lesson: "Lý tưởng thì vẫn vậy; điều tôi đổi là cách làm." },
-          { title: "Đứng dậy lần nữa", when: "2026", mood: "determined",
+          { title: "Đứng dậy lần nữa", when: "2026", mood: "determined", pose: "run",
             body: "Những tháng sau đó, tôi vừa đi làm toàn thời gian vừa viết nghiên cứu, thi lại HSK và mở kênh TikTok để kể công khai hành trình săn học bổng.",
             wins: ["2 bài Tạp chí Kinh tế - Tài chính", "HSK6 236 → 251"],
             lesson: "Một lá thư không đỗ không phải là dấu chấm hết." },
-          { title: "Khi không rõ ai đang nói", when: "2025 – 2026", mood: "angry",
+          { title: "Khi không rõ ai đang nói", when: "2025 – 2026", mood: "angry", pose: "wand",
             body: "Ba phát hiện đến gần như cùng lúc, ở ba nơi tôi đang đứng.",
             list: ["Lớp học: trong gần 100 tập podcast luyện nghe, hơn 60 tập sai pinyin, đúng những lỗi học viên sẽ nhại theo.",
                    "Báo chí: nhiều bài PR được trình bày như tin tức, mỗi nước “ngụy trang” một kiểu.",
                    "AI: nhân vật AI 方桃子 quảng cáo kính áp tròng rồi bị gỡ, vì khán giả cho rằng AI không thể có trải nghiệm thật."],
             lesson: "Câu chuyện từng làm tôi đau đang lặp lại ở quy mô lớn hơn, và giờ tôi có công cụ để nghiên cứu nó." },
-          { title: "Hai hướng, một câu hỏi", when: "Hướng nghiên cứu", mood: "curious",
+          { title: "Hai hướng, một câu hỏi", when: "Hướng nghiên cứu", mood: "curious", pose: "telescope",
             body: "Nghề báo dạy tôi rằng ghi rõ nguồn giúp người đọc tự điều chỉnh niềm tin. Tôi muốn kiểm chứng điều đó trong thời đại AI, ở toà soạn và trong lớp học.",
             dirs: [["Truyền thông văn hoá", "智能传播背景下中越网络新闻原生广告的跨文化对比研究", "Quảng cáo trên báo mạng Trung – Việt “ngụy trang” thành tin tức ra sao, và nhãn AI thay đổi niềm tin của độc giả Việt Nam thế nào?"],
                    ["Giáo dục tiếng Trung", "AI生成中文教学视听内容的来源标注对越南汉语学习者信任、纠错与学习效果的影响研究", "Khi nội dung dạy tiếng Trung có lỗi, nhãn AI giúp người học bắt được lỗi, hay khiến họ nghi ngờ mọi thứ?"]],
             lesson: "Hai hướng, cùng một đích: một bộ hướng dẫn gắn nhãn và ghi nguồn, dùng được ngay." },
-          { title: "Hành tinh tiếp theo", when: "Phía trước", mood: "proud",
+          { title: "Hành tinh tiếp theo", when: "Phía trước", mood: "proud", pose: "leap",
             body: "Học thạc sĩ ở Trung Quốc, rồi làm việc 1–2 năm trong ngành truyền thông số hoặc nội dung giáo dục để hiểu ngành từ bên trong. Sau đó về Việt Nam, đưa bộ hướng dẫn vào toà soạn, trung tâm và cộng đồng học tiếng Trung, và tiếp tục dạy học. Khi đủ trải nghiệm, tôi sẽ học lên tiến sĩ.",
             lesson: "Sự thấu hiểu giữa hai nước bắt đầu từ những lời người ta nghe mỗi ngày, và tôi muốn những lời ấy đáng tin hơn." }
         ]
@@ -188,61 +187,23 @@
   };
 
   /* ================= hình vẽ ================= */
-  // mèo con: một dáng vẽ, khuôn mặt đổi theo cảm xúc
-  const FACES = {
-    calm:       { eyes: "dot", mouth: "w" },
-    happy:      { eyes: "arc", mouth: "big", extra: ["blush"] },
-    sad:        { eyes: "dot", brows: "sad", mouth: "frown", extra: ["tears"] },
-    shocked:    { eyes: "big", mouth: "o", extra: ["lines", "sweat"] },
-    angry:      { eyes: "dot", brows: "angry", mouth: "flat", extra: ["vein"] },
-    determined: { eyes: "dot", brows: "firm", mouth: "set", extra: ["fire"] },
-    proud:      { eyes: "arc", mouth: "w", extra: ["blush", "spark"] },
-    curious:    { eyes: "dot", mouth: "w", extra: ["ask"] },
-    moved:      { eyes: "arc", mouth: "w", extra: ["blush", "tear"] },
-    embarrassed:{ eyes: "dot", mouth: "flat", extra: ["blush", "sweat"] }
-  };
+  // cô gái: mỗi dáng là một ảnh riêng trong images/girl/, chọn theo từng câu chuyện
+  const POSE_BY_MOOD = { calm: "back", happy: "twirl", sad: "hugknees", shocked: "back", angry: "wand", determined: "run",
+    proud: "reachstar", curious: "lookup", moved: "holdstar", embarrassed: "sleep" };
+  const poseOf = (o) => o.pose || POSE_BY_MOOD[o.mood] || "back";
+  const girl = (pose, cls = "") => `<img class="girl ${cls}" src="images/girl/${pose}.webp" alt="" aria-hidden="true" draggable="false" decoding="async">`;
   const MOOD_NAME = { calm: "bình yên", happy: "vui", sad: "buồn", shocked: "sốc", angry: "giận", determined: "quyết tâm",
     proud: "tự hào", curious: "tò mò", moved: "xúc động", embarrassed: "ngượng" };
 
-  function kittenInner(mood = "calm") {
-    const f = FACES[mood] || FACES.calm, ex = f.extra || [];
-    const L = (d) => `<path class="kl" d="${d}"/>`;
-    let s = `<circle class="kl helmet" cx="32" cy="30" r="23"/>
-      ${L("M17 33 Q16 23 20 19 L19 9 L28 15 Q32 14 36 15 L45 9 L44 19 Q48 23 47 33 Q46 43 32 44 Q18 43 17 33 Z")}
-      ${L("M24 44 Q19 56 24 62 L40 62 Q45 56 40 44")}${L("M41 59 Q54 60 53 47 Q52 42 48 43")}
-      ${L("M14 31 L22 32 M14 35 L22 34.5 M50 31 L42 32 M50 35 L42 34.5")}`;
-    if (f.eyes === "dot") s += `<circle class="kf" cx="26.5" cy="29" r="1.9"/><circle class="kf" cx="37.5" cy="29" r="1.9"/>`;
-    if (f.eyes === "arc") s += L("M24 30 Q26.5 26.8 29 30 M35 30 Q37.5 26.8 40 30");
-    if (f.eyes === "big") s += `<circle class="kl" cx="26.5" cy="28.5" r="3.3"/><circle class="kl" cx="37.5" cy="28.5" r="3.3"/><circle class="kf" cx="26.5" cy="28.5" r="1"/><circle class="kf" cx="37.5" cy="28.5" r="1"/>`;
-    if (f.brows === "sad") s += L("M23 25.5 L29 23.6 M41 25.5 L35 23.6");
-    if (f.brows === "angry") s += L("M23 23.4 L29.5 26 M41 23.4 L34.5 26");
-    if (f.brows === "firm") s += L("M23.5 24.4 L29.5 25.6 M40.5 24.4 L34.5 25.6");
-    s += `<path class="kf" d="M30.6 32.6 L33.4 32.6 L32 34.2 Z"/>`;
-    const M = { w: "M29 36 Q32 38.5 32 35.5 Q32 38.5 35 36", big: "M28 35.6 Q32 41.5 36 35.6 Z", frown: "M29 38.6 Q32 36 35 38.6",
-      flat: "M29.5 37.2 L34.5 37.2", set: "M29.5 37 Q32 38.2 34.5 37" };
-    if (f.mouth === "o") s += `<ellipse class="kl" cx="32" cy="37.8" rx="1.8" ry="2.3"/>`;
-    else s += `<path class="kl${f.mouth === "big" ? " fillm" : ""}" d="${M[f.mouth]}"/>`;
-    if (ex.includes("blush")) s += `<ellipse class="blush" cx="22" cy="34.5" rx="3" ry="1.6"/><ellipse class="blush" cx="42" cy="34.5" rx="3" ry="1.6"/>`;
-    if (ex.includes("tears")) s += `<path class="tear" d="M24.5 31.5 Q22.6 35.5 24.5 36.8 Q26.4 35.5 24.5 31.5 Z"/><path class="tear" d="M39.5 31.5 Q37.6 35.5 39.5 36.8 Q41.4 35.5 39.5 31.5 Z"/>`;
-    if (ex.includes("tear")) s += `<path class="tear" d="M40 31.5 Q38.4 35 40 36.2 Q41.6 35 40 31.5 Z"/>`;
-    if (ex.includes("lines")) s += `<path class="fx" d="M8 12 L13 16 M32 1 L32 6 M56 12 L51 16"/>`;
-    if (ex.includes("sweat")) s += `<path class="tear" d="M47 17 Q45 21 47 22.4 Q49 21 47 17 Z"/>`;
-    if (ex.includes("vein")) s += `<path class="vein" d="M48 9 L50.5 12 M55 9 L52.5 12 M48 16 L50.5 13 M55 16 L52.5 13"/>`;
-    if (ex.includes("spark")) s += `<path class="fx" d="M54 6 L55.4 10 L59.4 11.4 L55.4 12.8 L54 16.8 L52.6 12.8 L48.6 11.4 L52.6 10 Z"/>`;
-    if (ex.includes("fire")) s += `<path class="fx" d="M52 16 Q48 10 53 5 Q53 10 56 10 Q58 14 55 17 Q53 18 52 16 Z"/>`;
-    if (ex.includes("ask")) s += `<path class="fx" d="M50 8 Q50 3 55 3 Q60 3 60 8 Q60 11 55 12.5 L55 15"/><circle class="kf" cx="55" cy="18.2" r="1"/>`;
-    return s;
-  }
-  const kitten = (mood, cls = "") => `<svg class="kitten ${cls}" viewBox="-2 -2 68 72" aria-hidden="true">${kittenInner(mood)}</svg>`;
-
-  // tàu vũ trụ (mũi bên phải), cửa sổ chừa chỗ cho mèo
-  const ship = (withCat) => `<svg class="ship" viewBox="-14 0 100 60" aria-hidden="true">
+  // tàu vũ trụ (mũi bên phải), cửa sổ chừa chỗ cho cô gái
+  let shipN = 0;
+  const ship = (withCat) => { const id = `win${++shipN}`; return `<svg class="ship" viewBox="-14 0 100 60" aria-hidden="true">
     <path class="flame" d="M6 24 Q-12 30 6 36 Q-2 30 6 24 Z"/>
     <path class="sl" d="M6 30 Q20 11 54 20 Q70 25 78 30 Q70 35 54 40 Q20 49 6 30 Z"/>
     <path class="sl" d="M20 17 L12 4 L30 14 M20 43 L12 56 L30 46"/>
     <circle class="sl win" cx="50" cy="30" r="8.5"/>
-    ${withCat ? `<g class="cat-in" transform="translate(42.2 21.6) scale(.25)">${kittenInner("happy")}</g>` : ""}
-    <path class="sl" d="M24 30 L36 30"/></svg>`;
+    ${withCat ? `<clipPath id="${id}"><circle cx="50" cy="30" r="7.6"/></clipPath><image class="cat-in" href="images/girl/face.webp" x="42" y="22" width="16" height="16" clip-path="url(#${id})"/>` : ""}
+    <path class="sl" d="M24 30 L36 30"/></svg>`; };
 
   // mặt đất của từng hành tinh (đường cong chân trời + vài đồ vật)
   function land(p) {
@@ -258,14 +219,14 @@
       future: at(440, `<path class="ll" d="M0 0 L0 -96 M0 -96 L44 -84 L0 -70"/>`) +
               at(970, `<path class="ll" d="M-24 0 L0 -34 L24 0 M0 -34 L-10 -60 L40 -82 L48 -66 L4 -44 Z"/><path class="ll glow" d="M70 -120 L70 -108 M64 -114 L76 -114"/>`)
     };
-    const k = 120 * p.size, kx = 700 - k / 2, ky = y(700) - k * 1.02;
+    const k = 175 * p.size, kx = 700 - k / 2, ky = y(700) - k * 0.97;
     return `<svg class="land" viewBox="0 0 1400 500" preserveAspectRatio="xMidYMax slice" style="--pc:${p.color}" aria-hidden="true">
       <path class="ground" d="M0 500 L0 330 Q700 130 1400 330 L1400 500 Z"/>
       <path class="ll horizon" d="M0 330 Q700 130 1400 330"/>
       <path class="ll faint" d="M180 400 Q700 250 1220 400 M90 460 Q700 330 1310 460"/>
       <circle class="ll faint" cx="320" cy="440" r="14"/><circle class="ll faint" cx="1100" cy="420" r="9"/><circle class="ll faint" cx="760" cy="410" r="6"/>
       ${O[p.land] || ""}
-      <svg class="kitten planet-cat" x="${kx}" y="${ky}" width="${k}" height="${k * 1.06}" viewBox="-2 -2 68 72">${kittenInner(p.mood)}</svg>
+      <image class="planet-cat" href="images/girl/${poseOf(p)}.webp" x="${kx}" y="${ky}" width="${k}" height="${k}" preserveAspectRatio="xMidYMax meet"/>
     </svg>`;
   }
 
@@ -276,10 +237,10 @@
   const page = (id, cls, html, label) => { pages.push({ id, label }); return `<section class="page ${cls}" id="${id}" aria-label="${esc(label)}">${html}</section>`; };
 
   let html = "";
-  // 1 · sân ga: mèo cầm vé
+  // 1 · sân ga: cô gái và tấm vé
   html += page("ve", "pg-ticket", `
     <div class="platform">
-      <div class="cat-hold">${kitten("happy", "k-hold")}<p class="say">${esc(T.say)}</p></div>
+      <div class="cat-hold">${girl("wave", "k-hold")}<p class="say">${esc(T.say)}</p></div>
       <div class="ticket" id="ticket">
         <div class="t-main">
           <div class="t-name"><span class="nm">Kim Chi</span><span class="han">阮金芝</span></div>
@@ -288,7 +249,7 @@
         </div>
         <button class="t-stub" id="stub" type="button" aria-label="Xé cuống vé để lên tàu">
           <span class="t-head">${esc(T.head)}</span>
-          <span class="mono to">${esc(T.no)} · ${esc(T.species)} → 4 hành tinh</span>
+          <span class="mono to">${esc(T.no)} → 4 hành tinh</span>
           <span class="tear-hint">✂ ${esc(T.stubHint)}</span>
         </button>
       </div>
@@ -324,7 +285,7 @@
     html += page(`hanh-tinh-${i + 1}`, "pg-planet", `
       <div class="p-head" style="--pc:${p.color}">
         <span class="mk">${p.mark}</span>
-        <span class="lbl">Hành tinh ${two(i + 1)} · mèo con ${["bé xíu", "lớn thêm chút", "đã lớn", "trưởng thành"][i]}</span>
+        <span class="lbl">Hành tinh ${two(i + 1)} · ${["cô bé tí hon", "cô bé lớn thêm chút", "cô gái đã lớn", "cô gái trưởng thành"][i]}</span>
         <h2>${esc(p.name)}</h2>
         <p>${esc(p.line)}</p>
       </div>
@@ -357,7 +318,7 @@
         <p class="wish" id="wish" aria-live="polite"></p>
       </div>
       <div class="end-right">
-        <div class="end-cat">${kitten("proud", "k-end")}</div>
+        <div class="end-cat">${girl("moon", "k-end")}</div>
         <p class="quote">${esc(E.quote)}</p>
         <p class="sign">${esc(E.sign)}</p>
         <div class="book">
@@ -461,7 +422,7 @@
     drawer.innerHTML = `
       <button class="x" type="button" aria-label="Đóng">✕</button>
       <div class="d-scroll">
-        <div class="d-cat">${kitten(a.mood, "k-mood")}<span class="mood mono">mèo con đang ${esc(MOOD_NAME[a.mood] || "")}</span></div>
+        <div class="d-cat">${girl(poseOf(a), "k-mood")}<span class="mood mono">Chi đang ${esc(MOOD_NAME[a.mood] || "")}</span></div>
         <span class="lbl">${p.mark} ${esc(p.name)} · tiểu hành tinh ${two(ai + 1)}</span>
         <h3 id="drawerTitle">${esc(a.title)}</h3>
         <span class="when mono">${esc(a.when)}</span>
@@ -470,7 +431,7 @@
         ${a.table ? `<table class="cmp">${a.table.map((r, k) => `<tr>${r.map((c, j) => k === 0 || j === 0 ? `<th>${esc(c)}</th>` : `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>` : ""}
         ${a.dirs ? `<div class="dirs">${a.dirs.map(([l, t, q]) => `<div><span class="lbl">${esc(l)}</span><p class="topic">${esc(t)}</p><p>${esc(q)}</p></div>`).join("")}</div>` : ""}
         ${a.wins ? `<div class="wins"><span class="lbl">Thành tích</span>${a.wins.map((w) => `<span class="chip">★ ${esc(w)}</span>`).join("")}</div>` : ""}
-        <div class="lesson"><span class="lbl">Bài học mèo con nhặt được</span><p>${esc(a.lesson)}</p></div>
+        <div class="lesson"><span class="lbl">Bài học Chi nhặt được</span><p>${esc(a.lesson)}</p></div>
         <div class="d-nav">
           ${ai > 0 ? `<button type="button" data-step="-1">← ${esc(p.asteroids[ai - 1].title)}</button>` : "<span></span>"}
           ${ai < p.asteroids.length - 1 ? `<button type="button" data-step="1">${esc(p.asteroids[ai + 1].title)} →</button>` : ""}

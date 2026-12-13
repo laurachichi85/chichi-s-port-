@@ -25,15 +25,7 @@ button { font: inherit; color: inherit; }
 @keyframes twinkle { from { opacity: .2; } to { opacity: 1; } }
 
 /* ---------- line art ---------- */
-.kitten { overflow: visible; color: var(--ink); }
-.kitten .kl, .ship .cat-in .kl { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.kitten .kf, .ship .cat-in .kf { fill: currentColor; }
-.kitten .helmet, .ship .cat-in .helmet { stroke-opacity: .3; }
-.kitten .fillm { fill: currentColor; fill-opacity: .2; }
-.kitten .blush, .ship .blush { fill: #f2b5d4; opacity: .55; }
-.kitten .tear, .ship .tear { fill: #a8cdf2; }
-.kitten .fx { fill: none; stroke: #f8c9a6; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-.kitten .vein { fill: none; stroke: #ff8fa3; stroke-width: 1.8; stroke-linecap: round; }
+.girl { display: block; height: auto; pointer-events: none; user-select: none; filter: drop-shadow(0 0 14px #ffe9a633); }
 .ship { overflow: visible; }
 .ship .sl { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .ship .win { fill: var(--bg); }
@@ -70,7 +62,7 @@ button { font: inherit; color: inherit; }
 .platform { display: flex; align-items: flex-end; gap: clamp(10px, 3vw, 40px); padding: 0 4vw 6vh; max-width: 1180px; width: 100%; justify-content: center; position: relative; }
 .platform::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4.4vh; height: 1px; background: linear-gradient(90deg, transparent, #3a3f56 20%, #3a3f56 80%, transparent); }
 .cat-hold { position: relative; z-index: 2; flex: none; width: clamp(110px, 13vw, 170px); transition: transform 1s cubic-bezier(.5,0,.3,1), opacity .6s; }
-.cat-hold .kitten { width: 100%; display: block; animation: bob 3.6s ease-in-out infinite; }
+.cat-hold .girl { width: 100%; animation: bob 3.6s ease-in-out infinite; }
 .cat-hold .say { position: absolute; bottom: 104%; left: -6px; width: 250px; margin: 0; padding: 12px 14px; font-size: 13.5px; line-height: 1.55; background: var(--panel);
   border: 1px solid var(--line); border-radius: 14px 14px 14px 4px; opacity: 0; transform: translateY(8px); transition: opacity .6s .5s, transform .6s .5s; }
 .here .cat-hold .say { opacity: 1; transform: none; }
@@ -163,8 +155,7 @@ button { font: inherit; color: inherit; }
 .land .glow { stroke: #fff; }
 .land .horizon { stroke-width: 2; stroke-dasharray: 1600; stroke-dashoffset: 1600; transition: stroke-dashoffset 2s ease; }
 .here .land .horizon { stroke-dashoffset: 0; }
-.planet-cat { overflow: visible; }
-.planet-cat .kl { stroke-width: 1.6; }
+.planet-cat { filter: drop-shadow(0 0 10px #ffe9a640); }
 .pg-planet .planet-cat { opacity: 0; transition: opacity .6s .6s; }
 .pg-planet.here .planet-cat { opacity: 1; }
 
@@ -194,7 +185,7 @@ button { font: inherit; color: inherit; }
 .drawer .x { position: absolute; top: 14px; right: 14px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); cursor: pointer; }
 .d-scroll { overflow-y: auto; padding: 30px 30px 40px; width: 100%; }
 .d-cat { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-.d-cat .kitten { width: 92px; color: var(--ink); animation: pop .5s cubic-bezier(.3,1.6,.5,1); }
+.d-cat .girl { width: auto; height: 130px; max-width: 170px; object-fit: contain; animation: pop .5s cubic-bezier(.3,1.6,.5,1); }
 @keyframes pop { from { transform: scale(.4) rotate(-10deg); opacity: 0; } }
 .d-cat .mood { font-size: 11.5px; color: var(--pc); padding: 5px 10px; border: 1px solid var(--pc); border-radius: 999px; }
 .drawer h3 { margin: 4px 0 2px; font-weight: 400; font-size: 25px; line-height: 1.3; }
@@ -235,7 +226,7 @@ button { font: inherit; color: inherit; }
 .wish { min-height: 3.4em; margin: 14px auto 0; max-width: 360px; font-size: 16px; line-height: 1.55; opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .5s; }
 .wish.show { opacity: 1; transform: none; }
 .end-right { text-align: center; }
-.end-cat .kitten { width: clamp(110px, 12vw, 150px); animation: bob 3.4s ease-in-out infinite; }
+.end-cat .girl { width: clamp(140px, 15vw, 200px); animation: bob 3.4s ease-in-out infinite; }
 .quote { margin: 8px auto 0; max-width: 460px; font-size: 15.5px; font-style: italic; line-height: 1.65; color: #d6d2e3; }
 .sign { margin: 6px 0 0; font-family: var(--script); font-size: clamp(34px, 3.6vw, 46px); line-height: 1.5; padding: 0 .3em;
   background: linear-gradient(90deg, var(--c3), var(--c4)); -webkit-background-clip: text; background-clip: text; color: transparent; }
