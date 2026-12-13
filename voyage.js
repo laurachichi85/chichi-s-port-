@@ -11,9 +11,8 @@
     ticket: {
       head: "Vé du hành liên hành tinh",
       no: "KC · 2004",
+      species: "mèo con",
       fields: [
-        ["Hành khách", "Kim Chi · 阮金芝"],
-        ["Loài", "Mèo con, sinh năm 2004"],
         ["Từ", "Hành tinh Nam Định"],
         ["Đến", "Thạc sĩ · Trung Quốc"],
         ["Hạng vé", "Ngôn ngữ · Truyền thông · Giáo dục"],
@@ -283,18 +282,19 @@
       <div class="cat-hold">${kitten("happy", "k-hold")}<p class="say">${esc(T.say)}</p></div>
       <div class="ticket" id="ticket">
         <div class="t-main">
-          <div class="t-top"><span>${esc(T.head)}</span><span class="mono">${esc(T.no)}</span></div>
+          <div class="t-name"><span class="nm">Kim Chi</span><span class="han">阮金芝</span></div>
           <dl>${T.fields.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
-          <div class="t-row"><span class="lbl">${esc(T.traitsLabel)}</span>${T.traits.map(([m, n]) => `<span class="chip"><b>${m}</b>${esc(n)}</span>`).join("")}</div>
-          <div class="t-row"><span class="lbl">${esc(T.bagLabel)}</span>${T.bags.map(([m, n]) => `<span class="chip bag"><b>${m}</b>${esc(n)}</span>`).join("")}</div>
           <div class="stamp" aria-hidden="true">${esc(T.boarded)}<small>KC · 2026</small></div>
         </div>
         <button class="t-stub" id="stub" type="button" aria-label="Xé cuống vé để lên tàu">
-          <span class="lbl">${esc(T.stub)}</span>
-          <span class="bars" aria-hidden="true"></span>
-          <span class="mono to">→ 4 hành tinh</span>
+          <span class="t-head">${esc(T.head)}</span>
+          <span class="mono to">${esc(T.no)} · ${esc(T.species)} → 4 hành tinh</span>
           <span class="tear-hint">✂ ${esc(T.stubHint)}</span>
         </button>
+      </div>
+      <div class="t-tags">
+        <div class="t-row"><span class="lbl">${esc(T.traitsLabel)}</span>${T.traits.map(([m, n]) => `<span class="chip"><b>${m}</b>${esc(n)}</span>`).join("")}</div>
+        <div class="t-row"><span class="lbl">${esc(T.bagLabel)}</span>${T.bags.map(([m, n]) => `<span class="chip bag"><b>${m}</b>${esc(n)}</span>`).join("")}</div>
       </div>
     </div>
     <div class="dock">${ship(false)}</div>`, "Sân ga");
@@ -446,9 +446,9 @@
   stub.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY }; stub.setPointerCapture(e.pointerId); });
   stub.addEventListener("pointermove", (e) => {
     if (!drag || torn) return;
-    const dx = Math.max(0, e.clientX - drag.x), dy = e.clientY - drag.y;
-    stub.style.transform = `translate(${dx * 0.6}px, ${dy * 0.3}px) rotate(${dx * 0.08}deg)`;
-    if (dx > 70) { drag = null; stub.style.transform = ""; tear(); }
+    const dx = e.clientX - drag.x, dy = Math.min(0, e.clientY - drag.y);
+    stub.style.transform = `translate(${dx * 0.3}px, ${dy * 0.6}px) rotate(${-dy * 0.06 + dx * 0.02}deg)`;
+    if (dy < -60) { drag = null; stub.style.transform = ""; tear(); }
   });
   stub.addEventListener("pointerup", () => { if (drag) { stub.style.transform = ""; drag = null; tear(); } });
 
