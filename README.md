@@ -33,3 +33,9 @@ Toàn bộ màu, font, cỡ chữ, khoảng cách và component dùng chung nằ
 - Mỗi hành tinh: mèo ngồi cạnh cô gái; bấm tiểu hành tinh nào thì mèo đi tới ngồi lên đó rồi mới mở câu chuyện; bấm Trước / Tiếp thì mèo đi theo.
 - Chuyển giữa các hành tinh lớn (máy tính): mèo bay từ hành tinh đang đứng sang hành tinh đích, hành tinh đích phóng to thành mặt đất, rồi các tiểu hành tinh lần lượt hiện ra.
 - Trạm cuối: mèo ngủ trên Hành tinh hoa.
+
+## Cô gái chuyển động
+
+`images/girl/*.webp` là ảnh loop lấy từ `cosmic-girl-motion-kit/loops/` (đã cắt sát viền, đổi về tên dáng cũ). Ảnh tĩnh gốc nằm trong `images/girl/still/` và được dùng khi người xem bật giảm chuyển động. Dáng `face` chưa có bản loop nên vẫn tĩnh.
+
+Hành tinh lớn xoay nhẹ qua lại (±5°), hành tinh trên bản đồ lộ trình vừa nổi vừa nghiêng.

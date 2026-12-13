@@ -321,3 +321,13 @@ body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* hành tinh lớn xoay nhẹ qua lại, như đang tự quay; bắt đầu từ 0 để khớp màn bay */
+@keyframes turn { 25% { rotate: 5deg; } 75% { rotate: -5deg; } }
+.land .ground-img { transform-box: fill-box; transform-origin: 50% 50%; }
+.here .land .ground-img { animation: turn 48s ease-in-out infinite; }
+.g-ground { animation: turn 56s ease-in-out infinite; }
+.hold .land .ground-img, .hold .g-ground { animation: none; }
+/* hành tinh trên bản đồ lộ trình: vừa nổi vừa nghiêng nhẹ */
+@keyframes float { 50% { transform: translateY(-8px) rotate(4deg); } }
+.fm-planet { animation-name: float; animation-duration: 6s; }
