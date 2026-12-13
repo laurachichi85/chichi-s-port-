@@ -162,7 +162,6 @@ body { overflow: hidden; }
 @keyframes drift { 50% { transform: translateY(-8px) rotate(6deg); } }
 .rock:hover .orb, .rock:focus-visible .orb { scale: 1.14; }
 .rock .rl { font: 700 14px/1.3 var(--font-display); text-align: center; color: var(--text); text-shadow: 0 2px 6px var(--navy-950); }
-.rock .rw { font: var(--type-caption); color: var(--text-muted); text-align: center; text-shadow: 0 2px 6px var(--navy-950); }
 .rock.visited .orb .num { background: var(--pc); color: var(--navy-900); }  /* đã đọc: số đổi sang nền màu, không dùng icon */
 .rock:focus { outline: none; }
 .tap { position: absolute; left: 50%; bottom: 14px; z-index: 3; margin: 0; translate: -50% 0; padding: 7px 14px; border: var(--bw-win) solid var(--blue-skies); border-radius: var(--r-sm); background: var(--darkest-blue); box-shadow: 4px 4px 0 var(--darkest-blue); white-space: nowrap; font: 400 18px/1 var(--font-pixel); letter-spacing: .04em; color: var(--blue-skies); }

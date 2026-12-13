@@ -320,7 +320,7 @@
       <div class="belt" style="--pc:${p.color}">${p.asteroids.map((a, j) => `
         <button class="rock" type="button" data-p="${i}" data-a="${j}" style="--x:${spot(j, p.asteroids.length)[0].toFixed(1)}%;--y:${spot(j, p.asteroids.length)[1].toFixed(1)}%;--d:${(j * 0.7).toFixed(1)}s">
           <span class="orb"><img src="images/asteroid.webp" alt="" draggable="false" decoding="async" style="rotate:${ROT[(off + j) % ROT.length]}deg${(off + j) % 2 ? ";scale:-1 1" : ""}"><span class="num">${two(j + 1)}</span></span>
-          <span class="rl">${esc(a.title)}</span><span class="rw mono">${esc(a.when)}</span>
+          <span class="rl">${esc(a.title)}</span>
         </button>`).join("")}</div>
       ${land(p)}
       <img class="girl planet-cat" src="${GIRL}${poseOf(p)}.webp" alt="" aria-hidden="true" draggable="false" style="--ps:${p.size}">
