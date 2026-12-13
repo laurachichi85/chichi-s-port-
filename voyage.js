@@ -263,6 +263,7 @@
       </div>
       <div class="t-side">
         <div class="t-tags card card--glass">
+          <span class="t-label">Hồ sơ hành khách</span>
           <div class="t-row"><span class="lbl">${esc(T.traitsLabel)}</span>${T.traits.map(([m, n]) => `<span class="chip"><b>${m}</b>${esc(n)}</span>`).join("")}</div>
           <div class="t-row"><span class="lbl">${esc(T.bagLabel)}</span>${T.bags.map(([m, n]) => `<span class="chip bag"><b>${m}</b>${esc(n)}</span>`).join("")}</div>
         </div>
@@ -279,7 +280,7 @@
     <div class="board-wrap">
       <div class="board-head">
         <h2 class="mono">${esc(B.title)}</h2>
-        <div class="motto"><span class="han">${esc(B.motto)}</span><span class="sub">${esc(B.mottoSub)}</span><p>${esc(B.mottoLine)}</p></div>
+        <div class="motto card card--gold"><span class="t-label">${esc(B.mottoSub)}</span><p><span class="han">${esc(B.motto)}</span>${esc(B.mottoLine)}</p></div>
       </div>
       <div class="flightmap" aria-label="Lộ trình bốn hành tinh">
         <svg class="fm-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${flightPath()}" pathLength="1"/></svg>
@@ -295,8 +296,8 @@
         </button>`; }).join("")}
       </div>
       <div class="board-low">
-        <div class="mission"><span class="lbl">${esc(B.missionLabel)}</span><p>${esc(B.mission)}</p><small>${esc(B.missionSub)}</small></div>
-        <div class="done"><span class="lbl">${esc(B.doneLabel)}</span>${B.done.map(([n, t]) => `<div><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join("")}</div>
+        <div class="mission card"><span class="lbl">${esc(B.missionLabel)}</span><p>${esc(B.mission)}</p><small>${esc(B.missionSub)}</small></div>
+        <div class="done card"><span class="lbl">${esc(B.doneLabel)}</span>${B.done.map(([n, t]) => `<div><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join("")}</div>
       </div>
     </div>`, "Lịch trình");
 
@@ -439,10 +440,9 @@
     const p = DATA.planets[pi], a = p.asteroids[ai];
     drawer.style.setProperty("--pc", p.color);
     drawer.innerHTML = `
-      <button class="x btn btn--ghost btn--sm" type="button">Đóng</button>
+      <div class="d-bar"><span>${p.mark} ${esc(p.name)} · tiểu hành tinh ${two(ai + 1)}</span><button class="x btn btn--sm" type="button">Đóng</button></div>
       <div class="d-art">${girl(poseOf(a), "k-mood")}<span class="d-count t-num">${two(ai + 1)} / ${two(p.asteroids.length)}</span></div>
       <div class="d-scroll">
-        <span class="lbl">${p.mark} ${esc(p.name)} · tiểu hành tinh ${two(ai + 1)}</span>
         <h3 id="drawerTitle">${esc(a.title)}</h3>
         <span class="when mono">${esc(a.when)}</span>
         <p>${esc(a.body)}</p>

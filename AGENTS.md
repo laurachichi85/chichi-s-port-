@@ -6,3 +6,4 @@
 - **Chỉ dùng bảng màu Starry Night (5 màu)**: Starlight `#F2E199`, Blue Skies `#6FB8E6`, Crescent Moon `#ECB44D`, City at Night `#1B3A68`, Darkest Blue `#191939`. Được thêm độ trong suốt (ví dụ `#191939cc`), không thêm màu khác. Dùng qua token trong `global.css`.
 - **Không dùng gradient** (linear, radial, chữ gradient). Nền, chữ, viền đều là màu đơn.
 - **Mỗi trang vừa một màn hình** trên máy tính: không để trang cần cuộn dọc. Nội dung dài thì thu gọn hoặc mở trong hộp nội dung. Riêng điện thoại được cuộn dọc.
+- **Giao diện cửa sổ retro**: thẻ, ghi chú, hộp nội dung dùng `.card` (góc vuông, viền 3px, bóng khối lệch, nhãn đầu tiên thành thanh tiêu đề chữ pixel VT323). Không dùng thẻ bo tròn, nhãn hình viên thuốc (pill), kính mờ (backdrop blur) hay quầng phát sáng.
