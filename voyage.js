@@ -219,14 +219,12 @@
       future: at(440, `<path class="ll" d="M0 0 L0 -96 M0 -96 L44 -84 L0 -70"/>`) +
               at(970, `<path class="ll" d="M-24 0 L0 -34 L24 0 M0 -34 L-10 -60 L40 -82 L48 -66 L4 -44 Z"/><path class="ll glow" d="M70 -120 L70 -108 M64 -114 L76 -114"/>`)
     };
-    const k = 175 * p.size, kx = 700 - k / 2, ky = y(700) - k * 0.97;
     return `<svg class="land" viewBox="0 0 1400 500" preserveAspectRatio="xMidYMax slice" style="--pc:${p.color}" aria-hidden="true">
       <path class="ground" d="M0 500 L0 330 Q700 130 1400 330 L1400 500 Z"/>
       <path class="ll horizon" d="M0 330 Q700 130 1400 330"/>
       <path class="ll faint" d="M180 400 Q700 250 1220 400 M90 460 Q700 330 1310 460"/>
       <circle class="ll faint" cx="320" cy="440" r="14"/><circle class="ll faint" cx="1100" cy="420" r="9"/><circle class="ll faint" cx="760" cy="410" r="6"/>
       ${O[p.land] || ""}
-      <image class="planet-cat" href="images/girl/${poseOf(p)}.webp" x="${kx}" y="${ky}" width="${k}" height="${k}" preserveAspectRatio="xMidYMax meet"/>
     </svg>`;
   }
 
@@ -282,7 +280,7 @@
   // tiểu hành tinh xếp thành vòng cung giữa tiêu đề và mặt đất
   const spot = (j, n) => { const t = n > 1 ? j / (n - 1) : .5; return [10 + 80 * t, 64 - 22 * Math.sin(Math.PI * t)]; };
   DATA.planets.forEach((p, i) => {
-    html += page(`hanh-tinh-${i + 1}`, "pg-planet", `
+    html += page(`hanh-tinh-${i + 1}`, `pg-planet${p.asteroids.length % 2 ? " mid" : ""}`, `
       <div class="p-head" style="--pc:${p.color}">
         <span class="mk">${p.mark}</span>
         <span class="lbl">Hành tinh ${two(i + 1)} · ${["cô bé tí hon", "cô bé lớn thêm chút", "cô gái đã lớn", "cô gái trưởng thành"][i]}</span>
@@ -295,6 +293,7 @@
           <span class="rl">${esc(a.title)}</span><span class="rw mono">${esc(a.when)}</span>
         </button>`).join("")}</div>
       ${land(p)}
+      <img class="girl planet-cat" src="images/girl/${poseOf(p)}.webp" alt="" aria-hidden="true" draggable="false" style="--ps:${p.size}">
       <p class="tap mono">bấm vào một tiểu hành tinh để nghe chuyện</p>`, p.name);
   });
 

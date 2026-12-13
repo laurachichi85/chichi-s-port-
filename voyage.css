@@ -155,7 +155,12 @@ button { font: inherit; color: inherit; }
 .land .glow { stroke: #fff; }
 .land .horizon { stroke-width: 2; stroke-dasharray: 1600; stroke-dashoffset: 1600; transition: stroke-dashoffset 2s ease; }
 .here .land .horizon { stroke-dashoffset: 0; }
-.planet-cat { filter: drop-shadow(0 0 10px #ffe9a640); }
+/* cô gái đứng trên đỉnh đường chân trời: .land co giãn kiểu "slice" (khung 1400 × 500, đỉnh chân trời cách đáy 270),
+   nên chân cô đặt ở 270 × tỉ lệ của hình, tính theo khung trang để không bao giờ bị cắt.
+   Hành tinh có tiểu hành tinh nằm giữa (.mid): cô gái thấp lại để không đè lên nó (tâm ở 42% chiều cao trang). */
+.planet-cat { --lh: 50vh; --b: max(100vw * 270 / 1400, var(--lh) * 270 / 500); position: absolute; left: 50%; bottom: calc(var(--b) - 6px); z-index: 2;
+  width: auto; max-width: 42vw; object-fit: contain; height: calc(min(25vh, 230px) * var(--ps, 1)); translate: -50% 0; filter: drop-shadow(0 0 10px #ffe9a640); }
+.pg-planet.mid .planet-cat { height: min(calc(min(25vh, 230px) * var(--ps, 1)), max(130px, calc(58vh - var(--b) - 64px))); }
 .pg-planet .planet-cat { opacity: 0; transition: opacity .6s .6s; }
 .pg-planet.here .planet-cat { opacity: 1; }
 
@@ -266,6 +271,7 @@ button { font: inherit; color: inherit; }
   .belt { position: relative; inset: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; padding: 18px 16px 40vh; pointer-events: auto; }
   .rock { position: static; transform: none; width: auto; }
   .land { position: absolute; height: 34vh; }
+  .planet-cat, .pg-planet.mid .planet-cat { --lh: 34vh; height: calc(min(19vh, 170px) * var(--ps, 1)); }
   .end-grid { grid-template-columns: minmax(0, 1fr); height: auto; }
   .drawer { width: 100vw; }
 }
