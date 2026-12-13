@@ -265,10 +265,15 @@
         </div>
       </div>
       <div class="t-side">
-        <div class="t-tags card card--glass">
-          <span class="t-label">Hồ sơ hành khách</span>
-          <div class="t-row"><span class="lbl">${esc(T.traitsLabel)}</span>${T.traits.map(([m, n]) => `<span class="chip"><b>${m}</b>${esc(n)}</span>`).join("")}</div>
-          <div class="t-row"><span class="lbl">${esc(T.bagLabel)}</span>${T.bags.map(([m, n]) => `<span class="chip bag"><b>${m}</b>${esc(n)}</span>`).join("")}</div>
+        <div class="t-tags">
+          <div class="t-card card card--glass">
+            <span class="t-label">${esc(T.traitsLabel)}</span>
+            <div class="t-row">${T.traits.map(([m, n]) => `<span class="chip"><b>${m}</b>${esc(n)}</span>`).join("")}</div>
+          </div>
+          <div class="t-card t-bag card card--gold">
+            <span class="t-label">${esc(T.bagLabel)}</span>
+            <div class="t-row">${T.bags.map(([m, n]) => `<span class="chip bag"><b>${m}</b>${esc(n)}</span>`).join("")}</div>
+          </div>
         </div>
         <div class="board-cta">
           <button class="btn btn--primary btn--lg btn--block" id="onboard" type="button"><span class="tx">${esc(T.cta)}</span></button>
