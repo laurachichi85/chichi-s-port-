@@ -98,20 +98,31 @@ body { overflow: hidden; }
 .pg-board { display: flex; justify-content: center; }
 .board-wrap { width: min(1060px, 92vw); max-height: calc(100vh - var(--top)); max-height: calc(100dvh - var(--top)); padding: 3vh 4px 7vh; }
 .board-wrap h2 { margin: 0 0 14px; font: var(--type-h2); color: var(--accent); text-shadow: 0 3px 0 var(--navy-950); }
-.board { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
-.board th { text-align: left; font: var(--type-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--faint); padding: 0 14px 4px; }
-.board td { padding: 14px; background: var(--surface); border-top: var(--bw) solid var(--line); border-bottom: var(--bw) solid var(--line); font: 600 14px/1.45 var(--font-body); vertical-align: middle; }
-.board td:first-child { border-left: 5px solid var(--pc); border-radius: var(--r-md) 0 0 var(--r-md); white-space: nowrap; }
-.board td:last-child { border-right: var(--bw) solid var(--line); border-radius: 0 var(--r-md) var(--r-md) 0; }
-.board tbody tr { cursor: pointer; transition: transform .25s; }
-.board tbody tr:hover { transform: translateX(6px); }
-.board .mk { font: 700 28px/1 var(--font-han); color: var(--pc); margin-right: 10px; vertical-align: middle; }
-.board .flip { font: 800 15px/1 var(--font-display); letter-spacing: .04em; text-transform: uppercase; vertical-align: middle; }
-.board td.mono { font: 700 12.5px/1.3 var(--font-display); color: var(--muted); white-space: nowrap; }
-.board .st { font: var(--type-label); letter-spacing: .06em; color: var(--pc); padding: 4px 9px; border: var(--bw) solid var(--pc); border-radius: var(--r-sm); white-space: nowrap; }
-.here .board tbody tr { animation: flipin .7s both; }
-.here .board tbody tr:nth-child(2) { animation-delay: .12s; } .here .board tbody tr:nth-child(3) { animation-delay: .24s; } .here .board tbody tr:nth-child(4) { animation-delay: .36s; }
-@keyframes flipin { from { opacity: 0; transform: rotateX(80deg); } }
+/* bản đồ đường bay: 4 hành tinh trên một đường bay vàng, thẻ thông tin nối bằng đường chấm */
+.flightmap { --pl: clamp(78px, 7.6vw, 104px); --gap: 30px; position: relative; height: 560px; margin: 0 0 18px; }
+.fm-path { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.fm-path path { fill: none; stroke: var(--gold-400); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 6px #ffd95ecc) drop-shadow(0 0 18px #ffd95e66);
+  stroke-dasharray: 1; stroke-dashoffset: 1; }
+.here .fm-path path { animation: fly 2.2s var(--ease-out) .2s forwards; }
+@keyframes fly { to { stroke-dashoffset: 0; } }
+.fm-stop { position: absolute; left: var(--x); top: var(--y); width: var(--pl); height: var(--pl); translate: -50% -50%; padding: 0; border: 0; background: none; cursor: pointer;
+  opacity: 0; transition: opacity .6s calc(.4s + var(--i) * .35s); }
+.here .fm-stop { opacity: 1; }
+.fm-planet { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 14px color-mix(in srgb, var(--pc) 60%, transparent)); transition: scale .3s var(--ease-out); animation: bob 5s ease-in-out calc(var(--i) * -1.2s) infinite; }
+.fm-stop:hover .fm-planet, .fm-stop:focus-visible .fm-planet { scale: 1.1; }
+.fm-stop::after { content: ""; position: absolute; left: 50%; height: var(--gap); border-left: 2px dashed color-mix(in srgb, var(--pc) 80%, white); opacity: .8; }
+.fm-stop.down::after { top: 100%; } .fm-stop.up::after { bottom: 100%; }
+.fm-card { position: absolute; left: 50%; width: clamp(220px, 24vw, 280px); translate: calc(var(--ax) * -100%) 0; display: grid; gap: 6px; padding: 14px 16px; text-align: left;
+  border-color: color-mix(in srgb, var(--pc) 70%, var(--line-strong)); background: var(--surface-glass); backdrop-filter: blur(6px); transition: transform .3s var(--ease-out), border-color .3s; }
+.fm-stop.down .fm-card { top: calc(100% + var(--gap)); } .fm-stop.up .fm-card { bottom: calc(100% + var(--gap)); }
+.fm-stop:hover .fm-card, .fm-stop:focus-visible .fm-card { transform: translateY(-3px); border-color: var(--pc); }
+.fm-card .t-label { color: var(--pc); letter-spacing: .1em; }
+.fm-title { display: flex; align-items: baseline; gap: 10px; }
+.fm-title .han { font: 700 26px/1 var(--font-han); color: var(--pc); text-shadow: 0 3px 0 var(--navy-950); }
+.fm-title b { font: 800 17px/1.1 var(--font-display); text-transform: uppercase; letter-spacing: .04em; color: var(--text); }
+.fm-line { font: var(--type-body-sm); color: var(--text-muted); }
+.fm-meta { padding-top: 6px; border-top: var(--bw) dashed var(--line); font: 700 12px/1.3 var(--font-display); letter-spacing: .04em; color: var(--text-faint); }
+.fm-stop:focus { outline: none; } .fm-stop:focus-visible .fm-card { outline: 2px dashed var(--accent); outline-offset: 3px; }
 .board-low { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px; margin-top: 18px; }
 .mission { padding: 20px 22px; border: var(--bw) dashed var(--indigo-500); border-radius: var(--r-lg); background: #12164999; }
 .mission p { margin: 8px 0; font: var(--type-h3); }
@@ -264,8 +275,13 @@ body { overflow: hidden; }
   .chip { font-size: 11px; padding: 2px 8px 2px 6px; }
   .hint { bottom: 12px; font-size: 11px; white-space: nowrap; }
   .dock { width: 150px; bottom: 30px; }
-  .board th:nth-child(2), .board td:nth-child(2) { display: none; }
-  .board td { padding: 10px; font-size: 13px; }
+  .flightmap { height: auto; display: grid; gap: 14px; margin: 8px 0 20px; padding-left: 4px; }
+  .flightmap::before { content: ""; position: absolute; left: calc(4px + var(--pl) / 2); top: 30px; bottom: 30px; border-left: 3px solid var(--gold-400); filter: drop-shadow(0 0 6px #ffd95ecc); }
+  .fm-path { display: none; }
+  .fm-stop { position: relative; left: auto; top: auto; translate: none; width: 100%; height: auto; display: grid; grid-template-columns: var(--pl) minmax(0, 1fr); align-items: center; gap: 14px; }
+  .fm-stop::after { display: none; }
+  .fm-planet { width: var(--pl); height: var(--pl); }
+  .fm-stop .fm-card, .fm-stop.down .fm-card, .fm-stop.up .fm-card { position: static; width: auto; translate: none; }
   .board-low { grid-template-columns: minmax(0, 1fr); }
   .p-head { position: relative; top: auto; left: auto; transform: none; margin: 2vh auto 0; }
   .belt { position: relative; inset: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; padding: 18px 16px 40vh; pointer-events: auto; }

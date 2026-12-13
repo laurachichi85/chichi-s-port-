@@ -231,6 +231,19 @@
   const pages = [];
   const page = (id, cls, html, label) => { pages.push({ id, label }); return `<section class="page ${cls}" id="${id}" aria-label="${esc(label)}">${html}</section>`; };
 
+  // bản đồ đường bay ở trang Lịch trình: toạ độ % của 4 hành tinh, đường bay đi qua từng điểm
+  const FM = [[12, 59], [37, 41], [63, 59], [88, 41]];
+  function flightPath() {
+    const pts = [[1, 67], ...FM, [99, 33]];
+    let d = `M${pts[0][0]} ${pts[0][1]}`;
+    for (let k = 0; k < pts.length - 1; k++) {           // Catmull-Rom → Bézier cho đường cong mượt
+      const p0 = pts[k - 1] || pts[k], p1 = pts[k], p2 = pts[k + 1], p3 = pts[k + 2] || p2;
+      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      d += ` C${c1.map((v) => v.toFixed(2)).join(" ")} ${c2.map((v) => v.toFixed(2)).join(" ")} ${p2.join(" ")}`;
+    }
+    return d;
+  }
+
   let html = "";
   // 1 · sân ga: cô gái và tấm vé
   html += page("ve", "pg-ticket", `
@@ -265,14 +278,20 @@
   html += page("lich-trinh", "pg-board", `
     <div class="board-wrap scroll-y">
       <h2 class="mono">${esc(B.title)}</h2>
+      <div class="flightmap" aria-label="Lộ trình bốn hành tinh">
+        <svg class="fm-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${flightPath()}" pathLength="1"/></svg>
+        ${DATA.planets.map((p, i) => { const [x, y] = FM[i], n = DATA.planets.length; return `
+        <button class="fm-stop ${i % 2 ? "up" : "down"}" type="button" data-go="${i + 2}" style="--x:${x}%;--y:${y}%;--pc:${p.color};--ax:${[0.28, 0.5, 0.5, 0.72][i] ?? 0.5};--i:${i}">
+          <img class="fm-planet" src="images/planets/ground-${GROUND[p.land] || "moon"}.webp" alt="" draggable="false">
+          <span class="fm-card card">
+            <span class="t-label">${i === 0 ? "Khởi hành" : i === n - 1 ? "Điểm đến" : `Trạm dừng ${two(i + 1)}`}</span>
+            <span class="fm-title"><span class="han">${p.mark}</span><b>${esc(p.key)}</b></span>
+            <span class="fm-line">${esc(p.line)}</span>
+            <span class="fm-meta">Chặng ${two(i + 1)} · ${p.asteroids.length} tiểu hành tinh</span>
+          </span>
+        </button>`; }).join("")}
+      </div>
       <div class="motto"><span class="han">${esc(B.motto)}</span><span class="sub">${esc(B.mottoSub)}</span><p>${esc(B.mottoLine)}</p></div>
-      <table class="board">
-        <thead><tr>${B.cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead>
-        <tbody>${DATA.planets.map((p, i) => `<tr style="--pc:${p.color}" data-go="${i + 2}">
-          <td><span class="mk">${p.mark}</span><span class="flip">${esc(p.key)}</span></td>
-          <td class="mono">${two(i + 1)} · ${p.asteroids.length} tiểu hành tinh</td>
-          <td>${esc(p.line)}</td></tr>`).join("")}</tbody>
-      </table>
       <div class="board-low">
         <div class="mission"><span class="lbl">${esc(B.missionLabel)}</span><p>${esc(B.mission)}</p><small>${esc(B.missionSub)}</small></div>
         <div class="done"><span class="lbl">${esc(B.doneLabel)}</span>${B.done.map(([n, t]) => `<div><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join("")}</div>
