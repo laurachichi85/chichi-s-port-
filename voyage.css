@@ -150,7 +150,7 @@ body { overflow: hidden; }
 /* cô gái đứng trên đỉnh đường chân trời: .land co giãn kiểu "slice" (khung 1400 × 500, đỉnh chân trời cách đáy 270),
    nên chân cô đặt ở 270 × tỉ lệ của hình, tính theo khung trang để không bao giờ bị cắt.
    Hành tinh có tiểu hành tinh nằm giữa (.mid): cô gái thấp lại để không đè lên nó (tâm ở 42% chiều cao trang). */
-.planet-cat { --lh: 50vh; --b: max(100vw * 270 / 1400, var(--lh) * 270 / 500); position: absolute; left: 50%; bottom: calc(var(--b) - 6px); z-index: 2;
+.planet-cat { --lh: 50vh; --b: max(100vw * 270 / 1400, var(--lh) * 270 / 500); position: absolute; left: 50%; bottom: calc(var(--b) - 16px); z-index: 2;
   width: auto; max-width: 42vw; object-fit: contain; height: calc(min(25vh, 230px) * var(--ps, 1)); translate: -50% 0; filter: drop-shadow(0 0 10px #ffe9a640); }
 .pg-planet.mid .planet-cat { height: min(calc(min(25vh, 230px) * var(--ps, 1)), max(130px, calc(58vh - var(--b) - 64px))); }
 .pg-planet .planet-cat { opacity: 0; transition: opacity .6s .6s; }

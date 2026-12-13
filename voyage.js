@@ -221,7 +221,7 @@
   function land(p) {
     const R = 900, cx = 700, cy = 230 + R;
     return `<svg class="land" viewBox="0 0 1400 500" preserveAspectRatio="xMidYMax slice" style="--pc:${p.color}" aria-hidden="true">
-      <image class="ground-img" href="images/planets/ground-${GROUND[p.land] || "moon"}.webp" x="${cx - R}" y="${cy - R}" width="${2 * R}" height="${2 * R}" preserveAspectRatio="xMidYMid meet"/>
+      <image class="ground-img" href="images/planets/ground-${GROUND[p.land] || "moon"}.webp" x="${cx - R}" y="${cy - R}" width="${2 * R}" height="${2 * R}" preserveAspectRatio="xMidYMin meet"/>
     </svg>`;
   }
 
