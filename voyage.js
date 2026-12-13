@@ -188,6 +188,7 @@
       hint: "Bấm vào một bông hoa để nhận lời chúc. Để lại lời nhắn, một bông hoa mới sẽ mọc lên.",
       quote: "Những gì từng làm tôi đau, tôi muốn biến thành một điều tử tế để trao lại. Bạn để lại cho tôi một bông hoa nhé?",
       sign: "with love, Kim Chi",
+      letterTitle: "Thư gửi bạn",
       wishFrom: "Lời chúc của Kim Chi",
       wishes: [
         "Chúc bạn luôn được nghe những lời tử tế.",
@@ -334,14 +335,17 @@
       <div class="end-left">
         <span class="lbl">${esc(E.title)}</span>
         <h2>${esc(E.heading)}</h2>
-        <p class="end-hint">${esc(E.hint)}</p>
+        <div class="letter card card--gold">
+          <h3>${esc(E.letterTitle)}</h3>
+          <p class="quote">${esc(E.quote)}</p>
+          <p class="sign">${esc(E.sign)}</p>
+        </div>
         <div class="wishcard card card--glass" id="wish" aria-live="polite" hidden></div>
       </div>
       <div class="end-right">
-        <p class="quote">${esc(E.quote)}</p>
-        <p class="sign">${esc(E.sign)}</p>
         <div class="book card">
           <h3>${esc(E.bookTitle)}</h3>
+          <p class="end-hint">${esc(E.hint)}</p>
           <form id="bookForm">
             <input class="input" name="name" maxlength="40" placeholder="${esc(E.namePh)}" aria-label="${esc(E.namePh)}" required>
             <textarea class="input" name="msg" maxlength="300" rows="2" placeholder="${esc(E.msgPh)}" aria-label="${esc(E.msgPh)}" required></textarea>
