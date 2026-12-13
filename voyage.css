@@ -39,7 +39,8 @@ body { overflow: hidden; }
 .pg-ticket { display: flex; align-items: center; justify-content: center; }
 .platform { display: flex; align-items: flex-end; gap: clamp(10px, 3vw, 40px); padding: 0 4vw 6vh; max-width: 1180px; width: 100%; justify-content: center; position: relative; }
 .cat-hold { position: relative; z-index: 2; flex: none; width: clamp(110px, 13vw, 170px); transition: transform 1s cubic-bezier(.5,0,.3,1), opacity .6s; }
-.cat-hold .girl { width: 100%; animation: bob 3.6s ease-in-out infinite; }
+.cat-hold .girl { width: 100%; transform-origin: 50% 100%; animation: wavebob 3.6s ease-in-out infinite; }
+@keyframes wavebob { 50% { transform: translateY(-8px) rotate(2.5deg); } }
 .cat-hold .say { position: absolute; bottom: 104%; left: -6px; width: 250px; margin: 0; opacity: 0; transform: translateY(8px); transition: opacity .6s .5s, transform .6s .5s; }
 .here .cat-hold .say { opacity: 1; transform: none; }
 @keyframes bob { 50% { transform: translateY(-8px); } }
@@ -186,7 +187,7 @@ body { overflow: hidden; }
 .d-bar .x { flex: none; }
 .d-art { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 30px 18px; text-align: center;
   background: var(--darkest-blue); border-right: var(--bw) solid var(--line); }
-.d-art .girl { width: auto; height: 210px; max-width: 210px; object-fit: contain; animation: pop .5s var(--ease-pop); }
+.d-art .girl { width: auto; height: 210px; max-width: 210px; object-fit: contain; transform-origin: 50% 100%; animation: pop .5s var(--ease-pop), sway 4.6s ease-in-out .5s infinite; }
 .d-count { font: 800 13px/1 var(--font-display); letter-spacing: .1em; color: var(--text-faint); white-space: nowrap; }
 .d-scroll { overflow-y: auto; padding: 34px 36px 30px; overscroll-behavior: contain; }
 @keyframes pop { from { transform: scale(.4) rotate(-10deg); opacity: 0; } }
@@ -338,3 +339,9 @@ body { overflow: hidden; }
 /* hành tinh trên bản đồ lộ trình: vừa nổi vừa nghiêng nhẹ */
 @keyframes float { 50% { transform: translateY(-8px) rotate(4deg); } }
 .fm-planet { animation-name: float; animation-duration: 6s; }
+
+/* cô gái: ngoài ảnh loop (chuyển động rất nhẹ), thêm nhịp đung đưa mượt quanh bàn chân */
+@keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg) translateY(-3px); } }
+@keyframes rock { 0%, 100% { transform: rotate(-3.5deg); } 50% { transform: rotate(3.5deg); } }
+.planet-cat { transform-origin: 50% 100%; animation: sway 5s ease-in-out infinite; }
+.garden-girl { transform-origin: 50% 100%; animation: rock 6s ease-in-out infinite; }

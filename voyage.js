@@ -216,7 +216,7 @@
   const poseOf = (o) => o.pose || POSE_BY_MOOD[o.mood] || "back";
   // động: images/girl/ là ảnh loop (từ cosmic-girl-motion-kit); người bật giảm chuyển động thấy ảnh tĩnh trong images/girl/still/
   const GIRL = reduced ? "images/girl/still/" : "images/girl/";
-  const girl = (pose, cls = "") => `<img class="girl ${cls}" src="${GIRL}${pose}.webp" alt="" aria-hidden="true" draggable="false" decoding="async">`;
+  const girl = (pose, cls = "") => `<img class="girl ${cls}" src="${GIRL}${pose}.webp?v=2" alt="" aria-hidden="true" draggable="false" decoding="async">`;
 
   // mặt đất của từng hành tinh: một hành tinh vẽ tay cỡ lớn, cô gái đứng trên đỉnh.
   // Khung 1400 × 500; đỉnh hành tinh ở y = 230 (cách đáy 270, khớp với vị trí cô gái trong css).
@@ -329,7 +329,7 @@
           <span class="rl">${esc(a.title)}</span>
         </button>`).join("")}</div>
       ${land(p)}
-      <img class="girl planet-cat" src="${GIRL}${poseOf(p)}.webp" alt="" aria-hidden="true" draggable="false" style="--ps:${p.size}">
+      <img class="girl planet-cat" src="${GIRL}${poseOf(p)}.webp?v=2" alt="" aria-hidden="true" draggable="false" style="--ps:${p.size}">
       <div class="cat pcat" data-cat="idle" aria-hidden="true"></div>
       <p class="tap mono">bấm vào một tiểu hành tinh để nghe chuyện</p>`, p.name);
   });
