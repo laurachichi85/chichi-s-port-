@@ -217,46 +217,14 @@
   const MOOD_NAME = { calm: "bình yên", happy: "vui", sad: "buồn", scared: "sợ hãi", shocked: "sốc", angry: "giận", determined: "quyết tâm",
     proud: "tự hào", curious: "tò mò", moved: "xúc động", embarrassed: "mệt", smug: "tự tin, hơi gian" };
 
-  // tàu vũ trụ (mũi bên phải), cửa sổ chừa chỗ cho cô gái
-  let shipN = 0;
-  const ship = (withCat) => { const id = `win${++shipN}`; return `<svg class="ship" viewBox="-14 0 100 60" aria-hidden="true">
-    <path class="flame" d="M6 24 Q-12 30 6 36 Q-2 30 6 24 Z"/>
-    <path class="sl" d="M6 30 Q20 11 54 20 Q70 25 78 30 Q70 35 54 40 Q20 49 6 30 Z"/>
-    <path class="sl" d="M20 17 L12 4 L30 14 M20 43 L12 56 L30 46"/>
-    <circle class="sl win" cx="50" cy="30" r="8.5"/>
-    ${withCat ? `<clipPath id="${id}"><circle cx="50" cy="30" r="7.6"/></clipPath><image class="cat-in" href="images/girl/face.webp" x="42" y="22" width="16" height="16" clip-path="url(#${id})"/>` : ""}
-    <path class="sl" d="M24 30 L36 30"/></svg>`; };
-
-  // mặt đất của từng hành tinh (đường cong chân trời + vài đồ vật)
+  // mặt đất của từng hành tinh: một hành tinh vẽ tay cỡ lớn, cô gái đứng trên đỉnh.
+  // Khung 1400 × 500; đỉnh hành tinh ở y = 230 (cách đáy 270, khớp với vị trí cô gái trong css).
+  const GROUND = { storm: "ice", study: "moon", work: "mars", dawn: "neptune" };
   function land(p) {
-    const y = (x) => 330 - 200 * (x / 1400) * (1 - x / 1400);
-    const at = (x, d) => `<g transform="translate(${x} ${y(x).toFixed(1)})">${d}</g>`;
-    const O = {
-      home: at(430, `<path class="ll" d="M-30 0 L-30 -46 L0 -72 L30 -46 L30 0 M-8 0 L-8 -22 L8 -22 L8 0"/>`) +
-            at(960, `<path class="ll" d="M0 0 L0 -50 M0 -34 L-14 -46 M0 -40 L12 -52"/><path class="ll" d="M-30 -56 Q-40 -82 -14 -88 Q-4 -110 18 -96 Q42 -98 36 -72 Q46 -54 22 -52 Q4 -44 -12 -52 Q-34 -46 -30 -56 Z"/>`),
-      study: at(420, `<path class="ll" d="M-46 0 L46 0 L46 -14 L-46 -14 Z M-40 -14 L38 -14 L38 -28 L-40 -28 Z M-34 -28 L42 -28 L42 -42 L-34 -42 Z"/>`) +
-             at(980, `<path class="ll" d="M0 0 L0 -70 Q0 -84 14 -84 L30 -84 M30 -84 L18 -66 L42 -66 Z"/><path class="ll glow" d="M30 -60 L30 -50"/>`),
-      work: at(420, `<path class="ll" d="M-26 0 L-18 -58 L18 -58 L26 0 M-34 -58 L34 -58"/><path class="ll" d="M30 -96 Q30 -112 50 -112 L86 -112 Q104 -112 104 -96 Q104 -80 86 -80 L60 -80 L46 -68 L50 -80 Q30 -82 30 -96 Z"/>`) +
-            at(990, `<path class="ll" d="M-50 0 Q0 -90 50 0 M-30 0 L-30 -36 M0 0 L0 -46 M30 0 L30 -36"/>`),
-      storm: at(430, `<path class="ll" d="M-30 0 L-30 -46 L0 -72 L30 -46 L30 0 M-8 0 L-8 -22 L8 -22 L8 0"/>`) +
-             at(960, `<path class="ll" d="M0 0 L0 -50 M0 -34 L-14 -46 M0 -40 L12 -52"/><path class="ll" d="M-30 -56 Q-40 -82 -14 -88 Q-4 -110 18 -96 Q42 -98 36 -72 Q46 -54 22 -52 Q4 -44 -12 -52 Q-34 -46 -30 -56 Z"/>`) +
-             `<g class="storm" transform="translate(0 92)"><path class="ll cloud" d="M250 70 q-6 -34 30 -34 q14 -28 48 -14 q36 -8 40 28 q24 6 14 30 h-120 q-22 -2 -12 -10z"/>
-               <path class="bolt" d="M318 98 l-16 26 h16 l-12 26"/>
-               <path class="ll cloud" d="M1020 60 q-4 -26 24 -26 q12 -22 38 -10 q28 -6 30 22 q18 4 10 22 h-92 q-16 -2 -10 -8z"/>
-               <g class="rain">${Array.from({ length: 26 }, (_, k) => { const x = 120 + k * 46, y = 40 + (k * 37) % 90; return `<path d="M${x} ${y} l-6 16"/>`; }).join("")}</g></g>`,
-      dawn: at(440, `<path class="ll" d="M0 0 L0 -96 M0 -96 L44 -84 L0 -70"/>`) +
-            at(970, `<path class="ll" d="M-24 0 L0 -34 L24 0 M0 -34 L-10 -60 L40 -82 L48 -66 L4 -44 Z"/>`),
-      future: at(440, `<path class="ll" d="M0 0 L0 -96 M0 -96 L44 -84 L0 -70"/>`) +
-              at(970, `<path class="ll" d="M-24 0 L0 -34 L24 0 M0 -34 L-10 -60 L40 -82 L48 -66 L4 -44 Z"/><path class="ll glow" d="M70 -120 L70 -108 M64 -114 L76 -114"/>`)
-    };
-    const behind = p.land === "dawn" ? `<g class="sun"><circle cx="700" cy="250" r="120"/><path class="rays" d="M700 70 v-40 M560 120 l-26 -28 M840 120 l26 -28 M480 220 h-40 M920 220 h40"/></g>` : "";
+    const R = 900, cx = 700, cy = 230 + R;
     return `<svg class="land" viewBox="0 0 1400 500" preserveAspectRatio="xMidYMax slice" style="--pc:${p.color}" aria-hidden="true">
-      ${behind}
-      <path class="ground" d="M0 500 L0 330 Q700 130 1400 330 L1400 500 Z"/>
-      <path class="ll horizon" d="M0 330 Q700 130 1400 330"/>
-      <path class="ll faint" d="M180 400 Q700 250 1220 400 M90 460 Q700 330 1310 460"/>
-      <circle class="ll faint" cx="320" cy="440" r="14"/><circle class="ll faint" cx="1100" cy="420" r="9"/><circle class="ll faint" cx="760" cy="410" r="6"/>
-      ${O[p.land] || ""}
+      <circle class="rim" cx="${cx}" cy="${cy}" r="${R}"/>
+      <image class="ground-img" href="images/planets/ground-${GROUND[p.land] || "moon"}.webp" x="${cx - R}" y="${cy - R}" width="${2 * R}" height="${2 * R}" preserveAspectRatio="xMidYMid meet"/>
     </svg>`;
   }
 
@@ -294,7 +262,7 @@
         </div>
       </div>
     </div>
-    <div class="dock">${ship(false)}</div>`, "Sân ga");
+    <div class="dock">${girl("leap", "flyer")}</div>`, "Sân ga");
 
   // 2 · lịch trình (overview)
   html += page("lich-trinh", "pg-board", `
@@ -362,7 +330,7 @@
       </div>
     </div>
     <div class="garden" id="garden">
-      <div class="g-ground"></div>
+      <div class="g-clip"><div class="g-ground"></div></div>
       ${girl("moon", "garden-girl")}
     </div>`, "Hành tinh hoa");
 
@@ -373,7 +341,7 @@
   const stopNames = ["Sân ga", "Lịch trình", "初探", "深耕", "破界", "致远", "Hành tinh hoa"];
   route.innerHTML = `<div class="line"><span class="fill"></span>${stopNames.map((s, i) => `
     <button class="stop" type="button" data-go="${i}" style="--i:${i}"><span class="dot"></span><span class="nm">${esc(s)}</span></button>`).join("")}
-    <span class="mini-ship">${ship(true)}</span></div>`;
+    <span class="mini-ship"></span></div>`;
   const fill = route.querySelector(".fill"), mini = route.querySelector(".mini-ship"), stops = [...route.querySelectorAll(".stop")];
 
   /* ================= điều hướng ngang ================= */
@@ -488,25 +456,26 @@
 
   /* ================= hành tinh hoa (bản thử: hoa trồng thêm chỉ lưu trên máy) ================= */
   const KEY = "kc-garden", garden = document.getElementById("garden"), wishEl = document.getElementById("wish");
-  const FC = ["#a8cdf2", "#c8b5ec", "#f2b5d4", "#f8c9a6", "#ff9db8", "#ffd95e"];
-  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
+    const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
   // chỗ trồng hoa dọc mặt đất, chừa khoảng giữa cho cô gái; xếp xen kẽ để hoa mới mọc rải đều
   const SLOTS = [];
   for (let k = 0; k < 24; k++) { const f = 0.04 + 0.92 * k / 23; if (f < 0.40 || f > 0.60) SLOTS.push(f); }
   const order = SLOTS.map((f, k) => [f, (k * 7) % SLOTS.length]).sort((x, y) => x[1] - y[1]).map((x) => x[0]);
-  const flowerSvg = (c, h) => `<svg viewBox="0 0 40 ${h}" width="40" height="${h}" aria-hidden="true">
-      <path d="M20 ${h} Q${h % 2 ? 16 : 24} ${h * 0.6} 20 22" fill="none" stroke="#8fd3a8" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M20 ${h * 0.7} q-10 -6 -12 -14 q9 1 12 10" fill="#8fd3a8"/>
-      ${[0, 72, 144, 216, 288].map((r) => `<ellipse cx="20" cy="11" rx="5.5" ry="9" fill="${c}" transform="rotate(${r} 20 20)"/>`).join("")}
-      <circle cx="20" cy="20" r="4.5" fill="#ffd95e" stroke="#0b0e33" stroke-width="1"/></svg>`;
+  // hoa vẽ tay; mỗi bông đổi sắc nhẹ bằng hue-rotate để vườn không đơn điệu
+  const HUE = [0, -38, 32, -70, 60, 14];
+  const flowerImg = (k, h) => `<img src="images/flower.webp" alt="" draggable="false" style="height:${h}px;filter:hue-rotate(${HUE[k % HUE.length]}deg)">`;
   function place(f, k, label, data, fresh) {
-    const u = (f + 0.15) / 1.3, top = 30 + 70 * (1 - Math.sqrt(1 - (2 * u - 1) ** 2));
-    const h = 46 + ((k * 13) % 30), lap = Math.floor(k / order.length) * 1.6;
+    // đặt gốc hoa đúng trên mặt cong của hành tinh (.g-ground là hình tròn)
+    const gw = garden.clientWidth, g = garden.querySelector(".g-ground");
+    const R = g.offsetWidth / 2, x = f * gw, dx = x - gw / 2;
+    if (Math.abs(dx) > R * 0.92) return;
+    const top = g.offsetTop + R - Math.sqrt(R * R - dx * dx);
+    const h = Math.round((gw < 760 ? 62 : 84) + ((k * 13) % 34)), lap = Math.floor(k / order.length) * 1.6;
     const b = document.createElement("button");
     b.type = "button"; b.className = `flower${fresh ? " fresh" : ""}`;
-    b.style.cssText = `left:${(f * 100 + lap).toFixed(2)}%;top:${top.toFixed(2)}%;--d:${(k % 6) * 0.4}s`;
+    b.style.cssText = `left:${(f * 100 + lap).toFixed(2)}%;top:${(top + 6).toFixed(1)}px;--d:${(k % 6) * 0.4}s`;
     b.setAttribute("aria-label", label);
-    b.innerHTML = flowerSvg(FC[k % FC.length], h);
+    b.innerHTML = flowerImg(k, h);
     b.addEventListener("click", () => showWish(data));
     garden.appendChild(b);
   }
@@ -532,4 +501,5 @@
     showWish({ from: E.planted, text: msg });
   });
   grow();
+  let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(grow, 200); });
 })();
