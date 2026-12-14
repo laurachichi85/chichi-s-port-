@@ -3,6 +3,32 @@
    Cô gái lớn dần qua mỗi hành tinh, mỗi câu chuyện một dáng hình riêng (images/girl/). Toàn bộ chữ nằm trong DATA. */
 (() => {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ================= nhạc nền (YouTube nhúng chính thức) =================
+     Dán mã video YouTube vào MUSIC.id (phần sau "v=" trong link). Để trống thì trang không phát nhạc.
+     Trình duyệt chặn tự phát nhạc có tiếng khi chưa bấm gì: trang thử phát ngay, nếu bị chặn thì
+     phát ở cú bấm hoặc phím đầu tiên của khách (thường là lúc chọn ngôn ngữ). */
+  const MUSIC = { id: "_3GKsIFtEoE", start: 0, volume: 45 };
+  const music = { player: null, ready: false, wantPlay: true, onChange: () => {} };
+  if (MUSIC.id) {
+    const box = document.createElement("div");
+    box.className = "music-box"; box.innerHTML = `<div id="ytMusic"></div>`;
+    document.body.appendChild(box);
+    const tag = document.createElement("script"); tag.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(tag);
+    const playing = () => music.player && music.player.getPlayerState && music.player.getPlayerState() === 1;
+    const kick = () => { if (music.ready && music.wantPlay && !playing()) { music.player.unMute(); music.player.playVideo(); } };
+    ["pointerdown", "keydown", "touchstart"].forEach((ev) => addEventListener(ev, kick, { capture: true }));
+    window.onYouTubeIframeAPIReady = () => {
+      music.player = new YT.Player("ytMusic", {
+        width: 200, height: 113, videoId: MUSIC.id,
+        playerVars: { autoplay: 1, loop: 1, playlist: MUSIC.id, start: MUSIC.start, controls: 0, modestbranding: 1, rel: 0, playsinline: 1 },
+        events: {
+          onReady: (e) => { music.ready = true; e.target.setVolume(MUSIC.volume); if (music.wantPlay) e.target.playVideo(); },
+          onStateChange: (e) => { box.classList.toggle("on", e.data === 1); music.onChange(e.data === 1); }
+        }
+      });
+    };
+  }
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const two = (n) => String(n).padStart(2, "0");
 
@@ -37,8 +63,8 @@
       mottoLine: "Tôi đã ngã nhiều lần, nhưng chưa bao giờ thôi yêu cuộc sống. Càng rơi vào thế khó, tôi càng muốn vươn lên.",
       cols: ["Điểm đến", "Chặng", "Bạn sẽ thấy"],
       missionLabel: "Nhiệm vụ của chuyến bay",
-      mission: "Khi không rõ ai đang nói, là một người thật, một bài quảng cáo hay một AI, thì người đọc và người học đặt niềm tin vào đâu?",
-      missionSub: "Hai hướng nghiên cứu: Truyền thông văn hoá · Giáo dục tiếng Trung",
+      mission: "Khi AI cùng viết tin và soạn bài, ai sẽ là người gác cổng, để lỗi sai và quảng cáo trá hình không đến được tay người đọc và người học?",
+      missionSub: "Hai hướng nghiên cứu: Gác cổng tin tức thời AI · Giáo dục tiếng Trung",
       doneLabel: "Hành trang đã có",
       done: [
         ["6 năm", "học tiếng Trung · HSK6 251"],
@@ -64,10 +90,12 @@
             wins: ["IELTS 7.0", "HSK5 sau 10 tháng"],
             lesson: "Lần này, tôi tự chọn thứ ngôn ngữ mình muốn học." },
           { title: "Cây hợp hoan", when: "2021", mood: "moved", pose: "holdstar",
-            body: "Tôi đến với tiếng Trung qua phim ảnh và âm nhạc, nhưng thứ giữ tôi ở lại là văn của 史铁生 (Sử Thiết Sinh). Năm 21 tuổi, ông bị liệt cả hai chân.",
-            list: ["Trong 《我与地坛》, một người ngồi xe lăn, giữa những ngày tưởng không sống tiếp được, đã chọn lặng lẽ quan sát cuộc đời thay vì gục ngã.",
-                   "Trong 《合欢树》 (Cây hợp hoan), ông kể về mẹ: bà nhặt về một mầm cây tưởng là cây trinh nữ, hoá ra là cây hợp hoan. Mẹ mất rồi, cây vẫn lớn lên và nở hoa.",
-                   "Tôi đọc ông trong chính những ngày tối nhất của mình, và hiểu ra một điều: 求知即是新生, học hỏi là được sinh ra lần nữa."],
+            body: "Tôi đến với tiếng Trung qua phim ảnh và âm nhạc, nhưng thứ giữ tôi ở lại là cuộc đời và trang văn của 史铁生 (Sử Thiết Sinh).",
+            list: ["Ngã xuống: năm 1969, ông về vùng nông thôn Thiểm Bắc lao động. Ở đó ông đổ bệnh, và năm 21 tuổi bị liệt cả hai chân.",
+                   "Tăm tối: đang ở tuổi đẹp nhất, ông chỉ còn chiếc xe lăn. Ông mất phương hướng và nhiều lần nghĩ đến cái chết. Ngày nào ông cũng lăn xe vào vườn 地坛 (Địa Đàn) bỏ hoang gần nhà, ngồi đó từ sáng đến tối, còn mẹ ông lặng lẽ đi tìm con khắp vườn.",
+                   "Sống lại: trong vườn Địa Đàn, ông dần hiểu rằng chết là việc không cần vội, sống thế nào mới là câu hỏi. Ông cầm bút viết. Về sau thận suy, mỗi tuần chạy thận ba lần, ông vẫn viết, và nói rằng nghề chính của mình là bị bệnh, viết văn chỉ là nghề tay trái.",
+                   "Cây hợp hoan: trong 《合欢树》, ông kể mẹ nhặt về một mầm cây tưởng là cây trinh nữ, hoá ra là cây hợp hoan. Mẹ mất sớm, không kịp thấy con thành nhà văn; cây vẫn lớn lên và nở hoa.",
+                   "Tôi đọc ông trong chính những ngày tối nhất của mình, và hiểu ra: 求知即是新生, học hỏi là được sinh ra lần nữa."],
             lesson: "Ngôn từ từng làm tôi đau, giờ kéo tôi trở lại. Mưa bắt đầu tạnh." }
         ]
       },
@@ -80,12 +108,18 @@
             lesson: "Nghĩa của một lời nói nằm ở ngữ cảnh và văn hoá. Người Việt học tiếng Trung dễ tự tin nhầm, vì tưởng vốn Hán Việt đã đủ." },
           { title: "Nghiên cứu khoa học", when: "2023 – 2026", mood: "curious", pose: "idea",
             body: "Từ một đề tài nhỏ về chữ 水 đến bài trên tạp chí, tôi theo đuổi một mạch: ngôn ngữ, truyền thông và niềm tin.",
-            list: ["Trưởng nhóm: tính nước trong văn hoá Trung Hoa qua các từ ngữ chứa chữ 水, đối chiếu với tiếng Việt (kỷ yếu khoa).",
-                   "Tác giả chính: truyền thông số và xuất khẩu hàng hoá văn hoá ASEAN+3 (Tạp chí Kinh tế - Tài chính).",
-                   "Tác giả thứ hai: sở hữu trí tuệ, truyền thông số và tăng trưởng ASEAN+3 (Tạp chí Kinh tế - Tài chính).",
-                   "Tác giả thứ hai: tổng quan về nội dung do AI tạo ra và niềm tin người tiêu dùng (chờ đăng).",
-                   "Đồng tác giả: hình ảnh 旗袍 và áo dài trên mạng xã hội.",
-                   "Khoá luận: thuật ngữ logistics trên báo Trung – Việt."],
+            list: [["Trưởng nhóm: tính nước trong văn hoá Trung Hoa qua các từ ngữ chứa chữ 水, đối chiếu với tiếng Việt (kỷ yếu khoa).",
+                    "Khảo sát các từ ngữ, thành ngữ chứa chữ 水 trong tiếng Trung để tìm những giá trị văn hoá gắn với hình ảnh nước, rồi đối chiếu với cách tiếng Việt dùng hình ảnh nước."],
+                   ["Tác giả chính: truyền thông số và xuất khẩu hàng hoá văn hoá ASEAN+3 (Tạp chí Kinh tế - Tài chính).",
+                    "Phân tích vai trò của truyền thông số đối với xuất khẩu hàng hoá văn hoá của các nước ASEAN+3."],
+                   ["Tác giả thứ hai: sở hữu trí tuệ, truyền thông số và tăng trưởng ASEAN+3 (Tạp chí Kinh tế - Tài chính).",
+                    "Xem xét mối liên hệ giữa bảo hộ sở hữu trí tuệ, phát triển truyền thông số và tăng trưởng kinh tế ở các nước ASEAN+3."],
+                   ["Tác giả thứ hai: tổng quan về nội dung do AI tạo ra và niềm tin người tiêu dùng (chờ đăng).",
+                    "Tổng quan các nghiên cứu về nội dung do AI tạo ra và cách loại nội dung này ảnh hưởng đến niềm tin của người tiêu dùng."],
+                   ["Đồng tác giả: hình ảnh 旗袍 và áo dài trên mạng xã hội.",
+                    "So sánh cách hình ảnh 旗袍 và áo dài được thể hiện và lan truyền trên mạng xã hội."],
+                   ["Khoá luận: thuật ngữ logistics trên báo Trung – Việt.",
+                    "Khảo sát và đối chiếu thuật ngữ logistics trên báo Trung Quốc và báo Việt Nam, từ đó đề xuất cách dịch."]],
             wins: ["7 công trình", "3 bài đăng tạp chí"],
             lesson: "Ngôn ngữ không chỉ chở thông tin, mà còn kiến tạo ý nghĩa." },
           { title: "Đường lên HSK6", when: "2024 – 2026", mood: "determined", pose: "startrail",
@@ -105,8 +139,8 @@
             wins: ["20.000 người theo dõi", "80 triệu đồng gây quỹ"],
             lesson: "Lần đầu tiên, tôi dùng chính con chữ để làm một điều tốt." },
           { title: "Ngày tốt nghiệp", when: "2026", mood: "happy", pose: "yay",
-            body: "Cử nhân Ngôn ngữ Trung Quốc (Biên – Phiên dịch), Đại học Hà Nội. Bên cạnh đó là chương trình tiếng Pháp B1 và Chứng chỉ Nghiệp vụ Báo chí.",
-            wins: ["GPA 3.38/4.0", "Tiếng Pháp B1", "Nghiệp vụ Báo chí"],
+            body: "Tốt nghiệp loại Giỏi, Cử nhân Ngôn ngữ Trung Quốc (Biên – Phiên dịch), Đại học Hà Nội. Bên cạnh đó là chương trình tiếng Pháp B1 và Chứng chỉ Nghiệp vụ Báo chí.",
+            wins: ["Tốt nghiệp loại Giỏi", "GPA 3.38/4.0", "Tiếng Pháp B1", "Nghiệp vụ Báo chí"],
             lesson: "Bốn năm học để hiểu đúng một lời nói." }
         ]
       },
@@ -116,20 +150,24 @@
         asteroids: [
           { title: "Gia sư", when: "2021 – nay", mood: "proud", pose: "wave2",
             body: "Người từng thu mình giờ đứng lớp mỗi tuần.",
-            list: ["Từ 2021: gia sư HSK 1–5, tiếng Anh thi chuyên, thi đại học, và tiếng Việt cho người nước ngoài.",
+            list: ["2021: bắt đầu gia sư tiếng Anh, ôn thi chuyên và thi đại học, và dạy tiếng Việt cho người nước ngoài.",
                    "2022: giáo viên, trợ giảng tiếng Anh ở Oxbridge Education.",
-                   "2025: dạy HSK 1–3 ở Trung tâm tiếng Trung Gia Minh, tự xây giáo trình."],
+                   "2022, năm nhất đại học: bắt đầu gia sư tiếng Trung HSK 1–3; đến năm tư, tôi nhận thêm học viên HSK 4–5.",
+                   "2025: dạy HSK 1–3 ở Trung tâm tiếng Trung Gia Minh theo giáo trình của trung tâm. Với từng học viên, tôi tự thiết kế bài tập riêng dựa trên phần bạn ấy đang yếu."],
             lesson: "Đứng lớp cho tôi thấy học viên Việt Nam hay sai ở đâu, và họ học từ những nguồn nào." },
           { title: "Phiên dịch", when: "2021 – nay", mood: "determined", pose: "armsopen",
             body: "Tôi dịch từ báo cáo y tế, phụ đề phim, truyện tranh đến hợp đồng, rồi phiên dịch Trung – Anh – Việt ở triển lãm, hội nghị và các buổi gặp đối tác.",
             wins: ["Phiên dịch Trung – Anh – Việt", "Kính, xây dựng, in ấn, y tế…"],
             lesson: "Đứng giữa bàn đàm phán, tôi thấy một câu dịch lệch có thể đổi cả một thương vụ." },
           { title: "LIFE THH · Trạm Hán ngữ", when: "2024 – 2025", mood: "moved", pose: "heart",
-            body: "Thực tập truyền thông doanh nghiệp ở LIFE THH, tôi xây Trạm Hán ngữ: một group học tiếng Trung và văn hoá, nơi người học hỏi mà không sợ bị cười. Tôi từng thiếu một nơi an toàn như thế.",
+            body: "Thực tập truyền thông doanh nghiệp ở LIFE THH, tôi xây Trạm Hán ngữ từ con số 0: một group học tiếng Trung và văn hoá, nơi người học hỏi mà không sợ bị cười. Tôi từng thiếu một nơi an toàn như thế.",
+            list: ["Xây các trụ cột nội dung (content pillars) cho group.",
+                   "Lập kế hoạch đăng bài theo tuần và theo tháng.",
+                   "Theo dõi tương tác để chọn khung giờ đăng giúp bài có nhiều tương tác nhất."],
             wins: ["Từ 0 lên gần 10.000 thành viên"],
             lesson: "Đó là cách tôi trả ơn những điều đã nâng tôi dậy." },
           { title: "Hưng Thịnh Phát", when: "12/2025 – 4/2026", mood: "determined", pose: "run",
-            body: "Phiên dịch kiêm hành chính cho đối tác Shenzhen Chasing Technology: phiên dịch Trung – Việt, tìm khách hàng, soạn báo giá và hợp đồng, nghiệm thu tại công trình.",
+            body: "Phiên dịch kiêm hành chính ở Hưng Thịnh Phát, công ty con của Shenzhen Chasing Technology: phiên dịch Trung – Việt, tìm khách hàng, soạn báo giá và hợp đồng, nghiệm thu tại công trình.",
             wins: ["Phiên dịch toàn thời gian"],
             lesson: "Ngôn ngữ chỉ có giá trị khi giúp hai bên thật sự hiểu nhau." },
           { title: "RR Donnelley", when: "5/2026 – 10/2026", mood: "embarrassed", pose: "sleep",
@@ -141,8 +179,12 @@
             wins: ["5.000+ người theo dõi trong chưa đầy 7 tháng"],
             lesson: "Một câu chuyện được kể thật có thể làm ai đó bớt cô đơn." },
           { title: "Gloweb", when: "10/2026 – nay", mood: "moved", pose: "twirl",
-            body: "Phụ trách nội dung cho một startup website cưới và sự kiện: xây chiến lược nội dung và kể những chuyện tình xuyên văn hoá.",
-            wins: ["Phụ trách nội dung"],
+            body: "Ở một startup website cưới và sự kiện, tôi phụ trách nội dung và giữ vai trò chính ở mảng sales – marketing.",
+            list: ["Xây chiến lược nội dung và các trụ cột nội dung (content pillars), kể những chuyện tình xuyên văn hoá.",
+                   "Liên hệ các xưởng in để mở rộng thêm mảng thiệp cưới giấy.",
+                   "Tìm và liên hệ khách hàng tiềm năng.",
+                   "Kết nối với các wedding planner để tiến tới hợp tác."],
+            wins: ["Phụ trách nội dung", "Sales – Marketing"],
             lesson: "Mỗi câu chuyện tình là một cây cầu giữa hai nền văn hoá." },
           { title: "Disco Hi-Tec", when: "12/2026 – nay", mood: "curious", pose: "idea",
             body: "Sales Assistant ở Disco Hi-Tec Việt Nam (Hà Nội): phiên dịch và biên dịch Trung – Anh giữa kỹ sư bán hàng và khách hàng về thiết bị sản xuất bán dẫn, soạn báo giá, giữ liên lạc với khách và theo dõi hậu mãi.",
@@ -157,27 +199,27 @@
           { title: "Trượt CSC 2026", when: "2026", mood: "shocked", pose: "back",
             body: "Lần đầu nộp hồ sơ học bổng CSC vào ngành Truyền thông quốc tế, Đại học Nhân dân Trung Quốc (RUC), tôi không đỗ. Tôi đọc lại kế hoạch của chính mình như cách rà một nguồn tin, và thấy nó nói nhiều về con người tôi muốn trở thành, nhưng chưa trả lời được câu hỏi quan trọng nhất.",
             table: [["", "Năm ngoái", "Năm nay"],
-                    ["Học để làm gì?", "Làm “cầu nối văn hoá”", "Trả lời một câu hỏi cụ thể về niềm tin"],
-                    ["Tạo ra gì?", "Thúc đẩy hiểu biết hai nước", "Bộ hướng dẫn gắn nhãn và ghi nguồn"],
-                    ["Cho ai?", "“Nhân dân hai nước”", "Biên tập viên, giáo viên, người học Việt Nam"]],
+                    ["Học để làm gì?", "Làm “cầu nối văn hoá”", "Trả lời một câu hỏi cụ thể: khi AI cùng viết tin, ai gác cổng?"],
+                    ["Tạo ra gì?", "Thúc đẩy hiểu biết hai nước", "Bằng chứng thực nghiệm và quy trình phân công người – AI cho toà soạn"],
+                    ["Cho ai?", "“Nhân dân hai nước”", "Biên tập viên, toà soạn, giáo viên và người học Việt Nam"]],
             lesson: "Lý tưởng thì vẫn vậy; điều tôi đổi là cách làm." },
           { title: "Hoàn thiện bản thân", when: "2026", mood: "determined", pose: "reachstar",
-            body: "Những tháng sau đó, tôi vừa đi làm toàn thời gian vừa viết nghiên cứu, thi lại HSK và mở kênh TikTok để kể công khai hành trình săn học bổng.",
-            wins: ["2 bài Tạp chí Kinh tế - Tài chính", "HSK6 từ 236 lên 251"],
+            body: "Những tháng sau đó, tôi vừa đi làm toàn thời gian vừa viết nghiên cứu và thi lại HSK. Tôi mở kênh TikTok để tiếp tục theo đuổi niềm đam mê với văn hoá Trung Hoa, và kể công khai hành trình săn học bổng, cả những lần chưa thành công. Kênh cũng là nơi tôi tự thực hành nghề truyền thông mình muốn theo đuổi: lên ý tưởng, viết kịch bản, dựng video, rồi đọc số liệu để hiểu khán giả tin và dừng lại ở nội dung nào.",
+            wins: ["2 bài Tạp chí Kinh tế - Tài chính", "HSK6 từ 236 lên 251", "5.000+ người theo dõi TikTok"],
             lesson: "Một lá thư không đỗ không phải là dấu chấm hết. Càng ngã, càng lớn." },
-          { title: "Khi không rõ ai đang nói", when: "2025 – 2026", mood: "angry", pose: "wand",
-            body: "Ba phát hiện đến gần như cùng lúc, ở ba nơi tôi đang đứng.",
-            list: ["Lớp học: trong gần 100 tập podcast luyện nghe, hơn 60 tập sai pinyin, đúng những lỗi học viên sẽ nhại theo.",
-                   "Báo chí: nhiều bài PR được trình bày như tin tức, mỗi nước “ngụy trang” một kiểu.",
-                   "AI: nhân vật AI 方桃子 quảng cáo kính áp tròng rồi bị gỡ, vì khán giả cho rằng AI không thể có trải nghiệm thật."],
+          { title: "Khi không ai gác cổng", when: "2025 – 2026", mood: "angry", pose: "wand",
+            body: "Ba phát hiện đến gần như cùng lúc, ở ba nơi tôi đang đứng. Điểm chung của chúng: nội dung sai hoặc gây hiểu lầm đã đi thẳng đến người nhận, vì khâu kiểm duyệt bị bỏ qua.",
+            list: ["Lớp học: trong gần 100 tập podcast luyện nghe, hơn 60 tập sai pinyin, đúng những lỗi học viên sẽ nhại theo. Không ai rà lại trước khi phát hành.",
+                   "Báo chí: nhiều bài PR được trình bày như tin tức, mỗi nước “ngụy trang” một kiểu, và lọt qua khâu biên tập.",
+                   "AI: nhân vật AI 方桃子 quảng cáo kính áp tròng rồi bị gỡ, vì khán giả cho rằng AI không thể có trải nghiệm thật. Khi AI tạo sinh bắt đầu cùng viết nội dung, câu hỏi không còn là có dùng AI hay không, mà là ai kiểm tra, và kiểm tra ở khâu nào."],
             lesson: "Câu chuyện từng làm tôi đau đang lặp lại ở quy mô lớn hơn, và giờ tôi có công cụ để nghiên cứu nó." },
           { title: "Hướng nghiên cứu", when: "Hai hướng, một câu hỏi", mood: "curious", pose: "telescope",
-            body: "Nghề báo dạy tôi rằng ghi rõ nguồn giúp người đọc tự điều chỉnh niềm tin. Tôi muốn kiểm chứng điều đó trong thời đại AI, ở toà soạn và trong lớp học.",
-            dirs: [["Truyền thông văn hoá", "智能传播背景下中越网络新闻原生广告的跨文化对比研究", "Quảng cáo trên báo mạng Trung – Việt “ngụy trang” thành tin tức ra sao, và nhãn AI thay đổi niềm tin của độc giả Việt Nam thế nào?"],
-                   ["Giáo dục tiếng Trung", "AI生成中文教学视听内容的来源标注对越南汉语学习者信任、纠错与学习效果的影响研究", "Khi nội dung dạy tiếng Trung có lỗi, nhãn AI giúp người học bắt được lỗi, hay khiến họ nghi ngờ mọi thứ?"]],
-            lesson: "Hai hướng, cùng một đích: một bộ hướng dẫn gắn nhãn và ghi nguồn, dùng được ngay." },
+            body: "Nghề báo dạy tôi rằng trước khi một bản tin đến tay người đọc, phải có người gác cổng: kiểm tra sự thật, nguồn tin và ranh giới giữa tin tức với quảng cáo. Khi AI tạo sinh bắt đầu cùng viết tin, tôi muốn biết nên chia việc giữa người và AI thế nào để khâu gác cổng ấy không bị lỏng, ở toà soạn và cả trong lớp học.",
+            dirs: [["Truyền thông", "人机分工模式对新闻把关效果的影响：基于生成式AI辅助新闻写作的实验研究", "Tác động của cách phân công người – AI đến hiệu quả gác cổng trong sản xuất tin. Bằng thực nghiệm viết tin có AI tạo sinh hỗ trợ, tôi muốn biết: AI viết nháp rồi người duyệt, hay người viết rồi AI rà soát, cách nào giúp chặn được nhiều lỗi sai và thông tin sai lệch hơn?"],
+                   ["Giáo dục tiếng Trung", "AI生成中文教学视听内容的来源标注对越南汉语学习者信任、纠错与学习效果的影响研究", "Khi nội dung dạy tiếng Trung do AI tạo ra có lỗi, nhãn ghi nguồn giúp người học tự bắt được lỗi, hay khiến họ nghi ngờ mọi thứ?"]],
+            lesson: "Hai hướng, cùng một câu hỏi: khi AI cùng viết, ai gác cổng cho người đọc và người học?" },
           { title: "Mục tiêu", when: "Phía trước", mood: "smug", pose: "leap",
-            body: "Học thạc sĩ ở Trung Quốc, rồi làm việc 1–2 năm trong ngành truyền thông số hoặc nội dung giáo dục để hiểu ngành từ bên trong. Sau đó về Việt Nam, đưa bộ hướng dẫn vào toà soạn, trung tâm và cộng đồng học tiếng Trung, và tiếp tục dạy học. Khi đủ trải nghiệm, tôi sẽ học lên tiến sĩ.",
+            body: "Học thạc sĩ ở Trung Quốc, rồi làm việc 1–2 năm trong ngành truyền thông số hoặc nội dung giáo dục để hiểu ngành từ bên trong. Sau đó về Việt Nam, biến kết quả nghiên cứu thành quy trình phân công người – AI và hướng dẫn kiểm duyệt cho toà soạn, trung tâm và cộng đồng học tiếng Trung, và tiếp tục dạy học. Khi đủ trải nghiệm, tôi sẽ học lên tiến sĩ.",
             lesson: "Sự thấu hiểu giữa hai nước bắt đầu từ những lời người ta nghe mỗi ngày, và tôi muốn những lời ấy đáng tin hơn." }
         ]
       }
@@ -205,7 +247,7 @@
       namePh: "Tên của bạn",
       msgPh: "Lời nhắn cho Kim Chi…",
       send: "Trồng hoa",
-      planted: "Bông hoa của bạn đã mọc. Cảm ơn bạn!"
+      planted: "Cảm ơn vì đã là một phần của khu vườn xinh đẹp này"
     }
   };
 
@@ -257,15 +299,15 @@
 
   // bản đồ đường bay ở trang Lịch trình: toạ độ % của 4 hành tinh, đường bay đi qua từng điểm
   const FM = [[12, 59], [37, 41], [63, 59], [88, 41]];
-  function flightPath() {
-    const pts = [[1, 67], ...FM, [99, 33]];
-    let d = `M${pts[0][0]} ${pts[0][1]}`;
+  // trả về từng đoạn cong riêng (điểm đầu → hành tinh 1 → … → điểm cuối) để vẽ lần lượt, khớp lúc từng hành tinh hiện ra
+  function flightPath(W = 100, H = 100) {
+    const pts = [[1, 67], ...FM, [99, 33]].map(([x, y]) => [+(x * W / 100).toFixed(1), +(y * H / 100).toFixed(1)]), segs = [];
     for (let k = 0; k < pts.length - 1; k++) {           // Catmull-Rom → Bézier cho đường cong mượt
       const p0 = pts[k - 1] || pts[k], p1 = pts[k], p2 = pts[k + 1], p3 = pts[k + 2] || p2;
       const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
-      d += ` C${c1.map((v) => v.toFixed(2)).join(" ")} ${c2.map((v) => v.toFixed(2)).join(" ")} ${p2.join(" ")}`;
+      segs.push(`M${p1.join(" ")} C${c1.map((v) => v.toFixed(2)).join(" ")} ${c2.map((v) => v.toFixed(2)).join(" ")} ${p2.join(" ")}`);
     }
-    return d;
+    return segs;
   }
 
   let html = "";
@@ -312,7 +354,7 @@
         <div class="motto card card--gold"><span class="t-label">${esc(B.mottoSub)}</span><p><span class="han">${esc(B.motto)}</span>${esc(B.mottoLine)}</p></div>
       </div>
       <div class="flightmap" aria-label="${esc(U.flightmapAria)}">
-        <svg class="fm-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${flightPath()}" pathLength="1"/></svg>
+        <svg class="fm-path" viewBox="0 0 100 100" aria-hidden="true">${flightPath().map((d, k) => `<path d="${d}" pathLength="1" style="--k:${k}"/>`).join("")}</svg>
         ${DATA.planets.map((p, i) => { const [x, y] = FM[i], n = DATA.planets.length; return `
         <button class="fm-stop ${i % 2 ? "up" : "down"}" type="button" data-go="${i + 2}" style="--x:${x}%;--y:${y}%;--pc:${p.color};--ax:${[0.28, 0.5, 0.5, 0.72][i] ?? 0.5};--i:${i}">
           <img class="fm-planet" src="images/planets/ground-${GROUND[p.land] || "moon"}.webp" alt="" draggable="false">
@@ -383,6 +425,7 @@
     </div>
     <div class="garden" id="garden">
       <div class="g-clip"><div class="g-ground"></div></div>
+      <div class="g-clip g-front" aria-hidden="true"><div class="g-ground"></div></div>
       ${girl("moon", "garden-girl")}
       <div class="cat cat-sleep" data-cat="sleep" aria-hidden="true"></div>
     </div>`, U.stops[6]);
@@ -390,6 +433,17 @@
   track.innerHTML = html;
 
   /* ================= tuyến bay (thanh trên cùng) ================= */
+  // vẽ đường bay theo đúng kích thước điểm ảnh (không kéo giãn), để từng đoạn vẽ dần chính xác
+  const fmSvg = document.querySelector(".fm-path");
+  const fitPath = () => {
+    if (!fmSvg) return;
+    const W = Math.round(fmSvg.clientWidth), H = Math.round(fmSvg.clientHeight);
+    if (!W || !H) return;
+    fmSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    flightPath(W, H).forEach((d, k) => fmSvg.children[k] && fmSvg.children[k].setAttribute("d", d));
+  };
+  fitPath(); addEventListener("resize", fitPath);
+
   const route = document.getElementById("route");
   const stopNames = U.stops;
   route.innerHTML = `<div class="line"><span class="fill"></span>${stopNames.map((s, i) => `
@@ -583,6 +637,9 @@
     const c = cur();
     stops.forEach((s, i) => { s.classList.toggle("past", i < c); s.classList.toggle("now", i === c); });
     pageEls.forEach((el, i) => el.classList.toggle("here", i === c));
+    // vườn hoa mọc một lần khi khách tới trạm cuối; mọc xong thì giữ nguyên
+    const endPg = pageEls[pageEls.length - 1];
+    if (c === pageEls.length - 1 && !endPg.dataset.grew) { endPg.dataset.grew = "1"; setTimeout(() => endPg.classList.add("settled"), 5000); }
     seatOnce(pageEls[c]);
     if (c > 0) document.getElementById("hint").classList.add("gone");
   }
@@ -593,19 +650,23 @@
 
   /* ================= lên tàu: bấm nút → soát vé, xé cuống → cất cánh ================= */
   const ticket = document.getElementById("ticket"), onboard = document.getElementById("onboard");
-  const ctaText = onboard.querySelector(".tx");
+  const ctaText = onboard.querySelector(".tx"), stub = document.getElementById("stub"), stubHint = stub.querySelector(".tear-hint");
   let torn = false;
+  // gợi ý: nút nhún và chữ "xé khi lên tàu" nháy cho tới khi khách bấm; bấm thẳng vào cuống vé cũng xé được
+  onboard.classList.add("nudge"); stubHint.classList.add("nudge"); stub.classList.add("can-tear");
+  stub.addEventListener("click", () => { if (!torn) board(); });
   function board() {
     if (torn) { go(1); return; }               // đã lên tàu: nút chỉ đưa sang trang tiếp
     torn = true;
+    onboard.classList.remove("nudge"); stubHint.classList.remove("nudge"); stub.classList.remove("can-tear");
     const pg = document.getElementById("ve"), t = (ms) => (reduced ? Math.min(ms, 300) : ms);
     onboard.disabled = true;
     ctaText.textContent = T.ctaBusy[0];
     ticket.classList.add("checking");          // vé rung nhẹ: đang soát
     setTimeout(() => { ticket.classList.remove("checking"); ticket.classList.add("torn"); ctaText.textContent = T.ctaBusy[1]; }, t(700));
-    setTimeout(() => { pg.classList.add("boarding"); ctaText.textContent = T.ctaBusy[2]; }, t(1300));
-    setTimeout(() => pg.classList.add("launch"), t(2400));
-    setTimeout(() => { go(1); onboard.disabled = false; ctaText.textContent = T.ctaDone; }, t(3500));
+    setTimeout(() => { pg.classList.add("boarding"); ctaText.textContent = T.ctaBusy[2]; }, t(2000));
+    setTimeout(() => pg.classList.add("launch"), t(3000));
+    setTimeout(() => { go(1); onboard.disabled = false; ctaText.textContent = T.ctaDone; }, t(4100));
   }
   onboard.addEventListener("click", board);
 
@@ -622,7 +683,9 @@
         <h3 id="drawerTitle">${esc(a.title)}</h3>
         <span class="when mono">${esc(a.when)}</span>
         <p>${esc(a.body)}</p>
-        ${a.list ? `<ul>${a.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+        ${a.list ? `<ul>${a.list.map((x) => Array.isArray(x)
+          ? `<li class="more-item"><span>${esc(x[0])}</span> <button class="more-btn" type="button" aria-expanded="false">${esc(U.more)}</button><p class="more-txt" hidden><span class="lbl">${esc(U.summary)}</span>${esc(x[1])}</p></li>`
+          : `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
         ${a.table ? `<table class="cmp">${a.table.map((r, k) => `<tr>${r.map((c, j) => k === 0 || j === 0 ? `<th>${esc(c)}</th>` : `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>` : ""}
         ${a.dirs ? `<div class="dirs">${a.dirs.map(([l, t, q]) => `<div><span class="lbl">${esc(l)}</span><p class="topic">${esc(t)}</p><p>${esc(q)}</p></div>`).join("")}</div>` : ""}
         ${a.wins ? `<div class="wins"><span class="lbl">${esc(U.wins)}</span>${a.wins.map((w) => `<span class="chip">${esc(w)}</span>`).join("")}</div>` : ""}
@@ -647,6 +710,8 @@
   track.addEventListener("click", (e) => { const r = e.target.closest(".rock"); if (r && !catBusy) catTo(+r.dataset.p, +r.dataset.a, () => openDrawer(+r.dataset.p, +r.dataset.a)); });
   drawer.addEventListener("click", (e) => {
     if (e.target.closest(".x")) closeDrawer();
+    const mb = e.target.closest(".more-btn");
+    if (mb) { const t = mb.nextElementSibling, open = t.hidden; t.hidden = !open; mb.setAttribute("aria-expanded", String(open)); mb.textContent = open ? U.less : U.more; }
     const s = e.target.closest("[data-step]");
     if (s) { const pi = +drawer.dataset.p, ai = +drawer.dataset.a + +s.dataset.step; catTo(pi, ai); openDrawer(pi, ai); }
   });
@@ -659,23 +724,73 @@
   const SLOTS = [];
   for (let k = 0; k < 24; k++) { const f = 0.04 + 0.92 * k / 23; if (f < 0.40 || f > 0.60) SLOTS.push(f); }
   const order = SLOTS.map((f, k) => [f, (k * 7) % SLOTS.length]).sort((x, y) => x[1] - y[1]).map((x) => x[0]);
-  // hoa vẽ tay; mỗi bông đổi sắc nhẹ bằng hue-rotate để vườn không đơn điệu
-  const HUE = [0, -38, 32, -70, 60, 14];
-  const flowerImg = (k, h) => `<img src="images/flower.webp" alt="" draggable="false" style="height:${h}px;filter:hue-rotate(${HUE[k % HUE.length]}deg)">`;
+  // hoa vẽ tay (images/flower.webp) được nhuộm lại thành nhiều màu: chỉ đổi màu cánh hoa (tím, hồng),
+  // giữ nguyên lá xanh và nhuỵ vàng, nên mỗi bông một màu mà vẫn trông như hoa thật.
+  // [sắc độ đích (độ), hệ số độ bão hoà, hệ số sáng]; null = giữ màu tím gốc
+  const TINTS = [null, [330, 1.7, .97], [208, 1.7, .95], [16, 1.9, .97], [46, 2, 1.02], [352, 2.1, .88], [0, 0.1, 1.15]];
+  const tintURL = TINTS.map(() => "images/flower.webp");
+  (function tint() {
+    const src = new Image();
+    src.onload = () => {
+      const w = src.naturalWidth, h = src.naturalHeight, cv = document.createElement("canvas");
+      cv.width = w; cv.height = h;
+      const cx = cv.getContext("2d", { willReadFrequently: true });
+      TINTS.forEach((t, i) => {
+        if (!t) return;
+        cx.clearRect(0, 0, w, h); cx.drawImage(src, 0, 0);
+        const im = cx.getImageData(0, 0, w, h), d = im.data;
+        for (let p = 0; p < d.length; p += 4) {
+          if (d[p + 3] < 8) continue;
+          const r = d[p] / 255, g = d[p + 1] / 255, b = d[p + 2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, c = mx - mn;
+          if (c < 0.06) continue;
+          let hh = mx === r ? ((g - b) / c) % 6 : mx === g ? (b - r) / c + 2 : (r - g) / c + 4; hh = (hh * 60 + 360) % 360;
+          if (!(hh >= 195 || hh <= 12)) continue;                 // chỉ cánh hoa tím/hồng/lam; lá xanh và nhuỵ vàng giữ nguyên
+          const sat = c / (1 - Math.abs(2 * l - 1) || 1);
+          const off = ((hh - 270 + 540) % 360) - 180, nh = (t[0] + off * 0.4 + 360) % 360, ns = Math.min(1, sat * t[1]), nl = Math.min(1, l * t[2]);
+          const q = (1 - Math.abs(2 * nl - 1)) * ns, x = q * (1 - Math.abs(((nh / 60) % 2) - 1)), m = nl - q / 2;
+          const [R, G, B] = nh < 60 ? [q, x, 0] : nh < 120 ? [x, q, 0] : nh < 180 ? [0, q, x] : nh < 240 ? [0, x, q] : nh < 300 ? [x, 0, q] : [q, 0, x];
+          d[p] = (R + m) * 255; d[p + 1] = (G + m) * 255; d[p + 2] = (B + m) * 255;
+        }
+        cx.putImageData(im, 0, 0);
+        tintURL[i] = cv.toDataURL("image/webp", 0.9);
+      });
+      garden.querySelectorAll("img[data-tint]").forEach((el) => { el.src = tintURL[+el.dataset.tint]; });
+    };
+    src.src = "images/flower.webp";
+  })();
+  const flowerImg = (k, h, c = k) => `<img src="${tintURL[c % TINTS.length]}" data-tint="${c % TINTS.length}" alt="" draggable="false" style="height:${h}px">`;
   function place(f, k, label, data, fresh) {
     // đặt gốc hoa đúng trên mặt cong của hành tinh (.g-ground là hình tròn)
     const gw = garden.clientWidth, g = garden.querySelector(".g-ground");
     const R = g.offsetWidth / 2, x = f * gw, dx = x - gw / 2;
     if (Math.abs(dx) > R * 0.92) return;
     const top = g.offsetTop + R - Math.sqrt(R * R - dx * dx);
-    const h = Math.round((gw < 760 ? 62 : 84) + ((k * 13) % 34)), lap = Math.floor(k / order.length) * 1.6;
+    // hoa ở xa (gần rìa hành tinh) nhỏ hơn hoa ở gần đỉnh, cho có chiều sâu
+    const depth = 0.72 + 0.28 * Math.sqrt(Math.max(0, 1 - (dx / R) ** 2));
+    const h = Math.round(((gw < 760 ? 62 : 84) + ((k * 13) % 34)) * depth), lap = Math.floor(k / order.length) * 1.6;
     const b = document.createElement("button");
     b.type = "button"; b.className = `flower${fresh ? " fresh" : ""}`;
-    b.style.cssText = `left:${(f * 100 + lap).toFixed(2)}%;top:${(top + 6).toFixed(1)}px;--d:${(k % 6) * 0.4}s`;
+    // nghiêng theo độ cong mặt đất để thân hoa vuông góc với mặt hành tinh
+    const tilt = Math.asin(Math.max(-1, Math.min(1, dx / R))) * 180 / Math.PI + ((k * 37) % 9 - 4);
+    b.style.cssText = `left:${(f * 100 + lap).toFixed(2)}%;top:${(top + 10).toFixed(1)}px;--d:${(k % 6) * 0.4}s;--sw:${(4 + (k % 5) * 0.5).toFixed(1)}s;--tilt:${tilt.toFixed(1)}deg;--fx:${k % 3 === 1 ? -1 : 1};--g:${(0.25 + (k % order.length) * 0.22).toFixed(2)}s`;
     b.setAttribute("aria-label", label);
     b.innerHTML = flowerImg(k, h);
     b.addEventListener("click", () => showWish(data));
     garden.appendChild(b);
+    // mọc thành khóm: thêm một hai bông nhỏ hơn đứng sát bên, chỉ để trang trí
+    const kids = 1 + ((k * 5) % 3 ? 1 : 0);
+    for (let j = 1; j <= kids; j++) {
+      const side = j % 2 ? 1 : -1, off = side * (14 + j * 9), x2 = x + off, dx2 = x2 - gw / 2;
+      if (Math.abs(dx2) > R * 0.92) continue;
+      const top2 = g.offsetTop + R - Math.sqrt(R * R - dx2 * dx2);
+      const t2 = Math.asin(Math.max(-1, Math.min(1, dx2 / R))) * 180 / Math.PI + side * 7;
+      const c = document.createElement("span");
+      c.className = `flower bud${fresh ? " fresh" : ""}`; c.setAttribute("aria-hidden", "true");
+      c.style.cssText = `left:${((x2 / gw) * 100 + lap).toFixed(2)}%;top:${(top2 + 6).toFixed(1)}px;--d:${((k + j) % 6) * 0.5}s;--sw:${(4.4 + j * 0.6).toFixed(1)}s;--tilt:${t2.toFixed(1)}deg;--fx:${side};--g:${(0.6 + (k % order.length) * 0.22 + j * 0.25).toFixed(2)}s`;
+      // mỗi bông trong khóm một màu khác, không trùng màu bông chính
+      c.innerHTML = flowerImg(k + j, Math.round(h * (0.5 + 0.12 * j)), k + 2 + j * 3);
+      garden.insertBefore(c, b);
+    }
   }
   function showWish(d) {
     wishEl.hidden = false;
@@ -695,7 +810,7 @@
     if (!name || !msg) return;
     const all = load().map((n) => ({ ...n, fresh: false })); all.push({ name, msg, t: Date.now(), fresh: true });
     localStorage.setItem(KEY, JSON.stringify(all.slice(-40)));
-    f.reset(); grow();
+    f.reset(); document.getElementById("tram-cuoi").classList.add("settled"); grow();
     showWish({ from: E.planted, text: msg });
   });
   grow();
@@ -711,6 +826,22 @@
     location.reload();
   });
   document.body.appendChild(sw);
+
+  /* nút bật / tắt nhạc nền, cạnh nút đổi ngôn ngữ */
+  if (MUSIC.id) {
+    const mb = document.createElement("button");
+    mb.type = "button"; mb.className = "music-sw"; mb.setAttribute("aria-label", U.musicLabel);
+    const paint = (on) => { mb.textContent = on ? U.musicOn : U.musicOff; mb.classList.toggle("on", on); mb.setAttribute("aria-pressed", String(on)); };
+    paint(false); music.onChange = paint;
+    mb.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!music.ready) return;
+      const on = music.player.getPlayerState() === 1;
+      music.wantPlay = !on;
+      if (on) music.player.pauseVideo(); else { music.player.unMute(); music.player.playVideo(); }
+    });
+    document.body.appendChild(mb);
+  }
   }
 
   /* màn chọn ngôn ngữ cho khách mới */

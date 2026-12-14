@@ -71,8 +71,21 @@ body { overflow: hidden; }
 .ticket.checking { animation: check .7s ease-in-out; }
 .ticket.checking .t-stub { transform: translateY(-6px) rotate(-1.5deg); }
 @keyframes check { 20%, 60% { rotate: 1.2deg; } 40%, 80% { rotate: -1.2deg; } }
-.ticket.torn .t-stub { pointer-events: none; animation: fall 1.4s cubic-bezier(.4,0,.6,1) forwards; }
-@keyframes fall { 22% { transform: translate(-6px, -34px) rotate(-7deg); } 100% { transform: translate(160px, 80vh) rotate(42deg); opacity: 0; } }
+/* xé vé: cuống bị kéo lên từ mép trái, rách dần dọc đường đục lỗ, mép rách lởm chởm, rồi rơi xuống chao nghiêng */
+.ticket.torn .t-stub { pointer-events: none; transform-origin: 100% 100%; clip-path: polygon(0 0, 100% 0, 100% 100%, 100.00% 100%, 96.15% 96.5%, 92.31% 100%, 88.46% 96.5%, 84.62% 100%, 80.77% 96.5%, 76.92% 100%, 73.08% 96.5%, 69.23% 100%, 65.38% 96.5%, 61.54% 100%, 57.69% 96.5%, 53.85% 100%, 50.00% 96.5%, 46.15% 100%, 42.31% 96.5%, 38.46% 100%, 34.62% 96.5%, 30.77% 100%, 26.92% 96.5%, 23.08% 100%, 19.23% 96.5%, 15.38% 100%, 11.54% 96.5%, 7.69% 100%, 3.85% 96.5%, 0.00% 100%); animation: tear 2s cubic-bezier(.4,0,.6,1) forwards; }
+@keyframes tear {
+  0% { transform: none; }
+  12% { transform: rotate(-2deg) translate(-2px, -3px); }
+  20% { transform: rotate(-1.4deg) translate(-1px, -2px); }
+  32% { transform: rotate(-5deg) translate(-4px, -8px); }
+  40% { transform: rotate(-4.2deg) translate(-3px, -7px); }
+  52% { transform: rotate(-9deg) translate(-8px, -16px); }
+  60% { transform: rotate(-12deg) translate(-14px, -36px); }
+  78% { transform: rotate(10deg) translate(60px, 20vh); opacity: 1; }
+  100% { transform: rotate(38deg) translate(150px, 80vh); opacity: 0; } }
+/* phần vé còn lại giật nhẹ theo mỗi lần kéo */
+.ticket.torn .t-main { animation: tug 1.2s ease-out; }
+@keyframes tug { 12%, 32%, 52% { transform: translateY(2px) rotate(.4deg); } 20%, 40%, 60% { transform: none; } }
 .stamp { position: absolute; left: 72.5%; top: 54%; padding: 1.6cqw 3cqw; border: 2.5px solid #ECB44D; border-radius: 3px; color: #ECB44D; background: #191939; font: 800 max(11px, 3.4cqw)/1.1 var(--font-display); letter-spacing: .16em;
   text-transform: uppercase; text-align: center; white-space: nowrap; translate: -50% -50%; transform: rotate(-12deg) scale(2.4); opacity: 0; visibility: hidden; transition: transform .35s cubic-bezier(.3,1.6,.5,1) .35s, opacity .2s .35s, visibility 0s .35s; pointer-events: none; }
 .stamp small { display: block; font-size: .66em; font-weight: 600; letter-spacing: .1em; }
@@ -85,6 +98,13 @@ body { overflow: hidden; }
 .boarding .t-tags { opacity: 0; }
 .board-cta { display: grid; gap: var(--sp-2); text-align: center; }
 .board-cta .btn:disabled { animation: none; opacity: 1; cursor: progress; }
+/* gợi ý bấm: nút nhún nhẹ và bóng khối nháy theo nhịp, dừng khi khách đã bấm */
+.here .board-cta .btn.nudge { animation: nudge 2.4s ease-in-out 1.6s infinite; }
+@keyframes nudge { 0%, 60%, 100% { transform: none; } 70% { transform: translate(-2px, -4px) scale(1.04); box-shadow: 7px 9px 0 var(--darkest-blue); } 80% { transform: translate(0, 0) scale(.98); } 90% { transform: translate(-1px, -2px) scale(1.02); } }
+.here .t-stub .tear-hint.nudge { animation: blink 2.4s ease-in-out 1.6s infinite; }
+@keyframes blink { 0%, 60%, 100% { opacity: .85; } 70%, 90% { opacity: 1; color: #ECB44D; } 80% { opacity: .5; } }
+.t-stub.can-tear { pointer-events: auto; cursor: pointer; }
+.t-stub.can-tear:hover { transform: translateY(-4px) rotate(-1deg); }
 .board-cta .ic { font-size: 1.15em; line-height: 1; }
 .board-cta .t-caption { color: var(--text-muted); }
 .boarding .board-cta .t-caption { opacity: 0; }
@@ -105,12 +125,13 @@ body { overflow: hidden; }
 /* bản đồ đường bay: 4 hành tinh trên một đường bay vàng, thẻ thông tin nối bằng đường chấm */
 .flightmap { --pl: clamp(78px, 7.6vw, 104px); --gap: 30px; position: relative; flex: 1 1 auto; min-height: 320px; }
 .fm-path { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.fm-path path { fill: none; stroke: var(--gold-400); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke;
+.fm-path path { fill: none; stroke: var(--gold-400); stroke-width: 3; stroke-linecap: round;
   stroke-dasharray: 1; stroke-dashoffset: 1; }
-.here .fm-path path { animation: fly 2.2s var(--ease-out) .2s forwards; }
+/* đường bay vẽ từng đoạn: đoạn k chạy tới hành tinh k đúng lúc hành tinh đó hiện ra */
+.here .fm-path path { animation: fly .45s linear calc(.2s + var(--k) * .45s) forwards; }
 @keyframes fly { to { stroke-dashoffset: 0; } }
 .fm-stop { position: absolute; left: var(--x); top: var(--y); width: var(--pl); height: var(--pl); translate: -50% -50%; padding: 0; border: 0; background: none; cursor: pointer;
-  opacity: 0; transition: opacity .6s calc(.4s + var(--i) * .35s); }
+  opacity: 0; transition: opacity .45s calc(.5s + var(--i) * .45s); }
 .here .fm-stop { opacity: 1; }
 .fm-planet { display: block; width: 100%; height: 100%; object-fit: contain; transition: scale .3s var(--ease-out); animation: bob 5s ease-in-out calc(var(--i) * -1.2s) infinite; }
 .fm-stop:hover .fm-planet, .fm-stop:focus-visible .fm-planet { scale: 1.1; }
@@ -237,16 +258,35 @@ body { overflow: hidden; }
 
 .garden { position: absolute; left: 0; right: 0; bottom: 0; height: 34vh; z-index: 2; }
 .g-clip { position: absolute; inset: 0; overflow: hidden; }
+/* lớp đất phía trước: bản sao đúng vị trí của mặt hành tinh, nằm đè lên gốc hoa, để thân hoa như cắm sâu vào đất */
+.g-front { z-index: 2; pointer-events: none; }
+.flower { z-index: 1; }
+.flower.bud { cursor: default; pointer-events: none; z-index: 0; }
+.garden-girl, .cat-sleep { z-index: 3; }
 .g-ground { position: absolute; left: 50%; top: 30%; width: max(150vw, 1400px); aspect-ratio: 1; translate: -50% 0; border-radius: 50%;
   background: url("images/planets/ground-jupiter.webp") center / cover no-repeat; }
 .garden-girl { position: absolute; left: 50%; bottom: 70%; height: min(22vh, 200px); width: auto; translate: -50% 4px; }
-.flower { position: absolute; transform: translate(-50%, calc(-100% + 4px)); transform-origin: 50% 100%; background: none; border: 0; padding: 0; cursor: pointer; line-height: 0; animation: sway 4s ease-in-out var(--d) infinite; }
+/* hoa: gốc cắm hẳn vào mặt đất (dịch bằng translate để không đụng animation), đung đưa theo gió quanh gốc */
+.flower { position: absolute; translate: -50% calc(-100% + 14px); transform-origin: 50% 100%; background: none; border: 0; padding: 0; cursor: pointer; line-height: 0;
+  rotate: var(--tilt, 0deg); animation: fsway var(--sw, 4.6s) ease-in-out var(--d) infinite; }
 .flower:hover, .flower:focus-visible { scale: 1.06; }
+@keyframes fsway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
 .flower:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
-.flower img { display: block; width: auto; pointer-events: none; }
-.flower.fresh img { animation: bloom 1.2s cubic-bezier(.3,1.5,.5,1); transform-origin: 50% 100%; }
-@keyframes sway { 50% { transform: translate(-50%, calc(-100% + 4px)) rotate(4deg); } }
-@keyframes bloom { from { transform: scale(0, .1); } }
+.flower img { display: block; width: auto; pointer-events: none; transform-origin: 50% 100%; scale: var(--fx, 1) 1; }
+/* hoa mọc: thân nhú lên khỏi đất từ dưới lên (clip-path), vươn cao, rồi bông nở bung ra và hơi nảy */
+.pg-end .flower img { clip-path: inset(100% 0 0 0); }
+.pg-end.here .flower img, .pg-end.grown .flower img { animation: grow 2.2s cubic-bezier(.3,.7,.3,1) var(--g, 0s) both; }
+.pg-end.settled .flower img { animation: none; clip-path: none; }
+.flower.fresh img { animation: grow 3s cubic-bezier(.3,.7,.3,1) .2s both !important; }
+@keyframes grow {
+  0% { clip-path: inset(100% 0 0 0); transform: scale(.35, .2); }
+  35% { clip-path: inset(55% 0 0 0); transform: scale(.45, .6); }
+  65% { clip-path: inset(0 0 0 0); transform: scale(.7, 1.02); }
+  82% { transform: scale(1.08, 1); }
+  100% { clip-path: inset(0 0 0 0); transform: none; } }
+/* đất xới tung lên ở chỗ vừa trồng */
+.flower.fresh::after { z-index: 3; content: ""; position: absolute; left: 50%; bottom: 20px; width: 46px; height: 10px; translate: -50% 0; border-radius: 50%; background: #191939; opacity: 0; animation: soil 1.6s ease-out .1s; }
+@keyframes soil { 0% { opacity: .9; transform: scale(.4); } 40% { opacity: .7; transform: scale(1.2, 1); } 100% { opacity: 0; transform: scale(1.4, .6); } }
 
 /* ---------- mèo đồng hành (images/cat/*.webp, dải khung) ---------- */
 .cat { width: 92px; aspect-ratio: 1; background-repeat: no-repeat; background-position: 0 0; pointer-events: none; }
@@ -362,3 +402,21 @@ body { overflow: hidden; }
 :lang(zh) .t-stub .t-head, :lang(zh) .lbl, :lang(zh) .t-label { letter-spacing: .04em; }
 .hint:empty { display: none; }
 @media (max-width: 760px) { .lang-sw { left: auto; right: 10px; bottom: 10px; } .lang-sw button { min-width: 32px; height: 30px; font-size: 18px; } }
+
+/* ---------- nghiên cứu: nút xem tóm tắt từng công trình ---------- */
+.more-btn { display: inline-block; margin-left: 4px; padding: 1px 8px; border: 2px solid var(--crescent-moon); border-radius: 0; background: transparent; color: var(--crescent-moon);
+  font: 400 15px/1.3 var(--font-pixel, "VT323", monospace); letter-spacing: .04em; cursor: pointer; vertical-align: baseline; }
+.more-btn:hover, .more-btn[aria-expanded="true"] { background: var(--crescent-moon); color: var(--darkest-blue); }
+.more-btn:focus-visible { outline: 2px solid var(--starlight); outline-offset: 2px; }
+.more-txt { margin: 6px 0 4px; padding: 8px 12px; border-left: 3px solid var(--crescent-moon); background: #1B3A6866; color: var(--text); font-size: .95em; }
+.more-txt .lbl { display: block; margin-bottom: 2px; }
+
+/* ---------- nhạc nền: trình phát YouTube thu nhỏ ở góc phải dưới, nút bật / tắt bằng chữ ---------- */
+/* trình phát được ẩn (chỉ nghe tiếng): giữ kích thước 1px và trong suốt, không dùng display:none vì sẽ làm dừng nhạc */
+.music-box { position: fixed; right: 0; bottom: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; z-index: -1; }
+.music-box iframe { width: 200px; height: 113px; }
+.music-sw { position: fixed; right: 16px; bottom: 16px; z-index: 30; height: 34px; padding: 0 12px; border: var(--bw) solid var(--blue-skies); border-radius: var(--r-sm);
+  background: var(--darkest-blue); color: var(--blue-skies); font: 400 18px/1 var(--font-pixel, "VT323", monospace); cursor: pointer; }
+.music-sw.on { background: var(--crescent-moon); border-color: var(--crescent-moon); color: var(--darkest-blue); }
+.music-sw:focus-visible { outline: 2px solid var(--starlight); outline-offset: 2px; }
+@media (max-width: 760px) { .music-sw { right: auto; left: 10px; bottom: 10px; height: 30px; font-size: 16px; } }
