@@ -7,7 +7,7 @@
   /* ================= nhạc nền (YouTube nhúng chính thức) =================
      Dán mã video YouTube vào MUSIC.id (phần sau "v=" trong link). Để trống thì trang không phát nhạc.
      Trình duyệt chặn tự phát nhạc có tiếng khi chưa bấm gì: trang thử phát ngay, nếu bị chặn thì
-     phát ở cú bấm hoặc phím đầu tiên của khách (thường là lúc chọn ngôn ngữ). */
+     phát im lặng rồi mở tiếng ở cú chạm, bấm hoặc phím đầu tiên của khách (thường là lúc chọn ngôn ngữ). */
   const MUSIC = { id: "_3GKsIFtEoE", start: 0, volume: 45 };
   const music = { player: null, ready: false, wantPlay: true, onChange: () => {} };
   if (MUSIC.id) {
@@ -16,15 +16,31 @@
     document.body.appendChild(box);
     const tag = document.createElement("script"); tag.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(tag);
     const playing = () => music.player && music.player.getPlayerState && music.player.getPlayerState() === 1;
-    const kick = () => { if (music.ready && music.wantPlay && !playing()) { music.player.unMute(); music.player.playVideo(); } };
-    ["pointerdown", "keydown", "touchstart"].forEach((ev) => addEventListener(ev, kick, { capture: true }));
+    music.audible = () => playing() && !music.player.isMuted();
+    /* cú chạm, bấm, phím đầu tiên ở bất kỳ đâu trên trang đều mở tiếng (trừ chính nút nhạc, nút đó tự lo).
+       Safari và Chrome trên điện thoại chỉ tính click / touchend / pointerup là cú bấm thật, nên nghe cả các sự kiện đó. */
+    const kick = (e) => {
+      if (e && e.target && e.target.closest && e.target.closest(".music-sw")) return;
+      if (!music.ready || !music.wantPlay || music.audible()) return;
+      const p = music.player;
+      if (music.mutedStart) { music.mutedStart = false; p.seekTo(MUSIC.start, true); }
+      p.unMute(); p.setVolume(MUSIC.volume); p.playVideo();
+      setTimeout(() => music.onChange(music.audible()), 400);
+    };
+    ["pointerdown", "pointerup", "touchend", "click", "keydown"].forEach((ev) => addEventListener(ev, kick, { capture: true, passive: true }));
     window.onYouTubeIframeAPIReady = () => {
       music.player = new YT.Player("ytMusic", {
         width: 200, height: 113, videoId: MUSIC.id,
         playerVars: { autoplay: 1, loop: 1, playlist: MUSIC.id, start: MUSIC.start, controls: 0, modestbranding: 1, rel: 0, playsinline: 1 },
         events: {
-          onReady: (e) => { music.ready = true; e.target.setVolume(MUSIC.volume); if (music.wantPlay) e.target.playVideo(); },
-          onStateChange: (e) => { box.classList.toggle("on", e.data === 1); music.onChange(e.data === 1); }
+          onReady: (e) => {
+            music.ready = true; e.target.setVolume(MUSIC.volume);
+            if (!music.wantPlay) return;
+            e.target.playVideo();
+            /* trình duyệt chặn tiếng: phát im lặng trước để nhạc sẵn sàng, cú chạm đầu tiên sẽ mở tiếng từ đầu bài */
+            setTimeout(() => { if (music.wantPlay && !playing()) { music.mutedStart = true; e.target.mute(); e.target.playVideo(); } }, 1200);
+          },
+          onStateChange: (e) => { box.classList.toggle("on", e.data === 1); music.onChange(music.audible()); }
         }
       });
     };
@@ -834,13 +850,20 @@
     const mb = document.createElement("button");
     mb.type = "button"; mb.className = "music-sw"; mb.setAttribute("aria-label", U.musicLabel);
     const paint = (on) => { mb.textContent = on ? U.musicOn : U.musicOff; mb.classList.toggle("on", on); mb.setAttribute("aria-pressed", String(on)); };
-    paint(false); music.onChange = paint;
+    paint(music.ready && music.audible()); music.onChange = paint;
+    /* trạng thái tắt tiếng của YouTube báo về chậm, nên soát lại nhãn nút mỗi giây */
+    setInterval(() => { if (music.ready) { const on = music.audible(); if (on !== mb.classList.contains("on")) paint(on); } }, 1000);
     mb.addEventListener("click", (e) => {
       e.stopPropagation();
       if (!music.ready) return;
-      const on = music.player.getPlayerState() === 1;
+      const on = music.audible();
       music.wantPlay = !on;
-      if (on) music.player.pauseVideo(); else { music.player.unMute(); music.player.playVideo(); }
+      if (on) music.player.pauseVideo();
+      else {
+        if (music.mutedStart) { music.mutedStart = false; music.player.seekTo(MUSIC.start, true); }
+        music.player.unMute(); music.player.setVolume(MUSIC.volume); music.player.playVideo();
+      }
+      setTimeout(() => paint(music.audible()), 400);
     });
     document.body.appendChild(mb);
   }
