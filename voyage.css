@@ -420,3 +420,28 @@ body { overflow: hidden; }
 .music-sw.on { background: var(--crescent-moon); border-color: var(--crescent-moon); color: var(--darkest-blue); }
 .music-sw:focus-visible { outline: 2px solid var(--starlight); outline-offset: 2px; }
 @media (max-width: 760px) { .music-sw { right: auto; left: 10px; bottom: 10px; height: 30px; font-size: 16px; } }
+
+/* ---------- chữ to hơn một chút: tên các tinh cầu nhỏ và nội dung trong hộp ---------- */
+.rock .rl { font-size: 16px; }
+.drawer .when { font-size: 21px; }
+.drawer, .drawer p { font-size: calc(var(--fs-body) + 1.5px); }
+.drawer ul, .cmp, .dirs p { font-size: calc(var(--fs-body-sm) + 1.5px); }
+.dirs .topic { font-size: 15px; }
+.more-btn { font-size: 17px; }
+.p-head p { font-size: calc(var(--fs-body-lg) + 1px); }
+@media (max-width: 760px) { .rock .rl { font-size: 14.5px; } }
+
+/* ---------- dễ đọc hơn: nhãn tiểu hành tinh có nền tối, giãn đầu trang hành tinh, chữ vé và trang Lịch trình to hơn ---------- */
+/* viền chữ đậm màu Darkest Blue thay cho ô nền, để chữ nổi trên mọi nền */
+.rock .rl { white-space: nowrap; color: var(--starlight); text-shadow: -2px -2px 0 #191939, 2px -2px 0 #191939, -2px 2px 0 #191939, 2px 2px 0 #191939, 0 -2px 0 #191939, 0 2px 0 #191939, -2px 0 0 #191939, 2px 0 0 #191939, 0 4px 0 #191939; }
+.p-head .lbl { display: block; margin: 12px auto 2px; font-size: 17px; color: var(--blue-skies); text-shadow: -2px -2px 0 #191939, 2px -2px 0 #191939, -2px 2px 0 #191939, 2px 2px 0 #191939, 0 -2px 0 #191939, 0 2px 0 #191939, -2px 0 0 #191939, 2px 0 0 #191939, 0 4px 0 #191939; }
+.p-head h2 { margin-top: 4px; }
+.t-main dt { font-size: max(10px, 2.4cqw); }
+.t-main dd { font-size: max(12px, 3.4cqw); }
+.motto p { font-size: var(--fs-body); }
+.mission p { font-size: clamp(15px, 1.3vw, 18px); }
+.mission small { font-size: 13.5px; }
+.done b { line-height: 1.15; }
+.done span { font-size: 13px; line-height: 1.4; margin-top: 4px; }
+@media (min-width: 761px) { .board-wrap { padding-bottom: 62px; } }
+@media (min-width: 761px) and (max-height: 1000px) { .done span { font-size: 12.5px; } }
