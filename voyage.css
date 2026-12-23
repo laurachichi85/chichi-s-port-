@@ -75,13 +75,13 @@ body { overflow: hidden; }
 .ticket.torn .t-stub { pointer-events: none; transform-origin: 100% 100%; clip-path: polygon(0 0, 100% 0, 100% 100%, 100.00% 100%, 96.15% 96.5%, 92.31% 100%, 88.46% 96.5%, 84.62% 100%, 80.77% 96.5%, 76.92% 100%, 73.08% 96.5%, 69.23% 100%, 65.38% 96.5%, 61.54% 100%, 57.69% 96.5%, 53.85% 100%, 50.00% 96.5%, 46.15% 100%, 42.31% 96.5%, 38.46% 100%, 34.62% 96.5%, 30.77% 100%, 26.92% 96.5%, 23.08% 100%, 19.23% 96.5%, 15.38% 100%, 11.54% 96.5%, 7.69% 100%, 3.85% 96.5%, 0.00% 100%); animation: tear 2s cubic-bezier(.4,0,.6,1) forwards; }
 @keyframes tear {
   0% { transform: none; }
-  12% { transform: rotate(-2deg) translate(-2px, -3px); }
-  20% { transform: rotate(-1.4deg) translate(-1px, -2px); }
-  32% { transform: rotate(-5deg) translate(-4px, -8px); }
-  40% { transform: rotate(-4.2deg) translate(-3px, -7px); }
-  52% { transform: rotate(-9deg) translate(-8px, -16px); }
-  60% { transform: rotate(-12deg) translate(-14px, -36px); }
-  78% { transform: rotate(10deg) translate(60px, 20vh); opacity: 1; }
+  12% { transform: rotate(4deg) translate(-2px, -3px); }
+  20% { transform: rotate(3.2deg) translate(-1px, -2px); }
+  32% { transform: rotate(7deg) translate(-4px, -8px); }
+  40% { transform: rotate(6deg) translate(-3px, -7px); }
+  52% { transform: rotate(11deg) translate(-8px, -16px); }
+  60% { transform: rotate(15deg) translate(-14px, -36px); }
+  78% { transform: rotate(24deg) translate(60px, 20vh); opacity: 1; }
   100% { transform: rotate(38deg) translate(150px, 80vh); opacity: 0; } }
 /* phần vé còn lại giật nhẹ theo mỗi lần kéo */
 .ticket.torn .t-main { animation: tug 1.2s ease-out; }
@@ -445,3 +445,63 @@ body { overflow: hidden; }
 .done span { font-size: 13px; line-height: 1.4; margin-top: 4px; }
 @media (min-width: 761px) { .board-wrap { padding-bottom: 62px; } }
 @media (min-width: 761px) and (max-height: 1000px) { .done span { font-size: 12.5px; } }
+
+/* ---------- cuống vé: góc trái cong nhỏ, chờ khách kéo để xé ----------
+   Không vẽ thêm hình: mặt sau là mảng giấy vàng cắt từ chính ảnh vé. --cut / --flap / --bend do voyage.js tính theo tay kéo. */
+.t-stub { transform-origin: 100% 100%; clip-path: var(--cut); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.t-stub .curl { position: absolute; inset: 0; pointer-events: none; filter: drop-shadow(2px 0 0 #191939) drop-shadow(-1px -1px 0 #191939) drop-shadow(3px 4px 0 #191939); }
+.t-stub .curl::before { content: ""; position: absolute; inset: 0; background: url("images/ticket-main.webp") -32cqw -27.5cqw / 240cqw auto no-repeat; clip-path: var(--flap); }
+.t-stub .curl::after { content: ""; position: absolute; inset: 0; background: #ECB44D; clip-path: var(--bend); }   /* dải sậm chỗ giấy uốn cong */
+.here .t-stub.can-tear:not(.tearing) { animation: stubPeel 4.2s linear 1.4s infinite; }
+.here .t-stub.can-tear:not(.tearing) .curl::before { animation: curlBack 4.2s linear 1.4s infinite; }
+.here .t-stub.can-tear:not(.tearing) .curl::after { animation: curlBend 4.2s linear 1.4s infinite; }
+.ticket { touch-action: pan-y; }
+.ticket.checking .t-stub { transform: none; }
+.ticket.torn .t-stub { clip-path: var(--cut); }
+.t-stub.can-tear { cursor: grab; }
+.t-stub.can-tear:hover { transform: none; }
+.t-stub.tearing { cursor: grabbing; }
+.t-stub.tearing .tear-hint { visibility: hidden; }
+.t-stub .tear-hint { font-size: max(11.5px, 3cqw); opacity: 1; }
+@keyframes stubPeel {
+  0% { clip-path: polygon(-5.50% 77.64%, -19.38% -24.84%, 120.16% -24.84%, 120.16% 130.43%, 18.94% 130.43%, 18.94% 108.39%); }
+  40% { clip-path: polygon(-5.50% 77.64%, -19.38% -24.84%, 120.16% -24.84%, 120.16% 130.43%, 18.94% 130.43%, 18.94% 108.39%); }
+  50% { clip-path: polygon(-7.09% 71.68%, -19.38% -24.84%, 120.16% -24.84%, 120.16% 130.43%, 23.16% 130.43%, 23.16% 110.62%); }
+  58% { clip-path: polygon(-6.82% 72.67%, -19.38% -24.84%, 120.16% -24.84%, 120.16% 130.43%, 22.45% 130.43%, 22.45% 110.25%); }
+  70% { clip-path: polygon(-8.14% 67.70%, -19.38% -24.84%, 120.16% -24.84%, 120.16% 130.43%, 25.97% 130.43%, 25.97% 112.11%); }
+  80% { clip-path: polygon(-7.09% 71.68%, -19.38% -24.84%, 120.16% -24.84%, 120.16% 130.43%, 23.16% 130.43%, 23.16% 110.62%); }
+  92% { clip-path: polygon(-5.77% 76.65%, -19.38% -24.84%, 120.16% -24.84%, 120.16% 130.43%, 19.64% 130.43%, 19.64% 108.76%); }
+  100% { clip-path: polygon(-5.50% 77.64%, -19.38% -24.84%, 120.16% -24.84%, 120.16% 130.43%, 18.94% 130.43%, 18.94% 108.39%); }
+}
+@keyframes curlBack {
+  0% { clip-path: polygon(12.27% 100.00%, 10.51% 95.00%, 2.63% 85.10%, 1.16% 86.02%); }
+  40% { clip-path: polygon(12.27% 100.00%, 10.51% 95.00%, 2.63% 85.10%, 1.16% 86.02%); }
+  50% { clip-path: polygon(14.91% 100.00%, 11.73% 89.64%, 3.92% 79.38%, 1.16% 82.30%); }
+  58% { clip-path: polygon(14.47% 100.00%, 11.52% 90.54%, 3.70% 80.32%, 1.16% 82.92%); }
+  70% { clip-path: polygon(16.67% 100.00%, 12.57% 86.03%, 4.80% 75.59%, 1.16% 79.81%); }
+  80% { clip-path: polygon(14.91% 100.00%, 11.73% 89.64%, 3.92% 79.38%, 1.16% 82.30%); }
+  92% { clip-path: polygon(12.71% 100.00%, 10.71% 94.11%, 2.84% 84.14%, 1.16% 85.40%); }
+  100% { clip-path: polygon(12.27% 100.00%, 10.51% 95.00%, 2.63% 85.10%, 1.16% 86.02%); }
+}
+@keyframes curlBend {
+  0% { clip-path: polygon(12.27% 100.00%, 11.85% 98.80%, 1.51% 85.80%, 1.16% 86.02%); }
+  40% { clip-path: polygon(12.27% 100.00%, 11.85% 98.80%, 1.51% 85.80%, 1.16% 86.02%); }
+  50% { clip-path: polygon(14.91% 100.00%, 14.15% 97.51%, 1.83% 81.60%, 1.16% 82.30%); }
+  58% { clip-path: polygon(14.47% 100.00%, 13.76% 97.73%, 1.77% 82.30%, 1.16% 82.92%); }
+  70% { clip-path: polygon(16.67% 100.00%, 15.68% 96.65%, 2.04% 78.80%, 1.16% 79.81%); }
+  80% { clip-path: polygon(14.91% 100.00%, 14.15% 97.51%, 1.83% 81.60%, 1.16% 82.30%); }
+  92% { clip-path: polygon(12.71% 100.00%, 12.23% 98.59%, 1.57% 85.10%, 1.16% 85.40%); }
+  100% { clip-path: polygon(12.27% 100.00%, 11.85% 98.80%, 1.51% 85.80%, 1.16% 86.02%); }
+}
+
+/* tên tiểu hành tinh to thêm một cỡ */
+.rock .rl { font-size: 18px; }
+@media (max-width: 760px) { .rock .rl { font-size: 16px; } }
+/* màn thấp: thu gọn đầu trang hành tinh để thiên thạch không che dòng mô tả */
+@media (min-width: 761px) and (max-height: 860px) {
+  .p-head { top: calc(var(--top) + 4px); width: min(980px, 90vw); }
+  .p-head .mk { font-size: 46px; }
+  .p-head .lbl { margin-top: 8px; font-size: 16px; }
+  .p-head h2 { margin: 2px 0 0; font-size: 28px; }
+  .p-head p { font-size: 16.5px; line-height: 1.35; }
+}

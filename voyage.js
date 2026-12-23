@@ -64,7 +64,7 @@
       bagLabel: "Hành lý mang theo",
       bags: [["真", "Sự thật"], ["人", "Con người"], ["文", "Văn hoá"], ["桥", "Nhịp cầu"]],
       stub: "Cuống vé",
-      stubHint: "xé khi lên tàu",
+      stubHint: "kéo góc giấy sang phải để xé",
       cta: "Lên tàu · Cất cánh",
       ctaNote: "Bấm để soát vé, xé cuống và bắt đầu hành trình",
       ctaBusy: ["Đang soát vé…", "Xé cuống vé…", "Cất cánh!"],
@@ -85,7 +85,7 @@
       done: [
         ["6 năm", "học tiếng Trung · HSK6 251"],
         ["10+ năm", "học tiếng Anh · IELTS 7.0"],
-        ["7", "công trình nghiên cứu · 3 bài đăng tạp chí"],
+        ["7", "công trình nghiên cứu · 2 bài đăng tạp chí"],
         ["10K", "thành viên cộng đồng Trạm Hán ngữ"],
         ["5K", "người theo dõi TikTok"]
       ]
@@ -132,13 +132,13 @@
                     "Phân tích tác động của bảo hộ quyền sở hữu trí tuệ và truyền thông số đến tăng trưởng kinh tế tại ASEAN+3 giai đoạn 2014 – 2024 bằng mô hình FGLS trên dữ liệu bảng. Bằng sáng chế, FDI và số người dùng mạng xã hội đều có tác động tích cực, trong đó mạng xã hội tác động lớn nhất (0,297); độ mở thương mại tác động âm; đăng ký nhãn hiệu và lạm phát không có tác động đáng kể. Từ đó bài đề xuất tăng cường bảo hộ sở hữu trí tuệ, thúc đẩy chuyển đổi số và thu hút FDI chất lượng cao."],
                    ["Tác giả thứ hai: tổng quan về nội dung do AI tạo ra và niềm tin người tiêu dùng (chờ đăng).",
                     "Tổng quan tích hợp về mối quan hệ giữa nội dung do AI tạo ra và niềm tin người tiêu dùng trong thương mại điện tử và livestream bán hàng, chia thành bốn nhóm: mô tả và hình ảnh sản phẩm, đánh giá trực tuyến, phản hồi chatbot và nhân vật ảo. Niềm tin chịu ảnh hưởng của tính xác thực cảm nhận, sự gần gũi tâm lý, hiện diện xã hội và cảm giác kỳ lạ, đồng thời phụ thuộc vào nhiệm vụ mua sắm và cách công khai vai trò của AI. Bài đề xuất nghiên cứu sau cần phân định rõ vai trò của AI, đối tượng niềm tin và trách nhiệm của con người."],
-                   ["Tác giả thứ ba: niềm tin của người tiêu dùng khi dùng AI để tư vấn và cung cấp thông tin trong quá trình mua sắm (đã hoàn thành, chờ đăng).",
-                    "Nghiên cứu niềm tin của người tiêu dùng khi AI đóng vai trò tư vấn và cung cấp thông tin trong lúc mua sắm. Tóm tắt đầy đủ sẽ được cập nhật khi bài được đăng."],
+                   ["Tác giả thứ ba: niềm tin và ý định dựa vào thông tin do AI cung cấp khi mua sắm của người tiêu dùng Việt Nam (chờ đăng).",
+                    "Khảo sát trực tuyến 222 người từng dùng AI để tìm hiểu sản phẩm, dựa trên mô hình chấp nhận công nghệ (TAM) và lý thuyết về niềm tin vào hệ thống tự động. Cảm nhận hữu ích và dễ sử dụng đều có liên hệ thuận chiều với niềm tin vào thông tin AI; cả ba yếu tố đều có liên hệ thuận chiều với ý định dựa vào thông tin đó. Điểm niềm tin trung bình (3,28/5) thấp hơn các yếu tố còn lại (khoảng 3,7), gợi ý người dùng thấy AI tiện nhưng vẫn dè dặt. Thang đo tính dễ sử dụng và ý định chưa tách biệt rõ nên kết quả cần được diễn giải thận trọng. Bài đề xuất các nền tảng ghi rõ nguồn và thời điểm cập nhật của thông tin."],
                    ["Đồng tác giả: nhận thức về 旗袍 và áo dài của sinh viên qua mạng xã hội.",
                     "Khảo sát sinh viên Khoa Tiếng Trung, Đại học Hà Nội cho thấy sự “phân tầng nhận thức”: sinh viên năm đầu dễ bị thuật toán dẫn vào nội dung giải trí “phi lịch sử hoá” và mơ hồ về quy chuẩn trang phục, còn sinh viên năm cuối, nhờ kiến thức chuyên ngành, có tư duy phản biện và cách giải mã văn hoá trưởng thành hơn. Giáo dục chuyên ngành là biến số then chốt để hình thành nhận thức văn hoá đúng đắn; bài đề xuất nâng cao năng lực truyền thông và cải tiến giảng dạy."],
                    ["Khoá luận: thuật ngữ logistics trên báo Trung – Việt.",
                     "Khảo sát thuật ngữ logistics trên báo chí Trung – Việt giai đoạn 2015 – 2026, chia thành năm nhóm (vận tải, kho bãi, hải quan, quản lý chuỗi cung ứng, công nghệ logistics) và ba giai đoạn phát triển: bùng nổ thương mại điện tử xuyên biên giới, coi trọng sức chống chịu chuỗi cung ứng, chuyển đổi thông minh và xanh. Bảng hỏi 23 câu cho thấy người học thường dựa vào tiếng Anh nhưng còn khó khăn ở đối ứng từ Hán Việt, phân biệt khái niệm chuyên ngành và dùng thuật ngữ nhất quán. Khoá luận đề xuất xây dựng kho thuật ngữ ba ngữ Trung – Anh – Việt và quy trình dịch AI kết hợp hậu biên tập (MTPE)."]],
-            wins: ["7 công trình", "3 bài đăng tạp chí"],
+            wins: ["7 công trình", "2 bài đăng tạp chí", "2 bài chờ đăng"],
             lesson: "Ngôn ngữ không chỉ chở thông tin, mà còn kiến tạo ý nghĩa." },
           { title: "Đường lên HSK6", when: "2024 – 2026", mood: "determined", pose: "startrail",
             body: "Tôi giành học bổng một học kỳ học trực tuyến chương trình HSK6 của Đại học Giao thông Tây An, đạt HSK6 năm 2025. Điểm chưa ưng, tôi thi lại.",
@@ -343,6 +343,7 @@
           <span class="t-head">${esc(T.head)}</span>
           <span class="mono to">${esc(T.no)} · ${esc(U.planets4)}</span>
           <span class="tear-hint">${esc(T.stubHint)}</span>
+          <span class="curl"></span>
         </div>
       </div>
       <div class="t-side">
@@ -672,7 +673,70 @@
   let torn = false;
   // gợi ý: nút nhún và chữ "xé khi lên tàu" nháy cho tới khi khách bấm; bấm thẳng vào cuống vé cũng xé được
   onboard.classList.add("nudge"); stubHint.classList.add("nudge"); stub.classList.add("can-tear");
-  stub.addEventListener("click", () => { if (!torn) board(); });
+  /* xé theo tay: vết xé chạy từ mép trái tới đúng chỗ ngón tay, phần giấy đã xé cuộn lên lộ mặt sau.
+     Toạ độ tính theo ảnh cuống 774 × 322. x: vết xé đã tới đâu; h: giấy cuộn cao bao nhiêu ở mép trái. */
+  const TEAR = { x0: 95, h0: 45, x1: 748, h1: 100 };
+  const tear = { x: TEAR.x0, h: TEAR.h0, raf: 0 };
+  const restH = (x) => TEAR.h0 + (TEAR.h1 - TEAR.h0) * (x - TEAR.x0) / (TEAR.x1 - TEAR.x0);
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  function peel(x, h) {
+    tear.x = x; tear.h = h;
+    const A = [x, 322], B = [9, 322 - h], d = [A[0] - B[0], A[1] - B[1]], L = d[0] * d[0] + d[1] * d[1];
+    const flip = (p) => { const k = ((p[0] - A[0]) * d[0] + (p[1] - A[1]) * d[1]) / L; return [2 * (A[0] + k * d[0]) - p[0], 2 * (A[1] + k * d[1]) - p[1]]; };
+    const mix = (p, q, k) => [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k];
+    const poly = (ps) => `polygon(${ps.map(([a, b]) => `${(a / 7.74).toFixed(2)}% ${(b / 3.22).toFixed(2)}%`).join(", ")})`;
+    const r1 = flip([74, 320]), r2 = flip([13, 288]), hi = mix(B, A, 1.6);
+    stub.style.setProperty("--cut", poly([mix(B, A, -.6), [-150, -80], [930, -80], [930, 420], [hi[0], 420], hi]));
+    stub.style.setProperty("--flap", poly([A, r1, r2, B]));
+    stub.style.setProperty("--bend", poly([A, mix(A, r1, .24), mix(B, r2, .24), B]));
+  }
+  function peelTo(x, h, ms, done) {
+    cancelAnimationFrame(tear.raf);
+    const x0 = tear.x, h0 = tear.h, t0 = performance.now();
+    const step = (now) => {
+      const k = reduced ? 1 : clamp((now - t0) / ms, 0, 1), e = k < .5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k);
+      peel(x0 + (x - x0) * e, h0 + (h - h0) * e);
+      if (k < 1) tear.raf = requestAnimationFrame(step); else done && done();
+    };
+    tear.raf = requestAnimationFrame(step);
+  }
+  // vị trí con trỏ theo toạ độ ảnh vé (vé đang nghiêng nên phải xoay ngược lại)
+  const onTicket = (e) => {
+    const b = ticket.getBoundingClientRect(), m = new DOMMatrix(getComputedStyle(ticket).transform);
+    const dx = e.clientX - (b.left + b.width / 2), dy = e.clientY - (b.top + b.height / 2), w = ticket.offsetWidth;
+    return [((dx * m.a + dy * m.b) / w + .5) * 774, (-dx * m.b + dy * m.a) / w * 774];
+  };
+  let grab = null, dragged = false, onStub = false;
+  // nghe trên cả tấm vé để nắm trúng khe hở hay góc giấy cong đều được, nhưng chỉ tính phần cuống (tới y = 350)
+  ticket.addEventListener("pointerdown", (e) => {
+    const [px, py] = onTicket(e);
+    onStub = py < 350;
+    if (torn || e.button || !onStub) return;
+    cancelAnimationFrame(tear.raf);
+    grab = { id: e.pointerId, px, py, x: tear.x }; dragged = false;
+    ticket.setPointerCapture(e.pointerId);
+  });
+  ticket.addEventListener("pointermove", (e) => {
+    if (!grab || e.pointerId !== grab.id) return;
+    const [px, py] = onTicket(e);
+    if (!dragged) { if (Math.hypot(px - grab.px, py - grab.py) < 8) return; dragged = true; stub.classList.add("tearing"); }
+    // nắm ở đâu cũng được: vết xé bắt kịp ngón tay trong đoạn kéo đầu, rồi đi đúng theo tay
+    const go = px - grab.px, near = clamp(go / 160, 0, 1);
+    const x = clamp(grab.x + go + (grab.px - grab.x) * near, TEAR.x0, TEAR.x1);
+    peel(x, clamp(restH(x) + (grab.py - py) * .12, 40, 125));
+    if (x > 700) letGo(true);                  // kéo tới mép phải: đứt hẳn
+  });
+  function letGo(finish) {
+    if (!grab) return;
+    grab = null;
+    if (finish) board();
+    else peelTo(TEAR.x0, TEAR.h0, 380, () => stub.classList.remove("tearing"));   // buông giữa chừng: giấy bật về
+  }
+  ticket.addEventListener("pointerup", () => letGo(false));
+  ticket.addEventListener("pointercancel", () => letGo(false));
+  ticket.addEventListener("click", () => { if (!torn && onStub && !dragged) board(); });       // chỉ bấm: vé tự xé
+  peel(TEAR.x0, TEAR.h0);
+
   function board() {
     if (torn) { go(1); return; }               // đã lên tàu: nút chỉ đưa sang trang tiếp
     torn = true;
@@ -680,11 +744,15 @@
     const pg = document.getElementById("ve"), t = (ms) => (reduced ? Math.min(ms, 300) : ms);
     onboard.disabled = true;
     ctaText.textContent = T.ctaBusy[0];
-    ticket.classList.add("checking");          // vé rung nhẹ: đang soát
-    setTimeout(() => { ticket.classList.remove("checking"); ticket.classList.add("torn"); ctaText.textContent = T.ctaBusy[1]; }, t(700));
-    setTimeout(() => { pg.classList.add("boarding"); ctaText.textContent = T.ctaBusy[2]; }, t(2000));
-    setTimeout(() => pg.classList.add("launch"), t(3000));
-    setTimeout(() => { go(1); onboard.disabled = false; ctaText.textContent = T.ctaDone; }, t(4100));
+    stub.classList.add("tearing");
+    // khách tự kéo tới cuối thì đứt ngay; còn bấm nút thì vết xé tự chạy hết đường rồi mới đứt
+    const byHand = tear.x > 690, wait = byHand ? 90 : 800;
+    if (!byHand) ticket.classList.add("checking");
+    peelTo(TEAR.x1, TEAR.h1, wait);
+    setTimeout(() => { ticket.classList.remove("checking"); ticket.classList.add("torn"); ctaText.textContent = T.ctaBusy[1]; }, t(wait));
+    setTimeout(() => { pg.classList.add("boarding"); ctaText.textContent = T.ctaBusy[2]; }, t(wait + 1300));
+    setTimeout(() => pg.classList.add("launch"), t(wait + 2300));
+    setTimeout(() => { go(1); onboard.disabled = false; ctaText.textContent = T.ctaDone; }, t(wait + 3400));
   }
   onboard.addEventListener("click", board);
 
