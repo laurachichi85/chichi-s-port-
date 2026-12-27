@@ -154,6 +154,8 @@
             body: "Ngay trong những năm khó nhất, tôi viết nội dung cho hai dự án thiện nguyện.",
             list: ["Firest (2019 – 2020): đưa trang dự án lên 20.000 người theo dõi, gây quỹ cho trẻ em khó khăn.",
                    "Libra (2021): làm nội dung và PR, quyên khoảng 80 triệu đồng xây trường cho trẻ em vùng cao."],
+            photos: [{ dir: "firest", n: 7, label: "Firest", note: "Bán hàng gây quỹ trên phố đi bộ Hà Nội và hình minh hoạ của dự án" },
+                     { dir: "libra", n: 4, label: "Libra", note: "Hậu trường bán đồ ăn gây quỹ và hình ảnh các bài viết" }],
             wins: ["20.000 người theo dõi", "80 triệu đồng gây quỹ"],
             lesson: "Lần đầu tiên, tôi dùng chính con chữ để làm một điều tốt." },
           { title: "Ngày tốt nghiệp", when: "2026", mood: "happy", pose: "yay",
@@ -184,6 +186,14 @@
                    "Theo dõi tương tác để chọn khung giờ đăng giúp bài có nhiều tương tác nhất."],
             wins: ["Từ 0 lên gần 10.000 thành viên"],
             lesson: "Đó là cách tôi trả ơn những điều đã nâng tôi dậy." },
+          { title: "CLB & dự án", when: "2024 – 2026", mood: "happy", pose: "leap",
+            body: "Ngoài giờ học và giờ làm, tôi viết nội dung và làm truyền thông cho một câu lạc bộ ở trường và một dự án cộng đồng.",
+            list: ["CLB Bóng đá Đại học Hà Nội (1 – 6/2024): làm nội dung và PR cho trang Facebook 20.000 người theo dõi, giới thiệu trận đấu, lịch thi đấu và kết quả.",
+                   "Tinh Linh (5 – 9/2026): cộng tác viên truyền thông cho dự án về thế giới bên trong con người, viết bài và lo PR để bài được đăng và lan toả."],
+            photos: [{ dir: "hanufc", n: 3, label: "CLB Bóng đá Đại học Hà Nội", note: "Gian hàng của CLB, lễ trao giải và sinh nhật 5 tuổi" },
+                     { dir: "tinhlinh", n: 4, label: "Tinh Linh", note: "Hình ảnh truyền thông của dự án" }],
+            wins: ["Trang 20.000 người theo dõi", "Nội dung – PR"],
+            lesson: "Mỗi cộng đồng có một giọng nói riêng. Muốn viết cho họ, trước hết phải biết lắng nghe." },
           { title: "Hưng Thịnh Phát", when: "12/2025 – 4/2026", mood: "determined", pose: "run",
             body: "Phiên dịch kiêm hành chính ở Hưng Thịnh Phát, công ty con của Shenzhen Chasing Technology: phiên dịch Trung – Việt, tìm khách hàng, soạn báo giá và hợp đồng, nghiệm thu tại công trình.",
             wins: ["Phiên dịch toàn thời gian"],
@@ -194,6 +204,8 @@
             lesson: "Bận rộn không phải lý do để dừng lại." },
           { title: "TikTok", when: "2026 – nay", mood: "happy", pose: "headphones",
             body: "Tôi chia sẻ động lực học, mẹo ôn thi và cả hành trình săn học bổng, kể công khai cả những lần chưa thành công. Song song, tôi dịch và biên tập nội dung văn hoá Trung Hoa cho Mộng Trung Hoa.",
+            photos: [{ dir: "tiktok", n: 4, label: "TikTok", note: "Bìa video về ôn thi HSK và chứng chỉ CAE" },
+                     { dir: "mongtrunghoa", n: 3, label: "Mộng Trung Hoa 中国梦", note: "Hình ảnh các bài viết về du học Trung Quốc" }],
             wins: ["5.000+ người theo dõi trong chưa đầy 7 tháng"],
             lesson: "Một câu chuyện được kể thật có thể làm ai đó bớt cô đơn." },
           { title: "Gloweb", when: "10/2026 – nay", mood: "moved", pose: "twirl",
@@ -202,6 +214,7 @@
                    "Liên hệ các xưởng in để mở rộng thêm mảng thiệp cưới giấy.",
                    "Tìm và liên hệ khách hàng tiềm năng.",
                    "Kết nối với các wedding planner để tiến tới hợp tác."],
+            photos: [{ dir: "gloweb", n: 4, label: "Gloweb", note: "Mẫu website và thiệp cưới của công ty" }],
             wins: ["Phụ trách nội dung", "Sales – Marketing"],
             lesson: "Mỗi câu chuyện tình là một cây cầu giữa hai nền văn hoá." },
           { title: "Disco Hi-Tec", when: "12/2026 – nay", mood: "curious", pose: "idea",
@@ -642,6 +655,7 @@
     go(from() + (d > 0 ? 1 : -1));
   }, { passive: false });
   addEventListener("keydown", (e) => {
+    if (viewerKey(e)) return;
     if (drawerOpen) { if (e.key === "Escape") closeDrawer(); return; }
     if (e.target.closest("input, textarea")) return;
     if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go(from() + 1); }
@@ -775,6 +789,8 @@
         ${a.table ? `<table class="cmp">${a.table.map((r, k) => `<tr>${r.map((c, j) => k === 0 || j === 0 ? `<th>${esc(c)}</th>` : `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>` : ""}
         ${a.dirs ? `<div class="dirs">${a.dirs.map(([l, t, q]) => `<div><span class="lbl">${esc(l)}</span><p class="topic">${esc(t)}</p><p>${esc(q)}</p></div>`).join("")}</div>` : ""}
         ${a.wins ? `<div class="wins"><span class="lbl">${esc(U.wins)}</span>${a.wins.map((w) => `<span class="chip">${esc(w)}</span>`).join("")}</div>` : ""}
+        ${a.photos ? `<div class="shots"><span class="lbl">${esc(U.photos)}</span>${a.photos.map((g, gi) => `<div class="shot-row"><b>${esc(g.label)}</b><div class="shot-list">${Array.from({ length: g.n }, (_, k) =>
+          `<button class="shot" type="button" data-g="${gi}" data-k="${k}" aria-label="${esc(g.label)}, ${esc(fmt(U.photoN, { n: k + 1 }))}"><img src="images/photos/${g.dir}/s${k + 1}.jpg" alt="" width="220" height="220" draggable="false" decoding="async"></button>`).join("")}</div></div>`).join("")}</div>` : ""}
         <div class="lesson card card--accent"><p>${esc(a.lesson)}</p></div>
         <div class="d-nav">
           ${ai > 0 ? `<button class="btn btn--ghost btn--sm" type="button" data-step="-1">${esc(U.prev)}: ${esc(p.asteroids[ai - 1].title)}</button>` : "<span></span>"}
@@ -782,6 +798,7 @@
         </div>
       </div>`;
     drawer.dataset.p = pi; drawer.dataset.a = ai;
+    drawer.classList.toggle("has-shots", !!a.photos);
     if (!drawerOpen) lastFocus = document.activeElement;
     drawerOpen = true;
     drawer.classList.add("open"); scrim.classList.add("open"); drawer.setAttribute("aria-hidden", "false");
@@ -802,6 +819,54 @@
     if (s) { const pi = +drawer.dataset.p, ai = +drawer.dataset.a + +s.dataset.step; catTo(pi, ai); openDrawer(pi, ai); }
   });
   scrim.addEventListener("click", closeDrawer);
+
+  /* ================= cửa sổ xem ảnh =================
+     Ảnh nằm trong images/photos/<thư mục>/: N.jpg là ảnh lớn, sN.jpg là ảnh nhỏ. Khai báo ở "photos" của từng câu chuyện. */
+  const viewer = document.createElement("div");
+  viewer.className = "viewer"; viewer.hidden = true;
+  viewer.innerHTML = `<div class="v-win" role="dialog" aria-modal="true" aria-labelledby="vTitle">
+      <div class="d-bar"><span id="vTitle"></span><button class="x btn btn--sm" type="button">${esc(U.close)}</button></div>
+      <div class="v-stage"><img alt="" draggable="false"></div>
+      <div class="v-foot"><button class="btn btn--ghost btn--sm" type="button" data-v="-1">${esc(U.back1)}</button><p aria-live="polite"></p><button class="btn btn--ghost btn--sm" type="button" data-v="1">${esc(U.next1)}</button></div>
+    </div>`;
+  document.body.appendChild(viewer);
+  const vImg = viewer.querySelector("img");
+  let shots = [], shotAt = 0, shotFrom = null;
+  function showShot(k) {
+    shotAt = (k + shots.length) % shots.length;
+    const s = shots[shotAt];
+    vImg.src = s.src; vImg.alt = `${s.label}: ${s.note}`;
+    viewer.querySelector("#vTitle").textContent = `${s.k} / ${s.n} · ${s.label}`;
+    viewer.querySelector(".v-foot p").textContent = s.note;
+    new Image().src = shots[(shotAt + 1) % shots.length].src;   // tải sẵn ảnh kế tiếp
+  }
+  function closeViewer() { viewer.hidden = true; vImg.removeAttribute("src"); if (shotFrom) shotFrom.focus(); }
+  drawer.addEventListener("click", (e) => {
+    const b = e.target.closest(".shot"); if (!b) return;
+    const p = DATA.planets[+drawer.dataset.p], ph = p.asteroids[+drawer.dataset.a].photos;
+    shots = ph.flatMap((g) => Array.from({ length: g.n }, (_, k) => ({ src: `images/photos/${g.dir}/${k + 1}.jpg`, label: g.label, note: g.note, k: k + 1, n: g.n })));
+    shotFrom = b; viewer.style.setProperty("--pc", p.color); viewer.hidden = false;
+    showShot(ph.slice(0, +b.dataset.g).reduce((n, g) => n + g.n, 0) + +b.dataset.k);
+    viewer.querySelector(".x").focus();
+  });
+  viewer.addEventListener("click", (e) => {
+    if (e.target === viewer || e.target.closest(".x")) return closeViewer();
+    const b = e.target.closest("[data-v]"); if (b) showShot(shotAt + +b.dataset.v);
+  });
+  let vx = null;   // điện thoại: vuốt ngang để đổi ảnh
+  viewer.addEventListener("touchstart", (e) => { vx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  viewer.addEventListener("touchend", (e) => { if (vx === null) return; const d = e.changedTouches[0].clientX - vx; vx = null; if (Math.abs(d) > 45) showShot(shotAt + (d < 0 ? 1 : -1)); });
+  function viewerKey(e) {
+    if (viewer.hidden) return false;
+    if (e.key === "Escape") closeViewer();
+    else if (e.key === "ArrowRight") showShot(shotAt + 1);
+    else if (e.key === "ArrowLeft") showShot(shotAt - 1);
+    else if (e.key === "Tab") {   // giữ con trỏ bàn phím trong cửa sổ ảnh
+      const bs = [...viewer.querySelectorAll("button")], at = bs.indexOf(document.activeElement);
+      e.preventDefault(); bs[(at + (e.shiftKey ? -1 : 1) + bs.length) % bs.length].focus();
+    }
+    return true;
+  }
 
   /* ================= hành tinh hoa (bản thử: hoa trồng thêm chỉ lưu trên máy) ================= */
   const KEY = "kc-garden", garden = document.getElementById("garden"), wishEl = document.getElementById("wish");
