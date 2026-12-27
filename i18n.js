@@ -434,7 +434,7 @@ window.KC_I18N = {
               wins: ["Account Executive – CSR"],
               lesson: "忙碌不是停下来的理由。" },
             { title: "TikTok", when: "2026 至今",
-              body: "我分享学习动力、备考技巧和申请奖学金的历程，也公开讲述没有成功的时候。同时，我为“梦中华”（Mộng Trung Hoa）翻译和编辑中华文化内容。",
+              body: "我分享学习动力、备考技巧和申请奖学金的历程，也公开讲述没有成功的时候。同时，我为“中国梦”（Mộng Trung Hoa）翻译和编辑中华文化内容。",
               photos: [{ note: "关于备考 HSK 和 CAE 证书的视频封面" },
                        { note: "有关来华留学的文章配图" }],
               wins: ["不到 7 个月收获 5000+ 粉丝"],
