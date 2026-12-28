@@ -222,8 +222,8 @@ body { overflow: hidden; }
 .cmp tr:first-child th { font: var(--type-label); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--faint); border-top: 0; }
 .cmp td { color: var(--muted); } .cmp td:last-child { color: var(--ink); }
 .dirs { display: grid; gap: 10px; margin: 4px 0 14px; }
-.dirs > div { padding: 12px 14px; border: var(--bw) solid var(--city-night); border-radius: var(--r-sm); background: #1B3A6833; }
-.dirs .topic { font: 700 13.5px/1.5 "Noto Sans SC", var(--font-body); color: var(--pc); margin: 6px 0; overflow-wrap: anywhere; }
+.dirs > div { padding: 8px 14px; border: var(--bw) solid var(--city-night); border-radius: var(--r-sm); background: #1B3A6833; }
+.dirs .topic { font: 700 13.5px/1.5 "Noto Sans SC", var(--font-body); color: var(--pc); margin: 3px 0; overflow-wrap: anywhere; }
 .dirs p { font: var(--type-body-sm); margin: 0; }
 .wins { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 16px; }
 .wins .lbl { width: 100%; }
@@ -522,8 +522,7 @@ body { overflow: hidden; }
   .has-shots .d-scroll { position: relative; padding-right: 376px; }
   .has-shots .shots { position: absolute; top: 34px; right: 30px; width: 312px; margin: 0; }
   .has-shots .shot-row { margin-top: 12px; }
-  .has-shots .shot-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .has-shots .shot-row:only-of-type .shot-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* chỉ một bộ ảnh: ảnh to hơn */
+  .has-shots .shot-list { display: grid; grid-template-columns: repeat(var(--c, 4), minmax(0, 1fr)); }   /* càng ít ảnh, ảnh càng to */
   .has-shots .shot { width: 100%; height: auto; aspect-ratio: 1; }
 }
 .viewer { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: #191939d9; }
@@ -542,3 +541,38 @@ body { overflow: hidden; }
   .v-foot { flex-wrap: wrap; }
   .v-foot p { order: -1; width: 100%; }
 }
+
+/* ---------- theo góp ý của mentor: chữ sáng hơn, số liệu to hơn, tên trường nổi bật ---------- */
+.drawer ul, .cmp td, .mission small, .done span, .fm-line { color: var(--text); }
+.drawer .feat { margin: 0 0 12px; padding: 8px 14px 10px; border-left: 6px solid var(--accent); background: var(--city-night); }
+.feat b { display: block; font: 800 clamp(24px, 2.4vw, 30px)/1.2 var(--font-display); color: var(--starlight); }
+.feat span { display: block; margin-top: 2px; font: 400 18px/1.2 var(--font-pixel); color: var(--accent); }
+.done { border-color: var(--accent); }
+.done b { font-size: clamp(30px, 2.6vw, 42px); line-height: 1; white-space: nowrap; }
+@media (min-width: 761px) {
+  .board-low { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); }
+  .done span { font-size: 14px; line-height: 1.35; }
+}
+@media (min-width: 1000px) {   /* câu chuyện nghiên cứu: danh sách dài nên cột chữ rộng hơn, cột ảnh hẹp hơn */
+  .has-shots.long .d-scroll { padding: 24px 272px 22px 28px; }
+  .has-shots.long .shots { top: 24px; right: 26px; width: 218px; }
+  .has-shots.long li { margin: 2px 0; }
+  .has-shots.long .when { margin-bottom: 6px; } .has-shots.long p { margin-bottom: 8px; } .has-shots.long .wins { margin: 4px 0 10px; }
+}
+@media (min-width: 761px) {   /* cửa sổ câu chuyện cao thêm, câu kết gọn lại để đỡ phải cuộn */
+  .drawer { max-height: min(90dvh, 780px); }
+  .drawer .lesson { padding: 6px 18px 10px; }
+  .drawer .lesson p { margin: 4px 0 0; }
+  .drawer .d-scroll { padding-top: 26px; padding-bottom: 22px; }
+  .drawer .d-nav { margin-top: 14px; }
+}
+@media (min-width: 1000px) {   /* giấy tờ: thu nhỏ, thấy trọn cả tờ; bấm vào để đọc rõ */
+  .drawer.has-shots.docs .d-scroll { padding-right: 288px; }
+  .has-shots.docs .shots { width: 212px; right: 34px; }
+  .has-shots.docs .shot-list { grid-template-columns: minmax(0, 1fr); }
+  .has-shots.docs .shot { aspect-ratio: auto; }
+  .has-shots.docs .shot img { height: auto; }
+  .drawer.has-shots.docs.long .d-scroll { padding-right: 236px; }
+  .has-shots.docs.long .shots { width: 166px; right: 30px; }
+}
+@media (max-width: 999px) { .docs .shot img { object-position: 50% 0; } }

@@ -99,16 +99,17 @@
             body: "Từ cuối lớp 7 đến hết lớp 11, tôi đi qua những năm bị bạo lực ngôn từ ở trường. Rồi tôi bắt đầu quan sát: một lời nói lan đi thế nào, và vì sao người ta tin nó.",
             lesson: "Tôi hiểu từ rất sớm rằng lời nói có thể làm người khác đau đến mức nào." },
           { title: "Những ngày tối nhất", when: "Những năm cấp 2, cấp 3", mood: "sad", pose: "back",
-            body: "Tôi thu mình lại và nghi ngờ chính mình, có những ngày rất khó để đứng dậy. Lên Hà Nội học cấp 3, tôi chọn dùng lời nói theo hướng ngược lại: viết để giúp người khác, và dần tìm lại mình qua những việc nhỏ có ích.",
+            body: "Có những năm tôi thu mình lại và nghi ngờ chính mình. Lên Hà Nội học cấp 3, tôi bắt đầu dùng ngôn ngữ theo hướng ngược lại: viết cho hai dự án thiện nguyện Firest và Libra, và thấy con chữ cũng có thể giúp những đứa trẻ khó khăn. Sau đó, tiếng Trung và trang văn của 史铁生 giúp tôi tìm lại sức mạnh.",
             lesson: "Sự nhạy cảm từng khiến tôi đau dần trở thành khả năng quan sát." },
           { title: "Học tiếng Trung", when: "Hè 2021", mood: "determined", pose: "write",
             body: "Ngay sau khi đạt IELTS 7.0, tôi rẽ sang một ngôn ngữ mới: tiếng Trung. Mỗi ngày tôi học 4–6 tiếng, và sau 10 tháng thì đạt HSK5.",
+            photos: [{ doc: 1, dir: "ielts", n: 1, label: "IELTS 7.0", note: "Bảng điểm IELTS Academic, thi ngày 6/2/2021" }],
             wins: ["IELTS 7.0", "HSK5 sau 10 tháng"],
             lesson: "Lần này, tôi tự chọn thứ ngôn ngữ mình muốn học." },
           { title: "Cây hợp hoan", when: "2021", mood: "moved", pose: "holdstar",
             body: "Tôi đến với tiếng Trung qua phim ảnh và âm nhạc, nhưng thứ giữ tôi ở lại là cuộc đời và trang văn của 史铁生 (Sử Thiết Sinh).",
             list: ["Ngã xuống: năm 1969, ông về vùng nông thôn Thiểm Bắc lao động. Ở đó ông đổ bệnh, và năm 21 tuổi bị liệt cả hai chân.",
-                   "Tăm tối: đang ở tuổi đẹp nhất, ông chỉ còn chiếc xe lăn. Ông mất phương hướng và nhiều lần nghĩ đến cái chết. Ngày nào ông cũng lăn xe vào vườn 地坛 (Địa Đàn) bỏ hoang gần nhà, ngồi đó từ sáng đến tối, còn mẹ ông lặng lẽ đi tìm con khắp vườn.",
+                   "Tăm tối: đang ở tuổi đẹp nhất, ông chỉ còn chiếc xe lăn. Ông mất phương hướng và không thấy con đường phía trước. Ngày nào ông cũng lăn xe vào vườn 地坛 (Địa Đàn) bỏ hoang gần nhà, ngồi đó từ sáng đến tối, còn mẹ ông lặng lẽ đi tìm con khắp vườn.",
                    "Sống lại: trong vườn Địa Đàn, ông dần hiểu rằng chết là việc không cần vội, sống thế nào mới là câu hỏi. Ông cầm bút viết. Về sau thận suy, mỗi tuần chạy thận ba lần, ông vẫn viết, và nói rằng nghề chính của mình là bị bệnh, viết văn chỉ là nghề tay trái.",
                    "Cây hợp hoan: trong 《合欢树》, ông kể mẹ nhặt về một mầm cây tưởng là cây trinh nữ, hoá ra là cây hợp hoan. Mẹ mất sớm, không kịp thấy con thành nhà văn; cây vẫn lớn lên và nở hoa.",
                    "Tôi đọc ông trong chính những ngày tối nhất của mình, và hiểu ra: 求知即是新生, học hỏi là được sinh ra lần nữa."],
@@ -138,23 +139,28 @@
                     "Khảo sát sinh viên Khoa Tiếng Trung, Đại học Hà Nội cho thấy sự “phân tầng nhận thức”: sinh viên năm đầu dễ bị thuật toán dẫn vào nội dung giải trí “phi lịch sử hoá” và mơ hồ về quy chuẩn trang phục, còn sinh viên năm cuối, nhờ kiến thức chuyên ngành, có tư duy phản biện và cách giải mã văn hoá trưởng thành hơn. Giáo dục chuyên ngành là biến số then chốt để hình thành nhận thức văn hoá đúng đắn; bài đề xuất nâng cao năng lực truyền thông và cải tiến giảng dạy."],
                    ["Khoá luận: thuật ngữ logistics trên báo Trung – Việt.",
                     "Khảo sát thuật ngữ logistics trên báo chí Trung – Việt giai đoạn 2015 – 2026, chia thành năm nhóm (vận tải, kho bãi, hải quan, quản lý chuỗi cung ứng, công nghệ logistics) và ba giai đoạn phát triển: bùng nổ thương mại điện tử xuyên biên giới, coi trọng sức chống chịu chuỗi cung ứng, chuyển đổi thông minh và xanh. Bảng hỏi 23 câu cho thấy người học thường dựa vào tiếng Anh nhưng còn khó khăn ở đối ứng từ Hán Việt, phân biệt khái niệm chuyên ngành và dùng thuật ngữ nhất quán. Khoá luận đề xuất xây dựng kho thuật ngữ ba ngữ Trung – Anh – Việt và quy trình dịch AI kết hợp hậu biên tập (MTPE)."]],
+            photos: [{ doc: 1, dir: "paper", n: 2, label: "Hai bài trên Tạp chí Kinh tế - Tài chính", note: "Trang đầu hai bài báo: tác giả chính (kỳ 2, tháng 11/2026) và tác giả thứ hai (bản online, 9/2026)" }],
             wins: ["7 công trình", "2 bài đăng tạp chí", "2 bài chờ đăng"],
             lesson: "Ngôn ngữ không chỉ chở thông tin, mà còn kiến tạo ý nghĩa." },
           { title: "Đường lên HSK6", when: "2024 – 2026", mood: "determined", pose: "startrail",
+            feat: ["Đại học Giao thông Tây An", "Học bổng một học kỳ · chương trình HSK6 trực tuyến"],
             body: "Tôi giành học bổng một học kỳ học trực tuyến chương trình HSK6 của Đại học Giao thông Tây An, đạt HSK6 năm 2025. Điểm chưa ưng, tôi thi lại.",
-            wins: ["HSK6 từ 236 lên 251", "HSKK cao cấp 72", "Học bổng ĐH Giao thông Tây An"],
+            photos: [{ doc: 1, dir: "hsk", n: 1, label: "HSK6 251 · HSKK cao cấp 72", note: "Bảng điểm HSK6 và HSKK cao cấp, thi ngày 17/10/2026" }],
+            wins: ["HSK6 từ 236 lên 251", "HSKK cao cấp 72"],
             lesson: "Chưa ưng thì làm lại, và làm tốt hơn." },
           { title: "Giải thưởng", when: "2024 – 2025", mood: "happy", pose: "spin",
             body: "Hai lần tôi đứng ở nơi từng làm mình sợ nhất: trước người khác, và trước chính cuốn sách đã cứu mình.",
-            list: ["Diễn vở Cinderella bằng tiếng Trung, cả đội đoạt giải Khuyến khích Cuộc thi Kịch nói tiếng Trung mùa 2.",
-                   "Dịch 《我与地坛》 dự Cuộc thi Dịch văn học Trung – Việt lần thứ nhất, cùng hơn 2.000 thí sinh, nhận giấy chứng nhận."],
-            wins: ["Giải Khuyến khích kịch nói", "Chứng nhận cuộc thi dịch văn học"],
+            list: ["Diễn vở Cinderella, cả đội đoạt giải Khuyến khích Cuộc thi diễn kịch bằng tiếng Hán mùa 2 (Đại học Đại Nam, 2024). Tôi học được rằng một câu thoại chỉ sống khi mình hiểu nhân vật và thật sự lắng nghe bạn diễn.",
+                   "Dịch 《我与地坛》 dự Cuộc thi Dịch văn học Trung – Việt, Việt – Trung lần thứ nhất, cùng hơn 2.000 thí sinh. Tôi học được rằng dịch văn học là giữ được giọng của tác giả, chứ không chỉ đúng nghĩa từng chữ."],
+            photos: [{ doc: 1, dir: "drama", n: 1, label: "Diễn kịch", note: "Giấy chứng nhận giải Khuyến khích, Đại học Đại Nam, 5/2024" },
+                     { doc: 1, dir: "trans", n: 1, label: "Dịch văn học", note: "Giấy chứng nhận tham gia, hạng mục dịch Trung – Việt, 11/2025" }],
+            wins: ["Giải Khuyến khích diễn kịch", "Chứng nhận tham gia dịch văn học"],
             lesson: "Có những cuốn sách mình đọc hai lần: một lần để được cứu, một lần để trao lại." },
           { title: "Gây quỹ bằng con chữ", when: "2019 – 2021", mood: "proud", pose: "heart",
             body: "Ngay trong những năm khó nhất, tôi viết nội dung cho hai dự án thiện nguyện.",
             list: ["Firest (2019 – 2020): đưa trang dự án lên 20.000 người theo dõi, gây quỹ cho trẻ em khó khăn.",
                    "Libra (2021): làm nội dung và PR, quyên khoảng 80 triệu đồng xây trường cho trẻ em vùng cao."],
-            photos: [{ dir: "firest", n: 7, label: "Firest", note: "Bán hàng gây quỹ trên phố đi bộ Hà Nội và hình minh hoạ của dự án" },
+            photos: [{ dir: "firest", n: 8, label: "Firest", note: "Chuyến đi đến với các em nhỏ, bán hàng gây quỹ trên phố đi bộ Hà Nội và hình minh hoạ của dự án" },
                      { dir: "libra", n: 4, label: "Libra", note: "Hậu trường bán đồ ăn gây quỹ và hình ảnh các bài viết" }],
             wins: ["20.000 người theo dõi", "80 triệu đồng gây quỹ"],
             lesson: "Lần đầu tiên, tôi dùng chính con chữ để làm một điều tốt." },
@@ -174,9 +180,12 @@
                    "2022: giáo viên, trợ giảng tiếng Anh ở Oxbridge Education.",
                    "2022, năm nhất đại học: bắt đầu gia sư tiếng Trung HSK 1–3; đến năm tư, tôi nhận thêm học viên HSK 4–5.",
                    "2025: dạy HSK 1–3 ở Trung tâm tiếng Trung Gia Minh theo giáo trình của trung tâm. Với từng học viên, tôi tự thiết kế bài tập riêng dựa trên phần bạn ấy đang yếu."],
+            photos: [{ doc: 1, dir: "teach", n: 2, label: "Kết quả dạy học", note: "Học viên thi HSK3 ngày 5/12/2026 đạt 292/300; Trung tâm Gia Minh vinh danh Giáo viên triển vọng" }],
+            wins: ["Học viên HSK3 đạt 292/300", "Giáo viên triển vọng · Gia Minh"],
             lesson: "Đứng lớp cho tôi thấy học viên Việt Nam hay sai ở đâu, và họ học từ những nguồn nào." },
           { title: "Phiên dịch", when: "2021 – nay", mood: "determined", pose: "armsopen",
             body: "Tôi dịch từ báo cáo y tế, phụ đề phim, truyện tranh đến hợp đồng, rồi phiên dịch Trung – Anh – Việt ở triển lãm, hội nghị và các buổi gặp đối tác.",
+            photos: [{ dir: "interp", n: 6, label: "Tại sự kiện và nhà máy", note: "Liên hoan phim Quốc tế Hà Nội lần VIII, triển lãm thương mại và các buổi khảo sát nhà máy chế biến dứa" }],
             wins: ["Phiên dịch Trung – Anh – Việt", "Kính, xây dựng, in ấn, y tế…"],
             lesson: "Đứng giữa bàn đàm phán, tôi thấy một câu dịch lệch có thể đổi cả một thương vụ." },
           { title: "LIFE THH · Trạm Hán ngữ", when: "2024 – 2025", mood: "moved", pose: "heart",
@@ -189,17 +198,19 @@
           { title: "CLB & dự án", when: "2024 – 2026", mood: "happy", pose: "leap",
             body: "Ngoài giờ học và giờ làm, tôi viết nội dung và làm truyền thông cho một câu lạc bộ ở trường và một dự án cộng đồng.",
             list: ["CLB Bóng đá Đại học Hà Nội (1 – 6/2024): làm nội dung và PR cho trang Facebook 20.000 người theo dõi, giới thiệu trận đấu, lịch thi đấu và kết quả.",
-                   "Tinh Linh (5 – 9/2026): cộng tác viên truyền thông cho dự án về thế giới bên trong con người, viết bài và lo PR để bài được đăng và lan toả."],
+                   "Tinh Linh (5 – 9/2026): phụ trách chính nội dung, PR và seeding cho dự án về thế giới bên trong con người, để bài viết được đăng và lan toả."],
             photos: [{ dir: "hanufc", n: 3, label: "CLB Bóng đá Đại học Hà Nội", note: "Gian hàng của CLB, lễ trao giải và sinh nhật 5 tuổi" },
-                     { dir: "tinhlinh", n: 4, label: "Tinh Linh", note: "Hình ảnh truyền thông của dự án" }],
-            wins: ["Trang 20.000 người theo dõi", "Nội dung – PR"],
+                     { dir: "tinhlinh", n: 4, label: "Tinh Linh", note: "Tôi phụ trách nội dung, PR và seeding; hình ảnh do ban thiết kế của dự án thực hiện" }],
+            wins: ["Trang 20.000 người theo dõi", "Nội dung – PR – Seeding"],
             lesson: "Mỗi cộng đồng có một giọng nói riêng. Muốn viết cho họ, trước hết phải biết lắng nghe." },
           { title: "Hưng Thịnh Phát", when: "12/2025 – 4/2026", mood: "determined", pose: "run",
             body: "Phiên dịch kiêm hành chính ở Hưng Thịnh Phát, công ty con của Shenzhen Chasing Technology: phiên dịch Trung – Việt, tìm khách hàng, soạn báo giá và hợp đồng, nghiệm thu tại công trình.",
+            photos: [{ dir: "htp", n: 3, label: "Hưng Thịnh Phát", note: "Vận chuyển và bốc dỡ kính tấm khổ lớn" }],
             wins: ["Phiên dịch toàn thời gian"],
             lesson: "Ngôn ngữ chỉ có giá trị khi giúp hai bên thật sự hiểu nhau." },
           { title: "RR Donnelley", when: "5/2026 – 10/2026", mood: "embarrassed", pose: "sleep",
             body: "Account Executive – CSR: quản lý trọn chu trình đơn hàng, từ nhà cung cấp, chứng từ, thông quan đến giao hàng, và làm đầu mối với khách hàng lớn. Ban ngày đi làm, buổi tối viết nghiên cứu.",
+            photos: [{ dir: "rrd", n: 6, label: "RR Donnelley", note: "Cùng đồng nghiệp, Lễ hội âm nhạc vải thiều RRD 2026, triển lãm hí khúc và chuyến đi Trung Quốc" }],
             wins: ["Account Executive – CSR"],
             lesson: "Bận rộn không phải lý do để dừng lại." },
           { title: "TikTok", when: "2026 – nay", mood: "happy", pose: "headphones",
@@ -219,6 +230,7 @@
             lesson: "Mỗi câu chuyện tình là một cây cầu giữa hai nền văn hoá." },
           { title: "Disco Hi-Tec", when: "12/2026 – nay", mood: "curious", pose: "idea",
             body: "Sales Assistant ở Disco Hi-Tec Việt Nam (Hà Nội): phiên dịch và biên dịch Trung – Anh giữa kỹ sư bán hàng và khách hàng về thiết bị sản xuất bán dẫn, soạn báo giá, giữ liên lạc với khách và theo dõi hậu mãi.",
+            photos: [{ dir: "disco", n: 2, label: "DISCO", note: "Hình ảnh của công ty: gian hàng triển lãm và đội ngũ" }],
             wins: ["Phiên dịch Trung – Anh", "Thiết bị bán dẫn"],
             lesson: "Ở ngành kỹ thuật cao, dịch đúng một thuật ngữ là giữ được niềm tin của cả hai phía." }
         ]
@@ -244,13 +256,10 @@
                    "Báo chí: nhiều bài PR được trình bày như tin tức, mỗi nước “ngụy trang” một kiểu, và lọt qua khâu biên tập.",
                    "AI: nhân vật AI 方桃子 quảng cáo kính áp tròng rồi bị gỡ, vì khán giả cho rằng AI không thể có trải nghiệm thật. Khi AI tạo sinh bắt đầu cùng viết nội dung, câu hỏi không còn là có dùng AI hay không, mà là ai kiểm tra, và kiểm tra ở khâu nào."],
             lesson: "Câu chuyện từng làm tôi đau đang lặp lại ở quy mô lớn hơn, và giờ tôi có công cụ để nghiên cứu nó." },
-          { title: "Hướng nghiên cứu", when: "Hai hướng, một câu hỏi", mood: "curious", pose: "telescope",
-            body: "Nghề báo dạy tôi rằng trước khi một bản tin đến tay người đọc, phải có người gác cổng: kiểm tra sự thật, nguồn tin và ranh giới giữa tin tức với quảng cáo. Khi AI tạo sinh bắt đầu cùng viết tin, tôi muốn biết nên chia việc giữa người và AI thế nào để khâu gác cổng ấy không bị lỏng, ở toà soạn và cả trong lớp học.",
-            dirs: [["Truyền thông", "人机分工模式对新闻把关效果的影响：基于生成式AI辅助新闻写作的实验研究", "Tác động của cách phân công người – AI đến hiệu quả gác cổng trong sản xuất tin. Bằng thực nghiệm viết tin có AI tạo sinh hỗ trợ, tôi muốn biết: AI viết nháp rồi người duyệt, hay người viết rồi AI rà soát, cách nào giúp chặn được nhiều lỗi sai và thông tin sai lệch hơn?"],
-                   ["Giáo dục tiếng Trung", "AI生成中文教学视听内容的来源标注对越南汉语学习者信任、纠错与学习效果的影响研究", "Khi nội dung dạy tiếng Trung do AI tạo ra có lỗi, nhãn ghi nguồn giúp người học tự bắt được lỗi, hay khiến họ nghi ngờ mọi thứ?"]],
-            lesson: "Hai hướng, cùng một câu hỏi: khi AI cùng viết, ai gác cổng cho người đọc và người học?" },
-          { title: "Mục tiêu", when: "Phía trước", mood: "smug", pose: "leap",
-            body: "Học thạc sĩ ở Trung Quốc, rồi làm việc 1–2 năm trong ngành truyền thông số hoặc nội dung giáo dục để hiểu ngành từ bên trong. Sau đó về Việt Nam, biến kết quả nghiên cứu thành quy trình phân công người – AI và hướng dẫn kiểm duyệt cho toà soạn, trung tâm và cộng đồng học tiếng Trung, và tiếp tục dạy học. Khi đủ trải nghiệm, tôi sẽ học lên tiến sĩ.",
+          { title: "Hướng đi phía trước", when: "Hai hướng, một câu hỏi", mood: "curious", pose: "telescope",
+            body: "Khi AI cùng viết, nên chia việc giữa người và AI thế nào để khâu gác cổng không bị lỏng? Sau thạc sĩ, tôi muốn mang câu trả lời về các toà soạn và lớp học tiếng Trung ở Việt Nam. Chi tiết nằm trong kế hoạch học tập của tôi.",
+            dirs: [["Truyền thông", "人机分工模式对新闻把关效果的影响：基于生成式AI辅助新闻写作的实验研究"],
+                   ["Giáo dục tiếng Trung", "AI生成中文教学视听内容的来源标注对越南汉语学习者信任、纠错与学习效果的影响研究"]],
             lesson: "Sự thấu hiểu giữa hai nước bắt đầu từ những lời người ta nghe mỗi ngày, và tôi muốn những lời ấy đáng tin hơn." }
         ]
       }
@@ -259,9 +268,9 @@
       title: "Trạm cuối · Hành tinh hoa",
       heading: "Hái một bông hoa, hoặc trồng một bông",
       hint: "Bấm vào một bông hoa để nhận lời chúc. Để lại lời nhắn, một bông hoa mới sẽ mọc lên.",
-      quote: "Những gì từng làm tôi đau, tôi muốn biến thành một điều tử tế để trao lại. Mình cùng nhau chữa lành và trồng một vườn hoa thật đẹp nhé? Hãy cùng trồng nó với mình, hoặc lấy một bông hoa thay cho lời chúc gửi tới bạn.",
-      sign: "with love, Kim Chi",
-      letterTitle: "Thư gửi bạn",
+      quote: "Kính gửi thầy cô, cảm ơn thầy cô đã đọc đến đây. Ngôn ngữ từng làm tôi đau, và cũng chính ngôn ngữ giúp tôi đứng dậy. Tôi mong được tiếp tục học tập và nghiên cứu ở Trung Quốc, để trao lại sức mạnh ấy cho nhiều người hơn. Kính mong nhận được góp ý của thầy cô.",
+      sign: "Kim Chi",
+      letterTitle: "Thư gửi thầy cô",
       wishFrom: "Lời chúc của Kim Chi",
       wishes: [
         "Chúc bạn luôn được nghe những lời tử tế.",
@@ -411,7 +420,7 @@
   const ROT = [0, 68, 142, 205, 280, 32, 110, 250];
   DATA.planets.forEach((p, i) => {
     const off = DATA.planets.slice(0, i).reduce((n, q) => n + q.asteroids.length, 0);
-    html += page(`hanh-tinh-${i + 1}`, `pg-planet${p.asteroids.length % 2 ? " mid" : ""}`, `
+    html += page(`hanh-tinh-${i + 1}`, `pg-planet${p.asteroids.length % 2 || p.size > 1.2 ? " mid" : ""}`, `
       <div class="p-head" style="--pc:${p.color}">
         <span class="mk">${p.mark}</span>
         <span class="lbl">${esc(fmt(U.planetLbl, { n: two(i + 1) }))} · ${esc(U.ages[i])}</span>
@@ -782,14 +791,15 @@
       <div class="d-scroll">
         <h3 id="drawerTitle">${esc(a.title)}</h3>
         <span class="when mono">${esc(a.when)}</span>
+        ${a.feat ? `<p class="feat"><b>${esc(a.feat[0])}</b><span>${esc(a.feat[1])}</span></p>` : ""}
         <p>${esc(a.body)}</p>
         ${a.list ? `<ul>${a.list.map((x) => Array.isArray(x)
           ? `<li class="more-item"><span>${esc(x[0])}</span> <button class="more-btn" type="button" aria-expanded="false">${esc(U.more)}</button><p class="more-txt" hidden><span class="lbl">${esc(U.summary)}</span>${esc(x[1])}</p></li>`
           : `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
         ${a.table ? `<table class="cmp">${a.table.map((r, k) => `<tr>${r.map((c, j) => k === 0 || j === 0 ? `<th>${esc(c)}</th>` : `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>` : ""}
-        ${a.dirs ? `<div class="dirs">${a.dirs.map(([l, t, q]) => `<div><span class="lbl">${esc(l)}</span><p class="topic">${esc(t)}</p><p>${esc(q)}</p></div>`).join("")}</div>` : ""}
+        ${a.dirs ? `<div class="dirs">${a.dirs.map(([l, t, q]) => `<div><span class="lbl">${esc(l)}</span><p class="topic">${esc(t)}</p>${q ? `<p>${esc(q)}</p>` : ""}</div>`).join("")}</div>` : ""}
         ${a.wins ? `<div class="wins"><span class="lbl">${esc(U.wins)}</span>${a.wins.map((w) => `<span class="chip">${esc(w)}</span>`).join("")}</div>` : ""}
-        ${a.photos ? `<div class="shots"><span class="lbl">${esc(U.photos)}</span>${a.photos.map((g, gi) => `<div class="shot-row"><b>${esc(g.label)}</b><div class="shot-list">${Array.from({ length: g.n }, (_, k) =>
+        ${a.photos ? `<div class="shots${a.photos[0].doc ? " docs" : ""}" style="--c:${a.photos.length > 1 ? (a.photos.every((g) => g.n === 1) ? 1 : 4) : a.photos[0].n > 4 ? 3 : a.photos[0].n > 1 && !a.list?.some(Array.isArray) ? 2 : 1}"><span class="lbl">${esc(U.photos)}</span>${a.photos.map((g, gi) => `<div class="shot-row"><b>${esc(g.label)}</b><div class="shot-list">${Array.from({ length: g.n }, (_, k) =>
           `<button class="shot" type="button" data-g="${gi}" data-k="${k}" aria-label="${esc(g.label)}, ${esc(fmt(U.photoN, { n: k + 1 }))}"><img src="images/photos/${g.dir}/s${k + 1}.jpg" alt="" width="220" height="220" draggable="false" decoding="async"></button>`).join("")}</div></div>`).join("")}</div>` : ""}
         <div class="lesson card card--accent"><p>${esc(a.lesson)}</p></div>
         <div class="d-nav">
@@ -799,6 +809,11 @@
       </div>`;
     drawer.dataset.p = pi; drawer.dataset.a = ai;
     drawer.classList.toggle("has-shots", !!a.photos);
+    drawer.classList.toggle("docs", !!a.photos?.[0].doc);
+    drawer.classList.toggle("long", !!a.list?.some(Array.isArray));
+    const col = drawer.querySelector(".shots"), sc = drawer.querySelector(".d-scroll");   // máy tính: cửa sổ cao đủ cho cột ảnh
+    const fit = () => { sc.style.minHeight = col && getComputedStyle(col).position === "absolute" ? `${col.offsetTop + col.offsetHeight + 22}px` : ""; };
+    fit(); drawer.querySelectorAll(".docs .shot img").forEach((m) => m.addEventListener("load", fit));
     if (!drawerOpen) lastFocus = document.activeElement;
     drawerOpen = true;
     drawer.classList.add("open"); scrim.classList.add("open"); drawer.setAttribute("aria-hidden", "false");
